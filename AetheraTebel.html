@@ -1,0 +1,2578 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตารางเรียน Fairy Academy ✨ หลายรูปแบบ ดูง่าย สบายตา</title>
+
+  <!-- Google Fonts: Mali (หัวข้อน่ารัก) + Prompt (อ่านง่าย ชัดเจนที่สุด) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          fontFamily: {
+            mali: ['Mali', 'cursive'],
+            prompt: ['Prompt', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- html2canvas สำหรับส่งออก PNG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      /* 1. Pearl Sky (ฟ้าไข่มุกสะอาดตา) */
+      --app-bg: linear-gradient(135deg, #e0f2fe 0%, #f5f3ff 50%, #fce7f3 100%);
+      --poster-bg: linear-gradient(150deg, #eff8ff 0%, #fff9fc 50%, #eef4ff 100%);
+      --border-soft: #e2e8f0;
+      --accent-soft: rgba(147, 197, 253, 0.35);
+      --title-ink: #1e3a5f;
+      --body-ink: #334155;
+      --muted-ink: #64748b;
+      --primary-grad: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+      --badge-bg: #eff6ff;
+      --badge-ink: #1d4ed8;
+      --badge-border: #bfdbfe;
+    }
+
+    body[data-theme="rosewater"] {
+      /* 2. Sakura Rose (ชมพูสะอาดตา) */
+      --app-bg: linear-gradient(135deg, #ffe4e6 0%, #fdf2f8 50%, #f3e8ff 100%);
+      --poster-bg: linear-gradient(150deg, #fff1f5 0%, #fffcfb 50%, #fdf2f8 100%);
+      --accent-soft: rgba(249, 168, 212, 0.35);
+      --title-ink: #831843;
+      --primary-grad: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+      --badge-bg: #fdf2f8;
+      --badge-ink: #be185d;
+      --badge-border: #fbcfe8;
+    }
+
+    body[data-theme="meadow"] {
+      /* 3. Mint Fairy (เขียวมิ้นท์สบายตา) */
+      --app-bg: linear-gradient(135deg, #dcfce7 0%, #fefce8 50%, #e0f2fe 100%);
+      --poster-bg: linear-gradient(150deg, #eefcf3 0%, #fffff9 50%, #ecfdf5 100%);
+      --accent-soft: rgba(110, 231, 183, 0.35);
+      --title-ink: #14532d;
+      --primary-grad: linear-gradient(135deg, #34d399 0%, #60a5fa 100%);
+      --badge-bg: #ecfdf5;
+      --badge-ink: #047857;
+      --badge-border: #a7f3d0;
+    }
+
+    body[data-theme="twilight"] {
+      /* 4. Lavender Mist (ม่วงลาเวนเดอร์) */
+      --app-bg: linear-gradient(135deg, #ede9fe 0%, #fae8ff 50%, #e0e7ff 100%);
+      --poster-bg: linear-gradient(150deg, #f5f3ff 0%, #fefaff 50%, #eef2ff 100%);
+      --accent-soft: rgba(196, 181, 253, 0.4);
+      --title-ink: #4c1d95;
+      --primary-grad: linear-gradient(135deg, #a78bfa 0%, #f472b6 100%);
+      --badge-bg: #f5f3ff;
+      --badge-ink: #6d28d9;
+      --badge-border: #ddd6fe;
+    }
+
+    body[data-theme="peach"] {
+      /* 5. Peach Sunset (พีชครีมอบอุ่น) */
+      --app-bg: linear-gradient(135deg, #ffedd5 0%, #fef2f2 50%, #fef9c3 100%);
+      --poster-bg: linear-gradient(150deg, #fff7ed 0%, #fffdf9 50%, #fef2f2 100%);
+      --accent-soft: rgba(253, 186, 116, 0.35);
+      --title-ink: #9a3412;
+      --primary-grad: linear-gradient(135deg, #fb923c 0%, #f472b6 100%);
+      --badge-bg: #fff7ed;
+      --badge-ink: #c2410c;
+      --badge-border: #fed7aa;
+    }
+
+    body[data-theme="starlight"] {
+      /* 6. Cream Gold (ครีมทองหรูหรา) */
+      --app-bg: linear-gradient(135deg, #fef9c3 0%, #f8fafc 50%, #e0f2fe 100%);
+      --poster-bg: linear-gradient(150deg, #fefce8 0%, #ffffff 50%, #f8fafc 100%);
+      --accent-soft: rgba(253, 224, 71, 0.35);
+      --title-ink: #713f12;
+      --primary-grad: linear-gradient(135deg, #eab308 0%, #f59e0b 100%);
+      --badge-bg: #fefce8;
+      --badge-ink: #a16207;
+      --badge-border: #fde68a;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background: var(--app-bg);
+      background-attachment: fixed;
+      color: var(--body-ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-cute { font-family: 'Mali', cursive; }
+
+    /* แถบเครื่องมือด้านบน */
+    .studio-dock {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid #ffffff;
+      box-shadow: 0 6px 24px rgba(30, 58, 95, 0.08);
+    }
+
+    .landscape-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding: 4px 0 14px;
+    }
+
+    /* โปสเตอร์รองรับหลายขนาด (แนวนอน / จัตุรัส / แนวตั้ง) */
+    .fairy-poster {
+      width: 1360px;
+      min-width: 1360px;
+      margin: 0 auto;
+      background: var(--poster-bg);
+      border-radius: 28px;
+      padding: 26px 30px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 18px 50px rgba(30, 58, 95, 0.1);
+      position: relative;
+      overflow: hidden;
+      transition: width 0.2s ease, border-radius 0.2s ease;
+    }
+
+    .fairy-poster[data-size="square"] {
+      width: 1080px;
+      min-width: 1080px;
+      padding: 24px 26px;
+    }
+
+    .fairy-poster[data-size="portrait"] {
+      width: 880px;
+      min-width: 880px;
+      padding: 22px 24px;
+    }
+
+    /* สไตล์หน้าตาโปสเตอร์ 3 แบบ */
+    .fairy-poster[data-style="minimal"] {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .fairy-poster[data-style="minimal"] .day-row-card,
+    .fairy-poster[data-style="minimal"] .board-col-card,
+    .fairy-poster[data-style="minimal"] .subj-card-box,
+    .fairy-poster[data-style="minimal"] .grid-head-cell,
+    .fairy-poster[data-style="minimal"] .grid-subj-cell {
+      border: 1px solid #e2e8f0;
+      box-shadow: none;
+    }
+
+    .fairy-poster[data-style="cute"] {
+      border: 4px dashed rgba(244, 114, 182, 0.45);
+      border-radius: 34px;
+    }
+    .fairy-poster[data-style="cute"] .day-sidebar-pill,
+    .fairy-poster[data-style="cute"] .board-col-head,
+    .fairy-poster[data-style="cute"] .grid-head-cell,
+    .fairy-poster[data-style="cute"] .subj-card-title {
+      font-family: 'Mali', cursive;
+    }
+    .fairy-poster[data-style="cute"] .day-row-card,
+    .fairy-poster[data-style="cute"] .board-col-card,
+    .fairy-poster[data-style="cute"] .subj-card-box {
+      border-width: 2px;
+      border-color: #fbcfe8;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 6px;
+      transition: background 0.15s, box-shadow 0.15s;
+      cursor: text;
+    }
+    [contenteditable="true"]:hover {
+      background: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 0 0 1.5px #cbd5e1;
+    }
+    [contenteditable="true"]:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 2px #f472b6;
+    }
+    body.preview-mode [contenteditable="true"]:hover,
+    body.preview-mode [contenteditable="true"]:focus {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    /* =====================================================
+       1) มุมมองเรียงตามวัน (Daily Rows)
+    ===================================================== */
+    .daily-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-row-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: stretch;
+      gap: 16px;
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.05);
+    }
+
+    .day-row-empty {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .day-sidebar-pill {
+      width: 145px;
+      min-width: 145px;
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      color: #1e293b;
+    }
+
+    .day-classes-grid {
+      flex-grow: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .fairy-poster[data-size="square"] .day-classes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .fairy-poster[data-size="portrait"] .day-classes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .class-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .class-box:hover {
+      background: #ffffff;
+      border-color: #f472b6;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(244, 114, 182, 0.14);
+    }
+
+    .class-box-cancelled {
+      background: #fff1f2;
+      border: 1.5px dashed #fda4af;
+    }
+    .class-box-special {
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+    }
+
+    /* =====================================================
+       2) มุมมองบอร์ด 7 วัน (Calendar Columns)
+    ===================================================== */
+    .board-grid {
+      display: grid;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .board-col-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #ffffff;
+      border-radius: 20px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.05);
+      min-height: 240px;
+    }
+
+    .board-col-head {
+      border-radius: 13px;
+      padding: 8px 6px;
+      text-align: center;
+      position: relative;
+      color: #1e293b;
+    }
+
+    .board-slot-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 8px 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .board-slot-card:hover {
+      background: #ffffff;
+      border-color: #f472b6;
+      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.14);
+    }
+
+    /* =====================================================
+       3) มุมมองตารางรวม (วิชา × วัน) & ไทม์ไลน์ (วัน × เวลา)
+    ===================================================== */
+    .clean-grid {
+      display: grid;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .grid-head-cell {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--title-ink);
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.05);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .grid-subj-cell {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.05);
+      position: relative;
+    }
+
+    .fairy-poster[data-size="portrait"] .grid-subj-cell {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    .grid-slot-cell {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #eef2f7;
+      border-radius: 16px;
+      padding: 6px;
+      min-height: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .grid-slot-cell:hover {
+      background: #ffffff;
+      border-color: #f472b6;
+      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.15);
+    }
+
+    .grid-time-pill {
+      width: 100%;
+      border-radius: 11px;
+      padding: 5px 6px;
+      text-align: center;
+      line-height: 1.25;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      border: 1px solid var(--badge-border);
+    }
+
+    .grid-time-cancel {
+      width: 100%;
+      border-radius: 11px;
+      padding: 6px;
+      text-align: center;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1px dashed #fda4af;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .grid-time-special {
+      width: 100%;
+      border-radius: 11px;
+      padding: 5px 6px;
+      text-align: center;
+      line-height: 1.25;
+      background: #fefce8;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+
+    .subj-icon-circle {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    /* =====================================================
+       4) มุมมองการ์ดแยกตามรายวิชา (Subject Cards)
+    ===================================================== */
+    .subject-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+    .fairy-poster[data-size="square"] .subject-cards-grid,
+    .fairy-poster[data-size="portrait"] .subject-cards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .subj-card-box {
+      background: #ffffff;
+      border: 1.5px solid #ffffff;
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .subj-day-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .subj-day-row:hover {
+      background: #ffffff;
+      border-color: #f472b6;
+      box-shadow: 0 3px 10px rgba(244, 114, 182, 0.14);
+    }
+
+    /* ปุ่มและตัวเลือก */
+    .btn-fairy {
+      background: var(--primary-grad);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(96, 165, 250, 0.25);
+    }
+    .btn-fairy:hover { color: #fff; filter: brightness(1.06); }
+
+    .view-switch-btn.active {
+      background: var(--primary-grad) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+    }
+
+    .theme-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+
+    .icon-pick-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-pick-btn.active {
+      border-color: #ec4899;
+      background: #fdf2f8;
+      color: #be185d;
+    }
+
+    .orb-color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.14);
+    }
+    .orb-color-dot.active { outline: 2px solid #ec4899; transform: scale(1.15); }
+
+    .time-chip-btn {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .time-chip-btn:hover {
+      border-color: #ec4899;
+      background: #fdf2f8;
+      color: #be185d;
+    }
+
+    .copy-day-pill input:checked + span {
+      background: var(--primary-grad);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    body.preview-mode .edit-only { display: none !important; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 5mm; }
+      .no-print, .edit-only { display: none !important; }
+      body { background: #fff !important; }
+      .landscape-scroll { overflow: visible !important; }
+      .fairy-poster {
+        width: 100% !important;
+        min-width: 100% !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="pearl">
+
+  <div class="container-fluid px-3 py-3">
+
+    <!-- แถบเครื่องมือด้านบน -->
+    <div class="max-w-[1360px] mx-auto studio-dock rounded-2xl p-2.5 mb-2 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+
+        <!-- กลุ่มซ้าย: เลือกรูปแบบตาราง 5 แบบ -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="flex flex-wrap items-center bg-slate-100 p-1 rounded-2xl gap-1">
+            <button onclick="setLayout('daily')" id="btnLayoutDaily" class="btn btn-sm rounded-pill px-2.5 py-1 text-xs fw-medium view-switch-btn" title="ดูเรียงตามวันเป็นแถวแนวนอน">
+              <i class="fa-solid fa-bars-staggered me-1"></i>เรียงตามวัน
+            </button>
+            <button onclick="setLayout('board')" id="btnLayoutBoard" class="btn btn-sm rounded-pill px-2.5 py-1 text-xs fw-medium view-switch-btn" title="บอร์ดคอลัมน์ 7 วันแนวตั้ง">
+              <i class="fa-solid fa-table-columns me-1"></i>บอร์ด 7 วัน
+            </button>
+            <button onclick="setLayout('grid')" id="btnLayoutGrid" class="btn btn-sm rounded-pill px-2.5 py-1 text-xs fw-medium view-switch-btn" title="ตารางรวม วิชา × วัน">
+              <i class="fa-solid fa-table-cells me-1"></i>ตารางรวม
+            </button>
+            <button onclick="setLayout('timeline')" id="btnLayoutTimeline" class="btn btn-sm rounded-pill px-2.5 py-1 text-xs fw-medium view-switch-btn" title="ตารางเวลา วัน × คาบเวลา">
+              <i class="fa-regular fa-clock me-1"></i>ไทม์ไลน์เวลา
+            </button>
+            <button onclick="setLayout('subject')" id="btnLayoutSubject" class="btn btn-sm rounded-pill px-2.5 py-1 text-xs fw-medium view-switch-btn" title="การ์ดสรุปแยกตามรายวิชา">
+              <i class="fa-solid fa-layer-group me-1"></i>การ์ดรายวิชา
+            </button>
+          </div>
+
+          <button onclick="openSubjectModal()" class="btn btn-fairy btn-sm rounded-pill px-3 py-1.5 fw-medium text-xs">
+            <i class="fa-solid fa-plus me-1"></i> เพิ่มวิชา
+          </button>
+          <button onclick="addDayColumn()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs">
+            <i class="fa-solid fa-calendar-plus me-1 text-primary"></i> เพิ่มวัน
+          </button>
+          <button onclick="openDateHelperModal()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs" title="ตั้งวันที่ประจำสัปดาห์อัตโนมัติ">
+            <i class="fa-regular fa-calendar-days me-1 text-indigo-500"></i> ใส่วันที่
+          </button>
+          <button onclick="undoLastAction()" id="btnUndo" disabled class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs" title="ย้อนกลับล่าสุด (Ctrl+Z)">
+            <i class="fa-solid fa-reply me-1"></i> ย้อนกลับ
+          </button>
+          <button onclick="togglePreviewMode()" id="btnPreviewMode" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs">
+            <i class="fa-regular fa-eye me-1 text-sky-600"></i> พรีวิว
+          </button>
+        </div>
+
+        <!-- กลุ่มขวา: บันทึก + ธีม + ส่งออก -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 rounded-pill px-2.5 py-1">
+            <button onclick="manualSaveSnapshot()" class="btn btn-success btn-sm rounded-pill px-2.5 py-0.5 text-xs fw-medium" title="บันทึกจุดสำรอง (Ctrl+S)">
+              <i class="fa-solid fa-floppy-disk me-1"></i> บันทึก
+            </button>
+            <span class="text-[11px] text-emerald-800 fw-medium" id="lastSavedDisplay">ยังไม่ได้บันทึก</span>
+            <button onclick="openHistoryModal()" class="btn btn-light btn-sm rounded-pill px-2 py-0.5 text-[11px] border text-slate-700">
+              <i class="fa-solid fa-clock-rotate-left me-1"></i>ประวัติ
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1 bg-slate-50 border rounded-pill px-2 py-1">
+            <div onclick="setTheme('pearl')" class="theme-swatch" style="background: linear-gradient(135deg, #bae6fd, #fbcfe8);" title="Pearl Sky"></div>
+            <div onclick="setTheme('rosewater')" class="theme-swatch" style="background: linear-gradient(135deg, #fda4af, #f9a8d4);" title="Sakura Rose"></div>
+            <div onclick="setTheme('meadow')" class="theme-swatch" style="background: linear-gradient(135deg, #6ee7b7, #fde68a);" title="Mint Fairy"></div>
+            <div onclick="setTheme('twilight')" class="theme-swatch" style="background: linear-gradient(135deg, #c4b5fd, #f0abfc);" title="Lavender Mist"></div>
+            <div onclick="setTheme('peach')" class="theme-swatch" style="background: linear-gradient(135deg, #fdba74, #fda4af);" title="Peach Sunset"></div>
+            <div onclick="setTheme('starlight')" class="theme-swatch" style="background: linear-gradient(135deg, #fde047, #bae6fd);" title="Cream Gold"></div>
+          </div>
+
+          <button onclick="exportPNG()" class="btn btn-dark btn-sm rounded-pill px-3 py-1.5 text-xs">
+            <i class="fa-solid fa-camera me-1"></i> บันทึกภาพ PNG
+          </button>
+          <button onclick="window.print()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs" title="พิมพ์">
+            <i class="fa-solid fa-print"></i>
+          </button>
+          <button onclick="resetToDefault()" class="btn btn-outline-secondary btn-sm rounded-pill px-2.5 py-1.5 text-xs" title="คืนค่าตัวอย่าง">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- แถวที่ 2: สไตล์โปสเตอร์ + ขนาดโปสเตอร์ + ตัวกรอง + สรุปภาพรวม -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-2 pt-2 border-t border-slate-100 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- ขนาดโปสเตอร์ -->
+          <div class="flex items-center gap-1">
+            <span class="text-slate-500 fw-medium"><i class="fa-solid fa-expand me-1 text-sky-500"></i>ขนาด:</span>
+            <select id="posterSizeSelect" onchange="setPosterSize(this.value)" class="form-select form-select-sm w-auto rounded-pill text-xs py-0.5 pe-4 border-slate-200">
+              <option value="landscape">แนวนอน (1360px)</option>
+              <option value="square">จัตุรัส IG (1080px)</option>
+              <option value="portrait">แนวตั้ง (880px)</option>
+            </select>
+          </div>
+
+          <!-- สไตล์ดีไซน์ -->
+          <div class="flex items-center gap-1">
+            <span class="text-slate-500 fw-medium"><i class="fa-solid fa-wand-sparkles me-1 text-violet-500"></i>สไตล์:</span>
+            <select id="posterStyleSelect" onchange="setPosterStyle(this.value)" class="form-select form-select-sm w-auto rounded-pill text-xs py-0.5 pe-4 border-slate-200">
+              <option value="soft">พาสเทลละมุน</option>
+              <option value="minimal">มินิมอลคลีน</option>
+              <option value="cute">น่ารักสดใส</option>
+            </select>
+          </div>
+
+          <!-- ตัวกรอง -->
+          <div class="flex items-center gap-1">
+            <span class="text-slate-500 fw-medium"><i class="fa-solid fa-filter me-1 text-pink-500"></i>กรอง:</span>
+            <select id="filterSelect" onchange="setFilter(this.value)" class="form-select form-select-sm w-auto rounded-pill text-xs py-0.5 pe-4 border-slate-200">
+              <option value="all">แสดงทั้งหมด</option>
+              <option value="special">เฉพาะคลาสพิเศษเท่านั้น</option>
+            </select>
+            <button onclick="setFilter('all')" id="btnResetFilter" class="btn btn-link btn-sm text-xs p-0 px-1 text-decoration-none d-none">ล้าง</button>
+          </div>
+
+          <button onclick="toggleHideEmptyDays()" id="btnHideEmpty" class="btn btn-light btn-sm rounded-pill px-2.5 py-0.5 border text-xs">
+            <i class="fa-regular fa-eye-slash me-1 text-slate-500"></i> ซ่อนวันว่าง
+          </button>
+
+          <button onclick="clearAllTimeSlots()" class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-0.5 text-xs">
+            <i class="fa-solid fa-eraser me-1"></i> ล้างเวลาทั้งหมด
+          </button>
+        </div>
+
+        <div id="statsSummaryBar" class="flex flex-wrap items-center gap-1.5 text-slate-600"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- โปสเตอร์ตารางเรียน -->
+    <!-- ===================================================== -->
+    <div class="landscape-scroll">
+      <div id="capture-area" class="fairy-poster" data-size="landscape" data-style="soft">
+
+        <!-- Header โปสเตอร์เรียบหรูชัดเจน -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-white">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl shadow-sm flex-shrink-0" style="background: var(--primary-grad);">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-2.5 flex-wrap">
+                <span
+                  id="headerMainTitle"
+                  contenteditable="true"
+                  onkeydown="singleLineEdit(event, this)"
+                  onblur="saveMetaField('headerMainTitle', this.innerText)"
+                  class="font-cute text-3xl fw-bold"
+                  style="color: var(--title-ink);"
+                >ตารางเรียน</span>
+                <span
+                  id="headerYearTitle"
+                  contenteditable="true"
+                  onkeydown="singleLineEdit(event, this)"
+                  onblur="saveMetaField('headerYearTitle', this.innerText)"
+                  class="text-base fw-semibold px-3 py-0.5 rounded-full bg-white border shadow-sm"
+                  style="color: var(--title-ink);"
+                >ชั้นปีที่ 1</span>
+              </div>
+              <div
+                id="headerSubBadge"
+                contenteditable="true"
+                onkeydown="singleLineEdit(event, this)"
+                onblur="saveMetaField('headerSubBadge', this.innerText)"
+                class="text-sm text-slate-600 mt-0.5"
+              >ทุกวิชาเนื้อหาเดียวกันทั้งสัปดาห์</div>
+            </div>
+          </div>
+
+          <!-- ป้ายเวลาไทยด้านขวา -->
+          <div class="bg-white rounded-2xl px-4 py-2 shadow-sm border border-slate-100 flex items-center gap-2.5">
+            <i class="fa-regular fa-clock text-lg text-amber-500"></i>
+            <div class="leading-tight">
+              <div
+                id="weekLabel"
+                contenteditable="true"
+                onkeydown="singleLineEdit(event, this)"
+                onblur="saveMetaField('weekLabel', this.innerText)"
+                class="text-sm fw-semibold"
+                style="color: var(--title-ink);"
+              >ตารางเรียนประจำสัปดาห์</div>
+              <div
+                id="weekTimeZone"
+                contenteditable="true"
+                onkeydown="singleLineEdit(event, this)"
+                onblur="saveMetaField('weekTimeZone', this.innerText)"
+                class="text-xs text-slate-500"
+              >เวลาไทย</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- พื้นที่เนื้อหาตาราง -->
+        <div id="mainContentArea"></div>
+
+        <!-- Footer แบบอ่านง่าย -->
+        <div class="mt-4 pt-3 border-t border-white flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <div class="bg-white/90 rounded-full px-4 py-1.5 shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-users text-pink-500"></i>
+            <span id="footerNote1" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('footerNote1', this.innerText)">จำนวนผู้เข้าเรียน : ตามที่ระบุในแต่ละวิชา</span>
+          </div>
+          <div class="bg-white/90 rounded-full px-4 py-1.5 shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-location-dot text-amber-500"></i>
+            <span id="footerNote2" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('footerNote2', this.innerText)">ห้องเรียน : ตามที่ระบุในแต่ละวิชา</span>
+          </div>
+          <div class="bg-white/90 rounded-full px-4 py-1.5 shadow-sm flex items-center gap-2 fw-medium" style="color: var(--title-ink);">
+            <i class="fa-solid fa-star text-amber-400"></i>
+            <span id="footerNote3" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('footerNote3', this.innerText)">* ทุกวิชา...เนื้อหาเดียวกันตลอดทั้งสัปดาห์ *</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal 1: เพิ่ม / แก้ไข รายวิชา -->
+  <div class="modal fade" id="subjectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="subjectModalTitle" style="color: var(--title-ink);">เพิ่ม / แก้ไขรายวิชา</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="editSubjectId" />
+          <div class="mb-2.5">
+            <label class="form-label text-sm fw-semibold mb-1">ชื่อวิชา <span class="text-danger">*</span></label>
+            <input type="text" id="subjName" class="form-control rounded-3" placeholder="เช่น วิชาศาสตร์แห่งเทพ" />
+          </div>
+          <div class="row g-2 mb-2.5">
+            <div class="col-6">
+              <label class="form-label text-sm fw-semibold mb-1">ชื่อวงเล็บ / สาขาย่อย</label>
+              <input type="text" id="subjSubname" class="form-control rounded-3" placeholder="เช่น (ศาสตร์แห่งโอสถ)" />
+            </div>
+            <div class="col-6">
+              <label class="form-label text-sm fw-semibold mb-1">ผู้สอนประจำวิชา (ถ้ามี)</label>
+              <input type="text" id="subjTeacher" class="form-control rounded-3" placeholder="เช่น อ.เอเลน" />
+            </div>
+          </div>
+          <div class="row g-2 mb-2.5">
+            <div class="col-6">
+              <label class="form-label text-sm fw-semibold mb-1">จำนวนผู้เข้าเรียน</label>
+              <input type="text" id="subjSeats" class="form-control rounded-3" placeholder="เช่น 40 ที่นั่ง / 50 คน" />
+            </div>
+            <div class="col-6">
+              <label class="form-label text-sm fw-semibold mb-1">ห้องเรียนหลัก</label>
+              <input type="text" id="subjRoom" class="form-control rounded-3" placeholder="เช่น เรือนกระจก" />
+            </div>
+          </div>
+          <div class="mb-2.5">
+            <label class="form-label text-sm fw-semibold d-block mb-1">สีประจำวิชา</label>
+            <div class="flex flex-wrap gap-2" id="orbColorPicker"></div>
+          </div>
+          <div>
+            <label class="form-label text-sm fw-semibold d-block mb-1">ไอคอนประจำวิชา</label>
+            <div class="flex flex-wrap gap-1.5" id="subjectIconPicker"></div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 d-flex justify-content-between">
+          <div class="flex gap-1.5">
+            <button type="button" id="btnDeleteSubject" onclick="deleteSubject()" class="btn btn-outline-danger btn-sm rounded-pill px-3 d-none">
+              <i class="fa-solid fa-trash-can me-1"></i> ลบวิชา
+            </button>
+            <button type="button" id="btnClearSubjTime" onclick="clearSubjectTimeSlots()" class="btn btn-outline-warning btn-sm rounded-pill px-3 d-none">
+              <i class="fa-solid fa-eraser me-1"></i> ล้างเวลาวิชานี้
+            </button>
+          </div>
+          <div class="ms-auto flex gap-2">
+            <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button>
+            <button type="button" onclick="saveSubject()" class="btn btn-fairy rounded-pill px-4">บันทึกวิชา</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: จัดการเวลาเรียน -->
+  <div class="modal fade" id="cellModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title fw-bold mb-0" id="cellModalTitle" style="color: var(--title-ink);">จัดการเวลาเรียน</h5>
+            <small class="text-muted" id="cellModalSubtitle"></small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-2 mb-3">
+            <div class="col-7">
+              <label class="form-label text-xs fw-semibold mb-1">รายวิชา</label>
+              <select id="cellSubjSelect" onchange="loadCellEditorItems()" class="form-select form-select-sm rounded-3"></select>
+            </div>
+            <div class="col-5">
+              <label class="form-label text-xs fw-semibold mb-1">วัน</label>
+              <select id="cellDaySelect" onchange="loadCellEditorItems()" class="form-select form-select-sm rounded-3"></select>
+            </div>
+          </div>
+
+          <div id="cellSlotsList" class="space-y-3 mb-3 max-h-[45vh] overflow-y-auto pe-1"></div>
+
+          <div class="flex flex-wrap gap-2 mb-3">
+            <button type="button" onclick="addCellSlotItem('normal')" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+              <i class="fa-solid fa-plus me-1"></i> เพิ่มรอบเวลาเรียน
+            </button>
+            <button type="button" onclick="addCellSlotItem('special')" class="btn btn-sm btn-outline-warning rounded-pill px-3 text-dark">
+              <i class="fa-solid fa-star me-1 text-warning"></i> เพิ่ม "คลาสพิเศษ"
+            </button>
+            <button type="button" onclick="addCellSlotItem('cancelled')" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+              <i class="fa-solid fa-circle-xmark me-1"></i> ใส่ป้าย "ยกเลิกคลาส"
+            </button>
+          </div>
+
+          <!-- คัดลอกไปวันอื่นพร้อมกัน -->
+          <div class="p-2.5 rounded-3 bg-slate-50 border border-slate-200">
+            <div class="text-xs fw-semibold text-slate-700 mb-1.5">
+              <i class="fa-regular fa-copy me-1 text-pink-500"></i>คัดลอกตารางด้านบนไปใส่ในวันอื่นด้วย (ถ้าเวลาตรงกัน):
+            </div>
+            <div id="copyDaysContainer" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 d-flex justify-content-between">
+          <button type="button" onclick="clearCellSlots()" class="btn btn-outline-secondary btn-sm rounded-pill px-3">ล้างวันของวิชานี้</button>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button>
+            <button type="button" onclick="saveCellModal()" class="btn btn-fairy rounded-pill px-4">บันทึก</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: ประวัติการบันทึก & สำรองไฟล์ JSON -->
+  <div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" style="color: var(--title-ink);">
+            <i class="fa-solid fa-clock-rotate-left text-emerald-600 me-2"></i>ประวัติการบันทึก & สำรองข้อมูล
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-3 bg-emerald-50 border border-emerald-200 mb-3">
+            <div class="text-xs">
+              <div class="fw-semibold text-emerald-900">สำรองข้อมูลลงไฟล์ (.json) เพื่อเก็บไว้หรือส่งให้เพื่อนแอดมิน</div>
+              <div class="text-emerald-700">สามารถนำเข้าไฟล์กลับมาแก้ไขต่อเมื่อไหร่ก็ได้ค่ะ</div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="exportJSON()" class="btn btn-sm btn-success rounded-pill px-3">
+                <i class="fa-solid fa-file-export me-1"></i> ส่งออกไฟล์ .json
+              </button>
+              <label class="btn btn-sm btn-outline-success rounded-pill px-3 mb-0 cursor-pointer">
+                <i class="fa-solid fa-file-import me-1"></i> นำเข้าไฟล์ .json
+                <input type="file" accept=".json" onchange="importJSON(event)" class="d-none" />
+              </label>
+            </div>
+          </div>
+
+          <h6 class="text-sm fw-bold mb-2">จุดบันทึกล่าสุดในเบราว์เซอร์ (สูงสุด 10 รายการ)</h6>
+          <div id="historyListContainer" class="space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: ตั้งค่าวันที่ประจำสัปดาห์อัตโนมัติ -->
+  <div class="modal fade" id="dateHelperModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" style="color: var(--title-ink);">
+            <i class="fa-regular fa-calendar-days text-indigo-500 me-2"></i>ใส่วันที่ประจำสัปดาห์
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label text-sm fw-semibold">เลือกวันที่เริ่มต้น (วันแรกในตาราง)</label>
+            <input type="date" id="weekStartDateInput" class="form-control rounded-3" />
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="chkAppendDayDate" checked />
+            <label class="form-check-label text-sm" for="chkAppendDayDate">ใส่วันที่ต่อท้ายชื่อแต่ละวัน (เช่น จันทร์ 9 ธ.ค.)</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="chkUpdateWeekBadge" checked />
+            <label class="form-check-label text-sm" for="chkUpdateWeekBadge">อัปเดตช่วงวันที่ที่มุมขวาบนของโปสเตอร์ด้วย</label>
+          </div>
+        </div>
+        <div class="modal-footer border-0 d-flex justify-content-between">
+          <button type="button" onclick="clearWeeklyDates()" class="btn btn-outline-secondary btn-sm rounded-pill px-3">ล้างวันที่ออกจากชื่อวัน</button>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">ยกเลิก</button>
+            <button type="button" onclick="applyWeeklyDates()" class="btn btn-fairy rounded-pill px-4">นำไปใช้</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast แจ้งเตือน -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+    <div id="fairyToast" class="toast align-items-center border-0 rounded-4 shadow-lg text-white" style="background: var(--primary-grad);" role="alert">
+      <div class="d-flex">
+        <div class="toast-body fw-medium" id="fairyToastMsg">บันทึกแล้ว!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const SUBJECT_ICONS = [
+      'fa-earth-asia', 'fa-leaf', 'fa-fish', 'fa-book-open',
+      'fa-wand-magic-sparkles', 'fa-spa', 'fa-shield-halved', 'fa-gem',
+      'fa-crown', 'fa-flask', 'fa-scroll', 'fa-feather-pointed',
+      'fa-dragon', 'fa-moon', 'fa-sun', 'fa-star',
+      'fa-fire', 'fa-droplet', 'fa-wind', 'fa-bolt',
+      'fa-music', 'fa-palette', 'fa-eye', 'fa-heart'
+    ];
+
+    const QUICK_TIMES = [
+      '19:00 น.', '20:00 น.', '20:10 น.', '20:30 น.',
+      '22:00 น.', '22:10 น.', '22:30 น.', '23:00 น.', '00:10 น.'
+    ];
+
+    const MEDALLION_PALETTES = [
+      { key: 'sky', bg: '#e0f2fe', iconColor: '#0369a1', bar: '#38bdf8', dot: '#7dd3fc' },
+      { key: 'mint', bg: '#dcfce7', iconColor: '#047857', bar: '#34d399', dot: '#6ee7b7' },
+      { key: 'aqua', bg: '#cffafe', iconColor: '#0e7490', bar: '#22d3ee', dot: '#67e8f9' },
+      { key: 'amber', bg: '#fef3c7', iconColor: '#b45309', bar: '#fbbf24', dot: '#fcd34d' },
+      { key: 'lilac', bg: '#f3e8ff', iconColor: '#6d28d9', bar: '#a855f7', dot: '#d8b4fe' },
+      { key: 'pink', bg: '#fce7f3', iconColor: '#be185d', bar: '#f472b6', dot: '#f9a8d4' },
+      { key: 'peach', bg: '#ffedd5', iconColor: '#c2410c', bar: '#fb923c', dot: '#fdba74' },
+      { key: 'indigo', bg: '#e0e7ff', iconColor: '#4338ca', bar: '#818cf8', dot: '#a5b4fc' },
+      { key: 'gold', bg: '#fef9c3', iconColor: '#a16207', bar: '#eab308', dot: '#fde047' }
+    ];
+
+    const DAY_SOFT_COLORS = [
+      '#fef9c3', '#fce7f3', '#dcfce7', '#ffedd5', '#e0f2fe', '#ede9fe', '#ffe4e6'
+    ];
+
+    const VALID_THEMES = ['pearl', 'rosewater', 'meadow', 'twilight', 'peach', 'starlight'];
+    const VALID_LAYOUTS = ['daily', 'board', 'grid', 'timeline', 'subject'];
+    const VALID_SIZES = ['landscape', 'square', 'portrait'];
+    const VALID_STYLES = ['soft', 'minimal', 'cute'];
+
+    const STORAGE_KEY = 'fairyAcademySchedule_v8';
+    const HISTORY_KEY = 'fairyAcademyHistory_v5';
+
+    let state = {
+      theme: 'pearl',
+      layoutMode: 'daily', // 'daily' | 'board' | 'grid' | 'timeline' | 'subject'
+      posterSize: 'landscape', // 'landscape' | 'square' | 'portrait'
+      posterStyle: 'soft', // 'soft' | 'minimal' | 'cute'
+      hideEmptyDays: false,
+      lastSavedAt: null,
+      migratedSub8: true,
+      migratedSub9: true,
+      meta: {
+        headerMainTitle: 'ตารางเรียน',
+        headerYearTitle: 'ชั้นปีที่ 1',
+        headerSubBadge: 'ทุกวิชาเนื้อหาเดียวกันทั้งสัปดาห์',
+        weekLabel: 'ตารางเรียนประจำสัปดาห์',
+        weekTimeZone: 'เวลาไทย',
+        footerNote1: 'จำนวนผู้เข้าเรียน : ตามที่ระบุในแต่ละวิชา',
+        footerNote2: 'ห้องเรียน : ตามที่ระบุในแต่ละวิชา',
+        footerNote3: '* ทุกวิชา...เนื้อหาเดียวกันตลอดทั้งสัปดาห์ *'
+      },
+      days: [
+        { id: 'd0', name: 'จันทร์' },
+        { id: 'd1', name: 'อังคาร' },
+        { id: 'd2', name: 'พุธ' },
+        { id: 'd3', name: 'พฤหัสบดี' },
+        { id: 'd4', name: 'ศุกร์' },
+        { id: 'd5', name: 'เสาร์' },
+        { id: 'd6', name: 'อาทิตย์' }
+      ],
+      subjects: []
+    };
+
+    let undoStack = [];
+    let currentFilter = 'all';
+    let selectedSubjectIcon = 'fa-earth-asia';
+    let selectedOrbColor = 'sky';
+    let subjectModalObj, cellModalObj, historyModalObj, dateHelperModalObj, toastObj;
+
+    function getDefaultSubjects() {
+      return [
+        {
+          id: 'sub1', name: 'วิชาศาสตร์แห่งเทพ', subname: '', seats: '40 ที่นั่ง/คลาส',
+          room: 'ห้องเรียนศาสตร์แห่งเทพ ปฐพีและวายุ', teacher: '', icon: 'fa-earth-asia', orbColor: 'sky',
+          schedule: {
+            d2: [{ time: '22:10 น.', note: '(40 ที่นั่ง/คลาส)', status: 'normal' }],
+            d3: [
+              { time: '00:10 น.', note: '(40 ที่นั่ง/คลาส)', status: 'normal' },
+              { time: '22:10 น.', note: '(40 ที่นั่ง/คลาส)', status: 'normal' }
+            ],
+            d4: [{ time: '00:10 น.', note: '(40 ที่นั่ง/คลาส)', status: 'normal' }]
+          }
+        },
+        {
+          id: 'sub2', name: 'วิชาศาสตร์แห่งสรรพชีวิต', subname: '(ศาสตร์แห่งโอสถ)', seats: 'ไม่จำกัดจำนวน',
+          room: 'เรือนกระจกฝั่งภาคเรียนทฤษฎี', teacher: '', icon: 'fa-leaf', orbColor: 'mint',
+          schedule: {
+            d2: [{ time: '20:10 น.', note: '(ไม่จำกัดจำนวน)', status: 'normal' }],
+            d4: [{ time: '20:10 น.', note: '(ไม่จำกัดจำนวน)', status: 'normal' }],
+            d6: [{ time: '22:10 น.', note: '(ไม่จำกัดจำนวน)', status: 'normal' }]
+          }
+        },
+        {
+          id: 'sub3', name: 'วิชาศาสตร์แห่งสรรพชีวิต', subname: '(สัตววิทยา)', seats: '',
+          room: 'เรือนกระจก', teacher: '', icon: 'fa-fish', orbColor: 'aqua',
+          schedule: {
+            d2: [{ time: '23:00 น.', note: '-', status: 'normal' }],
+            d4: [{ time: '23:00 น.', note: '-', status: 'normal' }]
+          }
+        },
+        {
+          id: 'sub4', name: 'วิชาประวัติศาสตร์แห่งเอเทร่า', subname: '', seats: 'ไม่จำกัดจำนวน',
+          room: 'ห้องประวัติศาสตร์เอเทร่า (ใต้ห้องสมุด)', teacher: '', icon: 'fa-book-open', orbColor: 'amber',
+          schedule: {
+            d4: [{ time: '22:10 น.', note: '(ไม่จำกัดจำนวน)', status: 'normal' }],
+            d6: [{ time: '22:10 น.', note: '(ไม่จำกัดจำนวน)', status: 'normal' }]
+          }
+        },
+        {
+          id: 'sub5', name: 'วิชาศาสตร์สร้างสรรค์', subname: '', seats: '',
+          room: 'ประกาศในวันเรียน หรือล่วงหน้า 1 วัน', teacher: '', icon: 'fa-wand-magic-sparkles', orbColor: 'lilac',
+          schedule: {
+            d2: [{ time: '20:00 น.', note: '-', status: 'normal' }],
+            d3: [{ time: '20:00 น.', note: '-', status: 'normal' }],
+            d4: [
+              { time: '20:00 น.', note: '-', status: 'normal' },
+              { time: '22:30 น.', note: '-', status: 'normal' }
+            ],
+            d5: [{ time: 'ยกเลิกคลาส', note: '', status: 'cancelled' }],
+            d6: [{ time: '20:00 น.', note: '-', status: 'normal' }]
+          }
+        },
+        {
+          id: 'sub6', name: 'วิชาศาสตร์แห่งการเยียวยา', subname: '', seats: '',
+          room: 'จะประกาศให้ทราบอีกครั้งก่อนเวลาเรียน', teacher: '', icon: 'fa-spa', orbColor: 'pink',
+          schedule: {
+            d2: [{ time: '20:30 น. / 22:30 น.', note: '', status: 'normal' }],
+            d3: [{ time: '22:30 น.', note: '-', status: 'normal' }],
+            d4: [{ time: '23:00 น.', note: '-', status: 'normal' }],
+            d5: [{ time: 'ยกเลิกคลาส', note: '', status: 'cancelled' }],
+            d6: [{ time: '20:30 น. / 22:30 น.', note: '', status: 'normal' }]
+          }
+        },
+        {
+          id: 'sub7', name: 'วิชาศาสตร์จู่โจม', subname: '', seats: '',
+          room: 'ห้องวิชาศาสตร์จู่โจม', teacher: '', icon: 'fa-shield-halved', orbColor: 'peach',
+          schedule: {
+            d2: [{ time: '23:00 น.', note: '-', status: 'normal' }],
+            d4: [{ time: '20:00 น.', note: '-', status: 'normal' }],
+            d5: [{ time: '23:00 น.', note: '-', status: 'normal' }]
+          }
+        },
+        {
+          id: 'sub8', name: 'วิชาอารยะสัมพันธ์', subname: '', seats: '50 คน',
+          room: 'ห้องแลคเชอร์', teacher: '', icon: 'fa-scroll', orbColor: 'indigo',
+          schedule: {}
+        },
+        {
+          id: 'sub9', name: 'คลาสพิเศษ', subname: '', seats: '',
+          room: 'ระบุสถานที่แต่ละรอบ', teacher: '', icon: 'fa-star', orbColor: 'gold',
+          schedule: {}
+        }
+      ];
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      subjectModalObj = new bootstrap.Modal(document.getElementById('subjectModal'));
+      cellModalObj = new bootstrap.Modal(document.getElementById('cellModal'));
+      historyModalObj = new bootstrap.Modal(document.getElementById('historyModal'));
+      dateHelperModalObj = new bootstrap.Modal(document.getElementById('dateHelperModal'));
+      toastObj = new bootstrap.Toast(document.getElementById('fairyToast'), { delay: 2200 });
+
+      loadState();
+      renderPickers();
+      refreshFilterDropdown();
+      renderMainContent();
+      updateLastSavedUI();
+      updateUndoButton();
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          manualSaveSnapshot();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          const active = document.activeElement;
+          const isEditingText = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
+          if (!isEditingText && undoStack.length > 0) {
+            e.preventDefault();
+            undoLastAction();
+          }
+        }
+      });
+    });
+
+    function loadState() {
+      const savedV8 = localStorage.getItem(STORAGE_KEY);
+      const savedOld = localStorage.getItem('fairyAcademySchedule_v7') || localStorage.getItem('fairyAcademySchedule_v6');
+      const raw = savedV8 || savedOld;
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            hideEmptyDays: Boolean(parsed.hideEmptyDays),
+            meta: { ...state.meta, ...(parsed.meta || {}) }
+          };
+          if (!VALID_THEMES.includes(state.theme)) state.theme = 'pearl';
+          if (!VALID_LAYOUTS.includes(state.layoutMode)) state.layoutMode = 'daily';
+          if (!VALID_SIZES.includes(state.posterSize)) state.posterSize = 'landscape';
+          if (!VALID_STYLES.includes(state.posterStyle)) state.posterStyle = 'soft';
+
+          let needsMigrationSave = false;
+
+          if (!parsed.migratedSub8) {
+            const exists = state.subjects.some(s => s.id === 'sub8' || (s.name && s.name.includes('อารยะสัมพันธ์')));
+            if (!exists) {
+              state.subjects.push({
+                id: 'sub8', name: 'วิชาอารยะสัมพันธ์', subname: '', seats: '50 คน',
+                room: 'ห้องแลคเชอร์', teacher: '', icon: 'fa-scroll', orbColor: 'indigo',
+                schedule: {}
+              });
+            }
+            state.migratedSub8 = true;
+            needsMigrationSave = true;
+          }
+
+          if (!parsed.migratedSub9) {
+            const existsSpecial = state.subjects.some(s => s.id === 'sub9' || (s.name && s.name.includes('คลาสพิเศษ')));
+            if (!existsSpecial) {
+              state.subjects.push({
+                id: 'sub9', name: 'คลาสพิเศษ', subname: '', seats: '',
+                room: 'ระบุสถานที่แต่ละรอบ', teacher: '', icon: 'fa-star', orbColor: 'gold',
+                schedule: {}
+              });
+            }
+            state.migratedSub9 = true;
+            needsMigrationSave = true;
+          }
+
+          if (needsMigrationSave) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          }
+        } catch (e) { console.error(e); }
+      } else {
+        state.subjects = getDefaultSubjects();
+        state.migratedSub8 = true;
+        state.migratedSub9 = true;
+        state.lastSavedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      syncDOMFromState();
+    }
+
+    function syncDOMFromState() {
+      document.body.setAttribute('data-theme', state.theme || 'pearl');
+      const poster = document.getElementById('capture-area');
+      if (poster) {
+        poster.setAttribute('data-size', state.posterSize || 'landscape');
+        poster.setAttribute('data-style', state.posterStyle || 'soft');
+      }
+      const sizeSel = document.getElementById('posterSizeSelect');
+      if (sizeSel) sizeSel.value = state.posterSize || 'landscape';
+      const styleSel = document.getElementById('posterStyleSelect');
+      if (styleSel) styleSel.value = state.posterStyle || 'soft';
+
+      Object.keys(state.meta).forEach(k => {
+        const el = document.getElementById(k);
+        if (el) el.innerText = state.meta[k];
+      });
+      updateLayoutButtons();
+      updateHideEmptyBtn();
+    }
+
+    function recordUndo() {
+      undoStack.push(JSON.stringify(state));
+      if (undoStack.length > 20) undoStack.shift();
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      const btn = document.getElementById('btnUndo');
+      if (btn) btn.disabled = undoStack.length === 0;
+    }
+
+    function undoLastAction() {
+      if (undoStack.length === 0) return;
+      const prevRaw = undoStack.pop();
+      try {
+        state = JSON.parse(prevRaw);
+        saveState();
+        syncDOMFromState();
+        refreshFilterDropdown();
+        renderMainContent();
+        updateUndoButton();
+        showToast('ย้อนกลับการแก้ไขล่าสุดแล้วค่ะ ↩️');
+      } catch (e) { console.error(e); }
+    }
+
+    function saveState() {
+      state.lastSavedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateLastSavedUI();
+    }
+
+    function setLayout(mode) {
+      state.layoutMode = mode;
+      updateLayoutButtons();
+      saveState();
+      renderMainContent();
+    }
+
+    function setPosterSize(size) {
+      state.posterSize = VALID_SIZES.includes(size) ? size : 'landscape';
+      syncDOMFromState();
+      saveState();
+      renderMainContent();
+    }
+
+    function setPosterStyle(style) {
+      state.posterStyle = VALID_STYLES.includes(style) ? style : 'soft';
+      syncDOMFromState();
+      saveState();
+    }
+
+    function updateLayoutButtons() {
+      document.getElementById('btnLayoutDaily').classList.toggle('active', state.layoutMode === 'daily');
+      document.getElementById('btnLayoutBoard').classList.toggle('active', state.layoutMode === 'board');
+      document.getElementById('btnLayoutGrid').classList.toggle('active', state.layoutMode === 'grid');
+      document.getElementById('btnLayoutTimeline').classList.toggle('active', state.layoutMode === 'timeline');
+      document.getElementById('btnLayoutSubject').classList.toggle('active', state.layoutMode === 'subject');
+    }
+
+    function toggleHideEmptyDays() {
+      state.hideEmptyDays = !state.hideEmptyDays;
+      updateHideEmptyBtn();
+      saveState();
+      renderMainContent();
+    }
+
+    function updateHideEmptyBtn() {
+      const btn = document.getElementById('btnHideEmpty');
+      if (!btn) return;
+      btn.classList.toggle('btn-secondary', state.hideEmptyDays);
+      btn.classList.toggle('text-white', state.hideEmptyDays);
+      btn.classList.toggle('btn-light', !state.hideEmptyDays);
+      btn.innerHTML = state.hideEmptyDays
+        ? '<i class="fa-regular fa-eye me-1"></i> แสดงทุกวัน'
+        : '<i class="fa-regular fa-eye-slash me-1 text-slate-500"></i> ซ่อนวันว่าง';
+    }
+
+    function refreshFilterDropdown() {
+      const sel = document.getElementById('filterSelect');
+      if (!sel) return;
+      const prev = currentFilter;
+      let opts = `
+        <option value="all">แสดงทั้งหมด</option>
+        <option value="special">เฉพาะคลาสพิเศษเท่านั้น</option>
+      `;
+      state.subjects.forEach(s => {
+        opts += `<option value="subj:${s.id}">เฉพาะวิชา: ${escapeHtml(s.name)} ${escapeHtml(s.subname || '')}</option>`;
+      });
+      sel.innerHTML = opts;
+      if ([...sel.options].some(o => o.value === prev)) {
+        sel.value = prev;
+      } else {
+        currentFilter = 'all';
+        sel.value = 'all';
+      }
+      document.getElementById('btnResetFilter').classList.toggle('d-none', currentFilter === 'all');
+    }
+
+    function setFilter(val) {
+      currentFilter = val;
+      const sel = document.getElementById('filterSelect');
+      if (sel) sel.value = val;
+      document.getElementById('btnResetFilter').classList.toggle('d-none', val === 'all');
+      renderMainContent();
+    }
+
+    function formatThaiDateTime(isoStr) {
+      if (!isoStr) return 'ยังไม่ได้บันทึก';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return 'ยังไม่ได้บันทึก';
+      const day = d.getDate();
+      const month = THAI_MONTHS_SHORT[d.getMonth()];
+      const year = d.getFullYear() + 543;
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const ss = String(d.getSeconds()).padStart(2, '0');
+      return `${day} ${month} ${year} • ${hh}:${mm}:${ss} น.`;
+    }
+
+    function updateLastSavedUI() {
+      const el = document.getElementById('lastSavedDisplay');
+      el.textContent = state.lastSavedAt ? `บันทึกล่าสุด: ${formatThaiDateTime(state.lastSavedAt)}` : 'ยังไม่ได้บันทึก';
+    }
+
+    function manualSaveSnapshot() {
+      saveState();
+      const history = getHistoryList();
+      history.unshift({
+        id: 'snap_' + Date.now(),
+        savedAt: state.lastSavedAt,
+        title: `${state.meta.headerMainTitle} ${state.meta.headerYearTitle}`,
+        subjectCount: state.subjects.length,
+        data: JSON.parse(JSON.stringify(state))
+      });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 10)));
+      showToast('บันทึกข้อมูลและเก็บจุดบันทึกล่าสุดแล้วค่ะ 💾');
+    }
+
+    function getHistoryList() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function openHistoryModal() {
+      const list = getHistoryList();
+      const box = document.getElementById('historyListContainer');
+      if (list.length === 0) {
+        box.innerHTML = `<div class="text-center text-muted py-4 text-sm">ยังไม่มีประวัติจุดบันทึกค่ะ กดปุ่ม <b>"บันทึก"</b> สีเขียวด้านบนเพื่อสร้างจุดบันทึกแรกได้เลย</div>`;
+      } else {
+        box.innerHTML = list.map(item => `
+          <div class="p-2.5 rounded-3 border bg-white flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div>
+              <div class="fw-semibold text-sm">${escapeHtml(item.title)}</div>
+              <div class="text-xs text-muted">
+                <i class="fa-regular fa-clock me-1"></i>${formatThaiDateTime(item.savedAt)} • ${item.subjectCount} รายวิชา
+              </div>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="restoreSnapshot('${item.id}')" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-xs">
+                <i class="fa-solid fa-rotate-left me-1"></i> กู้คืน
+              </button>
+              <button onclick="deleteSnapshot('${item.id}')" class="btn btn-sm btn-outline-danger rounded-pill px-2 text-xs">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      historyModalObj.show();
+    }
+
+    function restoreSnapshot(id) {
+      const list = getHistoryList();
+      const found = list.find(x => x.id === id);
+      if (!found || !confirm('ต้องการกู้คืนตารางจากจุดบันทึกนี้ใช่ไหมคะ?')) return;
+      recordUndo();
+      state = JSON.parse(JSON.stringify(found.data));
+      saveState();
+      loadState();
+      refreshFilterDropdown();
+      renderMainContent();
+      historyModalObj.hide();
+      showToast('กู้คืนข้อมูลจากจุดบันทึกสำเร็จค่ะ ✨');
+    }
+
+    function deleteSnapshot(id) {
+      const list = getHistoryList().filter(x => x.id !== id);
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+      openHistoryModal();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fairy-schedule-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.subjects || !parsed.days) throw new Error('Invalid format');
+          recordUndo();
+          state = parsed;
+          saveState();
+          loadState();
+          refreshFilterDropdown();
+          renderMainContent();
+          historyModalObj.hide();
+          showToast('นำเข้าไฟล์สำรองเรียบร้อยแล้วค่ะ 📂');
+        } catch {
+          alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจากเว็บนี้ค่ะ');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ตัวช่วยใส่วันที่ประจำสัปดาห์
+    function openDateHelperModal() {
+      const dateInput = document.getElementById('weekStartDateInput');
+      if (!dateInput.value) {
+        const now = new Date();
+        const day = now.getDay();
+        const diffToMon = (day === 0 ? -6 : 1 - day);
+        const mon = new Date(now);
+        mon.setDate(now.getDate() + diffToMon);
+        dateInput.value = mon.toISOString().slice(0, 10);
+      }
+      dateHelperModalObj.show();
+    }
+
+    function stripDateFromDayName(name) {
+      return String(name || '').replace(/\s+\d{1,2}\s+[ก-ฮ.]+\s*$/, '').trim() || name;
+    }
+
+    function applyWeeklyDates() {
+      const val = document.getElementById('weekStartDateInput').value;
+      if (!val) { alert('กรุณาเลือกวันที่เริ่มต้นก่อนนะคะ'); return; }
+      const start = new Date(val + 'T00:00:00');
+      if (isNaN(start.getTime())) return;
+
+      recordUndo();
+      const appendDays = document.getElementById('chkAppendDayDate').checked;
+      const updateBadge = document.getElementById('chkUpdateWeekBadge').checked;
+
+      if (appendDays) {
+        state.days.forEach((d, idx) => {
+          const cur = new Date(start);
+          cur.setDate(start.getDate() + idx);
+          const base = stripDateFromDayName(d.name);
+          d.name = `${base} ${cur.getDate()} ${THAI_MONTHS_SHORT[cur.getMonth()]}`;
+        });
+      }
+
+      if (updateBadge && state.days.length > 0) {
+        const end = new Date(start);
+        end.setDate(start.getDate() + state.days.length - 1);
+        const startText = `${start.getDate()} ${THAI_MONTHS_SHORT[start.getMonth()]}`;
+        const endText = `${end.getDate()} ${THAI_MONTHS_SHORT[end.getMonth()]} ${end.getFullYear() + 543}`;
+        state.meta.weekLabel = `${startText} - ${endText}`;
+      }
+
+      saveState();
+      syncDOMFromState();
+      renderMainContent();
+      dateHelperModalObj.hide();
+      showToast('ใส่วันที่ประจำสัปดาห์เรียบร้อยค่ะ 📅');
+    }
+
+    function clearWeeklyDates() {
+      recordUndo();
+      state.days.forEach(d => { d.name = stripDateFromDayName(d.name); });
+      state.meta.weekLabel = 'ตารางเรียนประจำสัปดาห์';
+      saveState();
+      syncDOMFromState();
+      renderMainContent();
+      dateHelperModalObj.hide();
+      showToast('ล้างวันที่ออกจากชื่อวันแล้วค่ะ');
+    }
+
+    function singleLineEdit(e, el) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        el.blur();
+      }
+    }
+
+    function saveMetaField(key, text) {
+      const cleaned = text.trim();
+      if (state.meta[key] === cleaned) return;
+      recordUndo();
+      state.meta[key] = cleaned;
+      saveState();
+    }
+
+    function saveDayName(dayId, value) {
+      const day = state.days.find(d => d.id === dayId);
+      if (!day) return;
+      const cleaned = value.trim() || 'วัน';
+      if (day.name === cleaned) return;
+      recordUndo();
+      day.name = cleaned;
+      saveState();
+    }
+
+    function addDayColumn() {
+      recordUndo();
+      state.days.push({ id: 'd_' + Date.now(), name: 'วันใหม่' });
+      saveState();
+      renderMainContent();
+      showToast('เพิ่มวันใหม่เรียบร้อยค่ะ');
+    }
+
+    function removeDayColumn(dayId) {
+      if (state.days.length <= 1) {
+        alert('ต้องมีอย่างน้อย 1 วันในตารางค่ะ');
+        return;
+      }
+      if (!confirm('ต้องการลบวันนี้ออกจากตารางใช่ไหมคะ?')) return;
+      recordUndo();
+      state.days = state.days.filter(d => d.id !== dayId);
+      saveState();
+      renderMainContent();
+      showToast('ลบวันเรียบร้อยค่ะ');
+    }
+
+    function clearAllTimeSlots() {
+      if (!confirm('ต้องการล้างช่วงเวลาเรียนทั้งหมด (คงรายวิชาไว้) ใช่ไหมคะ?')) return;
+      recordUndo();
+      state.subjects.forEach(s => { s.schedule = {}; });
+      saveState();
+      renderMainContent();
+      showToast('ล้างช่วงเวลาทั้งหมดเรียบร้อยค่ะ ✨');
+    }
+
+    function clearSubjectTimeSlots() {
+      const id = document.getElementById('editSubjectId').value;
+      const subj = state.subjects.find(x => x.id === id);
+      if (!subj) return;
+      if (!confirm(`ต้องการล้างช่วงเวลาเรียนทั้งหมดของ "${subj.name}" ใช่ไหมคะ?`)) return;
+      recordUndo();
+      subj.schedule = {};
+      saveState();
+      renderMainContent();
+      subjectModalObj.hide();
+      showToast(`ล้างช่วงเวลาของ ${subj.name} เรียบร้อยค่ะ`);
+    }
+
+    function showToast(msg) {
+      document.getElementById('fairyToastMsg').innerHTML = `<i class="fa-solid fa-wand-magic-sparkles me-2"></i>${msg}`;
+      toastObj.show();
+    }
+
+    function setTheme(themeName) {
+      state.theme = themeName;
+      document.body.setAttribute('data-theme', themeName);
+      saveState();
+      showToast('เปลี่ยนโทนสีเรียบร้อยค่ะ ✨');
+    }
+
+    function togglePreviewMode() {
+      document.body.classList.toggle('preview-mode');
+      const isPreview = document.body.classList.contains('preview-mode');
+      document.getElementById('btnPreviewMode').innerHTML = isPreview
+        ? '<i class="fa-solid fa-pen me-1 text-amber-600"></i> แก้ไข'
+        : '<i class="fa-regular fa-eye me-1 text-sky-600"></i> พรีวิว';
+    }
+
+    function parseMinutes(timeStr) {
+      const m = String(timeStr || '').match(/(\d{1,2})[:.](\d{2})/);
+      if (!m) return 9999;
+      return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    }
+
+    function extractStartTimeKey(timeStr) {
+      const m = String(timeStr || '').match(/(\d{1,2})[:.](\d{2})/);
+      if (!m) return null;
+      return `${String(parseInt(m[1], 10)).padStart(2, '0')}:${m[2]}`;
+    }
+
+    function computeScheduleStats() {
+      let totalClasses = 0;
+      let specialClasses = 0;
+      let cancelledClasses = 0;
+      let conflictCount = 0;
+
+      state.days.forEach(day => {
+        const timeMap = {};
+        state.subjects.forEach(subj => {
+          const slots = (subj.schedule && subj.schedule[day.id]) ? subj.schedule[day.id] : [];
+          slots.forEach(slot => {
+            totalClasses++;
+            if (slot.status === 'special') specialClasses++;
+            else if (slot.status === 'cancelled') cancelledClasses++;
+            if (slot.status !== 'cancelled') {
+              const key = extractStartTimeKey(slot.time);
+              if (key) timeMap[key] = (timeMap[key] || 0) + 1;
+            }
+          });
+        });
+        Object.values(timeMap).forEach(cnt => {
+          if (cnt > 1) conflictCount++;
+        });
+      });
+
+      return { totalClasses, specialClasses, cancelledClasses, conflictCount };
+    }
+
+    function updateStatsBar() {
+      const bar = document.getElementById('statsSummaryBar');
+      if (!bar) return;
+      const st = computeScheduleStats();
+      bar.innerHTML = `
+        <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 fw-medium">${state.subjects.length} รายวิชา</span>
+        <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 fw-medium">${st.totalClasses} คลาส/สัปดาห์</span>
+        ${st.specialClasses > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 fw-medium">★ คลาสพิเศษ ${st.specialClasses}</span>` : ''}
+        ${st.cancelledClasses > 0 ? `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 fw-medium">ยกเลิก ${st.cancelledClasses}</span>` : ''}
+        ${st.conflictCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 fw-semibold border border-rose-200"><i class="fa-solid fa-triangle-exclamation me-1"></i>เวลาตรงกัน ${st.conflictCount} ช่วง</span>` : ''}
+      `;
+    }
+
+    function matchesFilter(subj, slot) {
+      if (currentFilter === 'all') return true;
+      if (currentFilter === 'special') return slot.status === 'special' || subj.id === 'sub9' || (subj.name && subj.name.includes('คลาสพิเศษ'));
+      if (currentFilter.startsWith('subj:')) return subj.id === currentFilter.slice(5);
+      return true;
+    }
+
+    function getDayEventsAndConflicts(dayId) {
+      const dayEvents = [];
+      const timeCounts = {};
+      state.subjects.forEach((subj, sIdx) => {
+        const slots = (subj.schedule && subj.schedule[dayId]) ? subj.schedule[dayId] : [];
+        slots.forEach(slot => {
+          if (slot.status !== 'cancelled') {
+            const key = extractStartTimeKey(slot.time);
+            if (key) timeCounts[key] = (timeCounts[key] || 0) + 1;
+          }
+          if (matchesFilter(subj, slot)) {
+            dayEvents.push({ subj, sIdx, slot, mins: parseMinutes(slot.time), timeKey: extractStartTimeKey(slot.time) });
+          }
+        });
+      });
+      dayEvents.sort((a, b) => a.mins - b.mins);
+      return { dayEvents, timeCounts };
+    }
+
+    function renderMainContent() {
+      updateStatsBar();
+      if (state.layoutMode === 'daily') renderDailyEasyView();
+      else if (state.layoutMode === 'board') renderBoardView();
+      else if (state.layoutMode === 'grid') renderCleanGridView();
+      else if (state.layoutMode === 'timeline') renderTimelineView();
+      else renderSubjectCardsView();
+    }
+
+    // =====================================================
+    // รูปแบบที่ 1: ดูเรียงตามวัน (Daily Rows)
+    // =====================================================
+    function renderDailyEasyView() {
+      const container = document.getElementById('mainContentArea');
+      let html = `<div class="daily-list">`;
+      let renderedDayCount = 0;
+
+      state.days.forEach((day, dIdx) => {
+        const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length];
+        const { dayEvents, timeCounts } = getDayEventsAndConflicts(day.id);
+
+        const isEmpty = dayEvents.length === 0;
+        if (state.hideEmptyDays && isEmpty) return;
+        renderedDayCount++;
+
+        html += `<div class="day-row-card ${isEmpty ? 'day-row-empty' : ''}">
+          <div class="day-sidebar-pill" style="background: ${dayBg};">
+            <button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1" title="ลบวัน">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-base leading-tight">${escapeHtml(day.name)}</div>
+            <div class="text-xs text-slate-600 mt-0.5">${isEmpty ? 'ไม่มีคลาส' : `${dayEvents.length} คลาส`}</div>
+          </div>
+
+          <div class="flex-grow flex items-center">
+            ${isEmpty
+              ? `<div class="w-100 flex items-center justify-between text-sm text-slate-400 px-2">
+                  <span><i class="fa-regular fa-moon me-2"></i>วันพักผ่อน — ไม่มีคลาสเรียนในวันนี้</span>
+                  <button onclick="openCellModal('${state.subjects[0]?.id || ''}', '${day.id}')" class="edit-only btn btn-light btn-sm rounded-pill px-3 border text-xs text-slate-600">
+                    <i class="fa-solid fa-plus text-pink-500 me-1"></i> เพิ่มคลาสวันนี้
+                  </button>
+                </div>`
+              : `<div class="day-classes-grid">
+                  ${dayEvents.map(ev => renderClassCardHTML(ev, day.id, timeCounts)).join('')}
+                </div>`
+            }
+          </div>
+
+          ${!isEmpty ? `<div class="edit-only flex items-center">
+            <button onclick="openCellModal('${state.subjects[0]?.id || ''}', '${day.id}')" class="btn btn-light btn-sm rounded-circle w-8 h-8 p-0 border text-pink-500" title="เพิ่มคลาสในวันนี้">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>` : ''}
+        </div>`;
+      });
+
+      if (renderedDayCount === 0) {
+        html += `<div class="day-row-card justify-center py-4 text-slate-500 text-sm">
+          <span>ยังไม่มีคลาสที่ตรงกับเงื่อนไขตัวกรองในขณะนี้ — ลองกด "ล้าง" หรือ "แสดงทุกวัน" ค่ะ</span>
+        </div>`;
+      }
+
+      html += `</div>`;
+      html += renderSubjectManageFooterBar();
+      container.innerHTML = html;
+    }
+
+    function renderClassCardHTML(ev, dayId, timeCounts) {
+      const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length];
+      const isCancel = ev.slot.status === 'cancelled';
+      const isSpecial = ev.slot.status === 'special';
+      const hasConflict = !isCancel && ev.timeKey && timeCounts[ev.timeKey] > 1;
+      const boxCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : '');
+      const timeText = escapeHtml(ev.slot.time || '').replace(/\n/g, ' / ');
+      const seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats ? `(${ev.subj.seats})` : '');
+      const displayTopic = (ev.slot.topic || '').trim();
+      const displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room;
+      const displayTeacher = (ev.slot.teacher && ev.slot.teacher.trim()) ? ev.slot.teacher.trim() : (ev.subj.teacher || '').trim();
+
+      return `<div class="class-box ${boxCls}" onclick="openCellModal('${ev.subj.id}', '${dayId}')" style="border-top: 3px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};">
+        <div>
+          <div class="flex items-center justify-between gap-1 mb-1.5 flex-wrap">
+            <span class="fw-bold text-[15px]" style="color: ${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">
+              ${isCancel
+                ? '<i class="fa-solid fa-circle-xmark me-1"></i>ยกเลิกคลาส'
+                : (isSpecial
+                    ? `<i class="fa-solid fa-star text-amber-500 me-1 text-xs"></i>${timeText}`
+                    : `<i class="fa-regular fa-clock me-1 text-xs opacity-75"></i>${timeText}`)}
+            </span>
+            <div class="flex items-center gap-1">
+              ${hasConflict ? `<span class="edit-only text-[10px] px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-300 fw-semibold"><i class="fa-solid fa-triangle-exclamation"></i> ชนกัน</span>` : ''}
+              ${!isCancel && seatLabel ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-white border text-slate-600 fw-medium">${escapeHtml(seatLabel.replace(/[()]/g, ''))}</span>` : ''}
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2 mb-1">
+            <span class="w-6 h-6 rounded-lg d-inline-flex align-items-center justify-content-center flex-shrink-0 mt-0.5" style="background:${med.bg}; color:${med.iconColor}; font-size:0.75rem;">
+              <i class="fa-solid ${ev.subj.icon || 'fa-star'}"></i>
+            </span>
+            <div class="fw-semibold text-[13.5px] leading-snug text-slate-800">
+              ${escapeHtml(ev.subj.name)}
+              ${ev.subj.subname ? `<span class="text-xs fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}
+            </div>
+          </div>
+
+          ${!isCancel && displayTopic ? `<div class="mt-1 px-2 py-0.5 rounded-lg bg-amber-100/80 border border-amber-200 text-[12px] fw-semibold text-amber-900 leading-snug">
+            <i class="fa-solid fa-bookmark text-[10px] text-amber-600 me-1"></i>${escapeHtml(displayTopic)}
+          </div>` : ''}
+        </div>
+
+        ${(displayRoom || displayTeacher) ? `<div class="text-[11.5px] text-slate-600 mt-1.5 pt-1 border-t border-slate-200/70 space-y-0.5">
+          ${displayRoom ? `<div class="flex items-start gap-1"><i class="fa-solid fa-location-dot text-[10px] mt-1 text-amber-500"></i><span>${escapeHtml(displayRoom)}</span></div>` : ''}
+          ${!isCancel && displayTeacher ? `<div class="flex items-start gap-1 text-slate-500"><i class="fa-solid fa-chalkboard-user text-[10px] mt-1 text-indigo-400"></i><span>ผู้สอน: ${escapeHtml(displayTeacher)}</span></div>` : ''}
+        </div>` : ''}
+      </div>`;
+    }
+
+    // =====================================================
+    // รูปแบบที่ 2: บอร์ดคอลัมน์ 7 วัน (Calendar Columns)
+    // =====================================================
+    function renderBoardView() {
+      const container = document.getElementById('mainContentArea');
+      const visibleDays = [];
+      state.days.forEach((day, dIdx) => {
+        const { dayEvents, timeCounts } = getDayEventsAndConflicts(day.id);
+        if (state.hideEmptyDays && dayEvents.length === 0) return;
+        visibleDays.push({ day, dIdx, dayEvents, timeCounts });
+      });
+
+      let colsCount = visibleDays.length || 1;
+      if (state.posterSize === 'square') colsCount = Math.min(colsCount, 4);
+      else if (state.posterSize === 'portrait') colsCount = Math.min(colsCount, 3);
+      else colsCount = Math.min(colsCount, 7);
+
+      let html = `<div class="board-grid" style="grid-template-columns: repeat(${colsCount}, minmax(0, 1fr));">`;
+
+      if (visibleDays.length === 0) {
+        html += `<div class="day-row-card justify-center py-4 text-slate-500 text-sm" style="grid-column: 1 / -1;">
+          ยังไม่มีคลาสที่ตรงกับเงื่อนไขตัวกรองในขณะนี้ — ลองกด "ล้าง" หรือ "แสดงทุกวัน" ค่ะ
+        </div>`;
+      } else {
+        visibleDays.forEach(({ day, dIdx, dayEvents, timeCounts }) => {
+          const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length];
+          html += `<div class="board-col-card">
+            <div class="board-col-head" style="background:${dayBg};">
+              <button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+              <div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>
+              <div class="text-[11px] text-slate-600">${dayEvents.length === 0 ? 'ว่าง' : `${dayEvents.length} คลาส`}</div>
+            </div>
+
+            <div class="flex flex-col gap-2 flex-grow">
+              ${dayEvents.length === 0
+                ? `<div class="text-center text-xs text-slate-400 py-5 my-auto"><i class="fa-regular fa-moon d-block mb-1 text-base"></i>ไม่มีคลาส</div>`
+                : dayEvents.map(ev => {
+                    const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length];
+                    const isCancel = ev.slot.status === 'cancelled';
+                    const isSpecial = ev.slot.status === 'special';
+                    const hasConflict = !isCancel && ev.timeKey && timeCounts[ev.timeKey] > 1;
+                    const extraCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : '');
+                    const timeText = escapeHtml(ev.slot.time || '').replace(/\n/g, ' / ');
+                    const seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats ? ev.subj.seats : '');
+                    const displayTopic = (ev.slot.topic || '').trim();
+                    const displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room;
+
+                    return `<div class="board-slot-card ${extraCls}" onclick="openCellModal('${ev.subj.id}', '${day.id}')" style="border-left: 3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};">
+                      <div class="flex items-center justify-between gap-1 mb-1">
+                        <span class="fw-bold text-xs" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">
+                          ${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${timeText}` : timeText)}
+                        </span>
+                        ${hasConflict ? `<span class="edit-only text-[9px] px-1 rounded bg-rose-100 text-rose-700 fw-semibold">ชนกัน</span>` : ''}
+                      </div>
+                      <div class="fw-semibold text-[12.5px] leading-snug text-slate-800">
+                        ${escapeHtml(ev.subj.name)}
+                        ${ev.subj.subname ? `<span class="text-[11px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}
+                      </div>
+                      ${!isCancel && displayTopic ? `<div class="text-[11px] fw-semibold text-amber-900 bg-amber-100/75 rounded px-1.5 py-0.5 mt-1">${escapeHtml(displayTopic)}</div>` : ''}
+                      ${!isCancel && seatLabel ? `<div class="text-[10.5px] text-slate-500 mt-1"><i class="fa-solid fa-users text-[9px] text-pink-400 me-1"></i>${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}
+                      ${displayRoom ? `<div class="text-[10.5px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-1"></i>${escapeHtml(displayRoom)}</div>` : ''}
+                    </div>`;
+                  }).join('')
+              }
+            </div>
+
+            <button onclick="openCellModal('${state.subjects[0]?.id || ''}', '${day.id}')" class="edit-only btn btn-light btn-sm rounded-pill border text-[11px] text-pink-600 w-100 mt-auto">
+              <i class="fa-solid fa-plus me-1"></i>เพิ่มคลาส
+            </button>
+          </div>`;
+        });
+      }
+
+      html += `</div>`;
+      html += renderSubjectManageFooterBar();
+      container.innerHTML = html;
+    }
+
+    // =====================================================
+    // รูปแบบที่ 3: ตารางรวม (วิชา × วัน)
+    // =====================================================
+    function renderCleanGridView() {
+      const container = document.getElementById('mainContentArea');
+      const firstColW = state.posterSize === 'portrait' ? 210 : (state.posterSize === 'square' ? 260 : 320);
+
+      const visibleSubjects = state.subjects.filter(subj => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter.startsWith('subj:')) return subj.id === currentFilter.slice(5);
+        if (currentFilter === 'special') {
+          if (subj.id === 'sub9' || (subj.name && subj.name.includes('คลาสพิเศษ'))) return true;
+          return state.days.some(d => ((subj.schedule && subj.schedule[d.id]) || []).some(sl => sl.status === 'special'));
+        }
+        return true;
+      });
+
+      let html = `<div class="clean-grid" style="grid-template-columns: ${firstColW}px repeat(${state.days.length}, minmax(0, 1fr));">`;
+
+      html += `<div class="grid-head-cell flex-row gap-2">
+        <i class="fa-solid fa-book-open text-pink-500"></i>
+        <span>รายวิชา</span>
+      </div>`;
+
+      state.days.forEach((day, dIdx) => {
+        const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length];
+        html += `<div class="grid-head-cell" style="background: ${dayBg};">
+          <button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <span contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)">${escapeHtml(day.name)}</span>
+        </div>`;
+      });
+
+      visibleSubjects.forEach(subj => {
+        const sIdx = state.subjects.findIndex(x => x.id === subj.id);
+        const med = MEDALLION_PALETTES.find(p => p.key === subj.orbColor) || MEDALLION_PALETTES[sIdx % MEDALLION_PALETTES.length];
+
+        html += `<div class="grid-subj-cell">
+          <div class="subj-icon-circle" style="background: ${med.bg}; color: ${med.iconColor};">
+            <i class="fa-solid ${subj.icon || 'fa-star'}"></i>
+          </div>
+          <div class="flex-grow min-w-0 leading-snug">
+            <div class="fw-bold text-[13.5px]" style="color: var(--title-ink);">
+              ${escapeHtml(subj.name)}
+              ${subj.subname ? `<div class="text-xs fw-semibold text-slate-600">${escapeHtml(subj.subname)}</div>` : ''}
+            </div>
+            ${subj.seats ? `<div class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-users text-[10px] text-pink-500 me-1"></i>${escapeHtml(subj.seats)}</div>` : ''}
+            ${subj.room ? `<div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-[10px] text-amber-500 me-1"></i>${escapeHtml(subj.room)}</div>` : ''}
+            ${subj.teacher ? `<div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(subj.teacher)}</div>` : ''}
+          </div>
+          <div class="edit-only position-absolute top-1.5 end-1.5 flex gap-1 opacity-75 hover:opacity-100">
+            ${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-[9px]"><i class="fa-solid fa-arrow-up"></i></button>` : ''}
+            ${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-[9px]"><i class="fa-solid fa-arrow-down"></i></button>` : ''}
+            <button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-pink-600 text-[9px]"><i class="fa-solid fa-pen"></i></button>
+          </div>
+        </div>`;
+
+        state.days.forEach(day => {
+          const allSlots = (subj.schedule && subj.schedule[day.id]) ? subj.schedule[day.id] : [];
+          const slots = currentFilter === 'special'
+            ? allSlots.filter(sl => sl.status === 'special' || subj.id === 'sub9')
+            : allSlots;
+
+          html += `<div class="grid-slot-cell" onclick="openCellModal('${subj.id}', '${day.id}')">`;
+          if (slots.length === 0) {
+            html += `<span class="text-slate-300 fw-bold">·</span>`;
+          } else {
+            slots.forEach(item => {
+              if (item.status === 'cancelled') {
+                html += `<div class="grid-time-cancel">
+                  <i class="fa-solid fa-circle-xmark me-1"></i>${escapeHtml(item.time || 'ยกเลิกคลาส')}
+                </div>`;
+              } else {
+                const isSpecial = item.status === 'special';
+                const cls = isSpecial ? 'grid-time-special' : 'grid-time-pill';
+                const formattedTime = escapeHtml(item.time || '').replace(/\n/g, '<br>');
+                const slotTopic = (item.topic || '').trim();
+                const slotRoom = (item.room || '').trim();
+                const slotTeacher = (item.teacher || '').trim();
+                html += `<div class="${cls}">
+                  <div class="fw-bold text-[13px]">${isSpecial ? '<i class="fa-solid fa-star text-amber-500 me-1 text-[10px]"></i>' : ''}${formattedTime}</div>
+                  ${slotTopic ? `<div class="text-[11px] fw-semibold text-amber-900 mt-0.5 leading-tight">${escapeHtml(slotTopic)}</div>` : ''}
+                  ${item.note && item.note !== '-' ? `<div class="text-[10.5px] opacity-85">${escapeHtml(item.note)}</div>` : ''}
+                  ${slotRoom ? `<div class="text-[10px] text-amber-800 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] me-0.5"></i>${escapeHtml(slotRoom)}</div>` : ''}
+                  ${slotTeacher ? `<div class="text-[10px] opacity-80 mt-0.5 leading-tight"><i class="fa-solid fa-chalkboard-user text-[9px] me-0.5"></i>${escapeHtml(slotTeacher)}</div>` : ''}
+                </div>`;
+              }
+            });
+          }
+          html += `</div>`;
+        });
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // =====================================================
+    // รูปแบบที่ 4: ไทม์ไลน์ (วัน × คาบเวลาเรียนจริง)
+    // =====================================================
+    function renderTimelineView() {
+      const container = document.getElementById('mainContentArea');
+      const timeKeySet = new Set();
+      let hasUntimedSlot = false;
+
+      state.days.forEach(day => {
+        state.subjects.forEach(subj => {
+          const slots = (subj.schedule && subj.schedule[day.id]) ? subj.schedule[day.id] : [];
+          slots.forEach(slot => {
+            if (!matchesFilter(subj, slot)) return;
+            const k = extractStartTimeKey(slot.time);
+            if (k) timeKeySet.add(k);
+            else hasUntimedSlot = true;
+          });
+        });
+      });
+
+      const timeColumns = [...timeKeySet].sort((a, b) => parseMinutes(a) - parseMinutes(b));
+      if (hasUntimedSlot) timeColumns.push('__untimed__');
+
+      if (timeColumns.length === 0) {
+        container.innerHTML = `<div class="day-row-card justify-center py-5 text-slate-500 text-sm flex-col items-center gap-2">
+          <div><i class="fa-regular fa-clock text-2xl text-pink-400"></i></div>
+          <div>ยังไม่มีช่วงเวลาเรียนที่แสดงในไทม์ไลน์ค่ะ</div>
+          <button onclick="openCellModal('${state.subjects[0]?.id || ''}', '${state.days[0]?.id || ''}')" class="edit-only btn btn-fairy btn-sm rounded-pill px-4 mt-1">
+            <i class="fa-solid fa-plus me-1"></i> เพิ่มเวลาเรียน
+          </button>
+        </div>` + renderSubjectManageFooterBar();
+        return;
+      }
+
+      const dayColW = state.posterSize === 'portrait' ? 120 : 155;
+      let html = `<div class="clean-grid" style="grid-template-columns: ${dayColW}px repeat(${timeColumns.length}, minmax(0, 1fr));">`;
+
+      html += `<div class="grid-head-cell flex-row gap-1.5">
+        <i class="fa-regular fa-clock text-pink-500"></i>
+        <span>วัน / เวลา</span>
+      </div>`;
+
+      timeColumns.forEach(tk => {
+        const isUntimed = tk === '__untimed__';
+        html += `<div class="grid-head-cell" style="${isUntimed ? 'background:#fff1f2; color:#be123c;' : ''}">
+          <span class="fw-bold text-sm">${isUntimed ? 'ยกเลิก / อื่นๆ' : `${tk} น.`}</span>
+        </div>`;
+      });
+
+      let renderedRows = 0;
+      state.days.forEach((day, dIdx) => {
+        const { dayEvents } = getDayEventsAndConflicts(day.id);
+        if (state.hideEmptyDays && dayEvents.length === 0) return;
+        renderedRows++;
+
+        const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length];
+        html += `<div class="grid-head-cell" style="background:${dayBg};">
+          <button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>
+          <div class="text-[11px] text-slate-600 fw-normal">${dayEvents.length === 0 ? 'ว่าง' : `${dayEvents.length} คลาส`}</div>
+        </div>`;
+
+        timeColumns.forEach(tk => {
+          const matches = dayEvents.filter(ev => (ev.timeKey || '__untimed__') === tk);
+          if (matches.length === 0) {
+            html += `<div class="grid-slot-cell" onclick="openCellModal('${state.subjects[0]?.id || ''}', '${day.id}')">
+              <span class="text-slate-300 fw-bold">·</span>
+            </div>`;
+          } else {
+            html += `<div class="grid-slot-cell justify-start p-1.5 gap-1.5">
+              ${matches.map(ev => {
+                const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length];
+                const isCancel = ev.slot.status === 'cancelled';
+                const isSpecial = ev.slot.status === 'special';
+                const displayTopic = (ev.slot.topic || '').trim();
+                const displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room;
+                const seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats ? ev.subj.seats : '');
+                const cardCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : 'bg-slate-50 border border-slate-200');
+
+                return `<div onclick="openCellModal('${ev.subj.id}', '${day.id}')" class="w-100 rounded-xl p-2 text-start ${cardCls}" style="border-left: 3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};">
+                  <div class="fw-bold text-[12px] leading-snug" style="color:${isCancel ? '#be123c' : 'var(--title-ink)'};">
+                    ${isSpecial ? '★ ' : ''}${escapeHtml(ev.subj.name)}
+                    ${ev.subj.subname ? `<span class="text-[10.5px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}
+                  </div>
+                  ${isCancel
+                    ? `<div class="text-[11px] text-rose-700 fw-semibold mt-0.5">${escapeHtml(ev.slot.time || 'ยกเลิกคลาส')}</div>`
+                    : `${ev.slot.time && ev.slot.time.includes('/') ? `<div class="text-[10.5px] text-slate-600 fw-medium">${escapeHtml(ev.slot.time)}</div>` : ''}
+                       ${displayTopic ? `<div class="text-[10.5px] fw-semibold text-amber-900 bg-amber-100/80 rounded px-1.5 py-0.5 mt-0.5">${escapeHtml(displayTopic)}</div>` : ''}
+                       ${seatLabel ? `<div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}
+                       ${displayRoom ? `<div class="text-[10px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-0.5"></i>${escapeHtml(displayRoom)}</div>` : ''}`
+                  }
+                </div>`;
+              }).join('')}
+            </div>`;
+          }
+        });
+      });
+
+      if (renderedRows === 0) {
+        html += `<div class="day-row-card justify-center py-4 text-slate-500 text-sm" style="grid-column: 1 / -1;">
+          ยังไม่มีข้อมูลที่ตรงกับตัวกรองค่ะ
+        </div>`;
+      }
+
+      html += `</div>`;
+      html += renderSubjectManageFooterBar();
+      container.innerHTML = html;
+    }
+
+    // =====================================================
+    // รูปแบบที่ 5: การ์ดแยกตามรายวิชา (Subject Cards)
+    // =====================================================
+    function renderSubjectCardsView() {
+      const container = document.getElementById('mainContentArea');
+      const visibleSubjects = state.subjects.filter(subj => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter.startsWith('subj:')) return subj.id === currentFilter.slice(5);
+        if (currentFilter === 'special') {
+          if (subj.id === 'sub9' || (subj.name && subj.name.includes('คลาสพิเศษ'))) return true;
+          return state.days.some(d => ((subj.schedule && subj.schedule[d.id]) || []).some(sl => sl.status === 'special'));
+        }
+        return true;
+      });
+
+      let html = `<div class="subject-cards-grid">`;
+
+      visibleSubjects.forEach(subj => {
+        const sIdx = state.subjects.findIndex(x => x.id === subj.id);
+        const med = MEDALLION_PALETTES.find(p => p.key === subj.orbColor) || MEDALLION_PALETTES[sIdx % MEDALLION_PALETTES.length];
+
+        const daySlots = [];
+        state.days.forEach((day, dIdx) => {
+          const slots = (subj.schedule && subj.schedule[day.id]) ? subj.schedule[day.id] : [];
+          slots.forEach(slot => {
+            if (currentFilter === 'special' && slot.status !== 'special' && subj.id !== 'sub9') return;
+            daySlots.push({ day, dIdx, slot });
+          });
+        });
+
+        html += `<div class="subj-card-box" style="border-top: 4px solid ${med.bar};">
+          <div>
+            <!-- หัวการ์ดวิชา -->
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div class="flex items-start gap-2.5">
+                <div class="subj-icon-circle" style="background:${med.bg}; color:${med.iconColor};">
+                  <i class="fa-solid ${subj.icon || 'fa-star'}"></i>
+                </div>
+                <div class="leading-snug">
+                  <div class="subj-card-title fw-bold text-[15.5px]" style="color:var(--title-ink);">
+                    ${escapeHtml(subj.name)}
+                  </div>
+                  ${subj.subname ? `<div class="text-xs fw-semibold text-slate-600">${escapeHtml(subj.subname)}</div>` : ''}
+                  <div class="flex flex-wrap gap-1.5 mt-1">
+                    ${subj.seats ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-100"><i class="fa-solid fa-users text-[9px] me-1"></i>${escapeHtml(subj.seats)}</span>` : ''}
+                    ${subj.teacher ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100"><i class="fa-solid fa-chalkboard-user text-[9px] me-1"></i>${escapeHtml(subj.teacher)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="edit-only flex gap-1 flex-shrink-0">
+                ${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>` : ''}
+                ${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>` : ''}
+                <button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-pink-600 text-[10px]" title="แก้ไขวิชา"><i class="fa-solid fa-pen"></i></button>
+              </div>
+            </div>
+
+            ${subj.room ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mb-2.5 border border-slate-100">
+              <i class="fa-solid fa-location-dot text-amber-500 me-1.5"></i>${escapeHtml(subj.room)}
+            </div>` : ''}
+
+            <!-- รายการวัน-เวลาเรียน -->
+            <div class="space-y-1.5 mb-2">
+              ${daySlots.length === 0
+                ? `<div class="text-center text-xs text-slate-400 py-3 border border-dashed rounded-xl">ยังไม่ได้กำหนดวัน-เวลาเรียน</div>`
+                : daySlots.map(({ day, dIdx, slot }) => {
+                    const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length];
+                    const isCancel = slot.status === 'cancelled';
+                    const isSpecial = slot.status === 'special';
+                    const rowCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : '');
+                    const slotTopic = (slot.topic || '').trim();
+                    const slotRoom = (slot.room || '').trim();
+                    const slotTeacher = (slot.teacher || '').trim();
+                    const slotNote = slot.note && slot.note !== '-' ? slot.note : '';
+
+                    return `<div onclick="openCellModal('${subj.id}', '${day.id}')" class="subj-day-row ${rowCls}">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs fw-bold px-2 py-0.5 rounded-lg text-slate-800" style="background:${dayBg};">${escapeHtml(day.name)}</span>
+                          <span class="fw-bold text-sm" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">
+                            ${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${escapeHtml(slot.time)}` : escapeHtml(slot.time))}
+                          </span>
+                        </div>
+                        ${!isCancel && slotNote ? `<span class="text-[11px] text-slate-500">${escapeHtml(slotNote.replace(/[()]/g, ''))}</span>` : ''}
+                      </div>
+                      ${!isCancel && (slotTopic || slotRoom || slotTeacher) ? `<div class="mt-1 ps-1 text-[11.5px] space-y-0.5">
+                        ${slotTopic ? `<div class="fw-semibold text-amber-900"><i class="fa-solid fa-bookmark text-[10px] text-amber-600 me-1"></i>${escapeHtml(slotTopic)}</div>` : ''}
+                        ${slotRoom ? `<div class="text-slate-600"><i class="fa-solid fa-location-dot text-[10px] text-amber-500 me-1"></i>${escapeHtml(slotRoom)}</div>` : ''}
+                        ${slotTeacher ? `<div class="text-slate-500"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(slotTeacher)}</div>` : ''}
+                      </div>` : ''}
+                    </div>`;
+                  }).join('')
+              }
+            </div>
+          </div>
+
+          <button onclick="openCellModal('${subj.id}', '${state.days[0]?.id || ''}')" class="edit-only btn btn-light btn-sm rounded-pill border text-xs text-pink-600 w-100 mt-1">
+            <i class="fa-solid fa-plus me-1"></i> จัดการวัน-เวลาวิชานี้
+          </button>
+        </div>`;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function renderSubjectManageFooterBar() {
+      return `<div class="edit-only mt-3 p-2.5 rounded-2xl bg-white/85 border border-white flex flex-wrap items-center gap-1.5 shadow-sm">
+        <span class="text-xs fw-semibold text-slate-600 me-1"><i class="fa-solid fa-pen me-1 text-pink-500"></i>จัดการรายวิชา:</span>
+        ${state.subjects.map((s, idx) => {
+          const med = MEDALLION_PALETTES.find(p => p.key === s.orbColor) || MEDALLION_PALETTES[idx % MEDALLION_PALETTES.length];
+          return `<div class="inline-flex items-center bg-white border rounded-pill px-2 py-0.5 gap-1 shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-circle d-inline-block" style="background:${med.bar};"></span>
+            <button onclick="openSubjectModal('${s.id}')" class="btn btn-link btn-sm p-0 text-xs text-slate-700 text-decoration-none fw-medium">
+              ${escapeHtml(s.name)} ${escapeHtml(s.subname || '')}
+            </button>
+            ${idx > 0 ? `<button onclick="moveSubject(${idx}, -1)" class="btn btn-link p-0 text-[10px] text-slate-400 hover:text-slate-700" title="เลื่อนซ้าย"><i class="fa-solid fa-chevron-left"></i></button>` : ''}
+            ${idx < state.subjects.length - 1 ? `<button onclick="moveSubject(${idx}, 1)" class="btn btn-link p-0 text-[10px] text-slate-400 hover:text-slate-700" title="เลื่อนขวา"><i class="fa-solid fa-chevron-right"></i></button>` : ''}
+          </div>`;
+        }).join('')}
+      </div>`;
+    }
+
+    // =====================================================
+    // Modal จัดการวิชา & เวลาเรียน
+    // =====================================================
+    function renderPickers() {
+      document.getElementById('orbColorPicker').innerHTML = MEDALLION_PALETTES.map(p =>
+        `<div class="orb-color-dot ${p.key === selectedOrbColor ? 'active' : ''}" data-orb="${p.key}" style="background:${p.dot}" onclick="selectOrbColor('${p.key}')"></div>`
+      ).join('');
+
+      document.getElementById('subjectIconPicker').innerHTML = SUBJECT_ICONS.map(ic =>
+        `<div class="icon-pick-btn ${ic === selectedSubjectIcon ? 'active' : ''}" data-icon="${ic}" onclick="selectSubjectIcon('${ic}')">
+          <i class="fa-solid ${ic}"></i>
+        </div>`
+      ).join('');
+    }
+
+    function selectOrbColor(key) {
+      selectedOrbColor = key;
+      document.querySelectorAll('.orb-color-dot').forEach(el => el.classList.toggle('active', el.dataset.orb === key));
+    }
+
+    function selectSubjectIcon(ic) {
+      selectedSubjectIcon = ic;
+      document.querySelectorAll('.icon-pick-btn').forEach(el => el.classList.toggle('active', el.dataset.icon === ic));
+    }
+
+    function openSubjectModal(subjId = null) {
+      if (subjId) {
+        const s = state.subjects.find(x => x.id === subjId);
+        if (!s) return;
+        document.getElementById('subjectModalTitle').textContent = 'แก้ไขรายวิชา';
+        document.getElementById('editSubjectId').value = s.id;
+        document.getElementById('subjName').value = s.name;
+        document.getElementById('subjSubname').value = s.subname || '';
+        document.getElementById('subjTeacher').value = s.teacher || '';
+        document.getElementById('subjSeats').value = s.seats || '';
+        document.getElementById('subjRoom').value = s.room || '';
+        document.getElementById('btnDeleteSubject').classList.remove('d-none');
+        document.getElementById('btnClearSubjTime').classList.remove('d-none');
+        selectOrbColor(s.orbColor || 'sky');
+        selectSubjectIcon(s.icon || 'fa-star');
+      } else {
+        document.getElementById('subjectModalTitle').textContent = 'เพิ่มรายวิชาใหม่';
+        document.getElementById('editSubjectId').value = '';
+        document.getElementById('subjName').value = '';
+        document.getElementById('subjSubname').value = '';
+        document.getElementById('subjTeacher').value = '';
+        document.getElementById('subjSeats').value = '';
+        document.getElementById('subjRoom').value = '';
+        document.getElementById('btnDeleteSubject').classList.add('d-none');
+        document.getElementById('btnClearSubjTime').classList.add('d-none');
+        selectOrbColor(MEDALLION_PALETTES[Math.floor(Math.random() * MEDALLION_PALETTES.length)].key);
+        selectSubjectIcon('fa-wand-magic-sparkles');
+      }
+      subjectModalObj.show();
+    }
+
+    function saveSubject() {
+      const id = document.getElementById('editSubjectId').value;
+      const name = document.getElementById('subjName').value.trim();
+      const subname = document.getElementById('subjSubname').value.trim();
+      const teacher = document.getElementById('subjTeacher').value.trim();
+      const seats = document.getElementById('subjSeats').value.trim();
+      const room = document.getElementById('subjRoom').value.trim();
+
+      if (!name) { alert('กรุณากรอกชื่อวิชาก่อนนะคะ 🌸'); return; }
+
+      recordUndo();
+      if (id) {
+        const idx = state.subjects.findIndex(x => x.id === id);
+        if (idx !== -1) state.subjects[idx] = { ...state.subjects[idx], name, subname, teacher, seats, room, icon: selectedSubjectIcon, orbColor: selectedOrbColor };
+      } else {
+        state.subjects.push({
+          id: 'sub_' + Date.now(), name, subname, teacher, seats, room,
+          icon: selectedSubjectIcon, orbColor: selectedOrbColor, schedule: {}
+        });
+      }
+
+      saveState();
+      refreshFilterDropdown();
+      renderMainContent();
+      subjectModalObj.hide();
+      showToast('บันทึกรายวิชาเรียบร้อยค่ะ!');
+    }
+
+    function deleteSubject() {
+      const id = document.getElementById('editSubjectId').value;
+      if (!confirm('ต้องการลบวิชานี้ออกจากตารางใช่ไหมคะ?')) return;
+      recordUndo();
+      state.subjects = state.subjects.filter(x => x.id !== id);
+      saveState();
+      refreshFilterDropdown();
+      renderMainContent();
+      subjectModalObj.hide();
+      showToast('ลบรายวิชาเรียบร้อยค่ะ');
+    }
+
+    function moveSubject(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= state.subjects.length) return;
+      recordUndo();
+      const temp = state.subjects[index];
+      state.subjects[index] = state.subjects[target];
+      state.subjects[target] = temp;
+      saveState();
+      refreshFilterDropdown();
+      renderMainContent();
+    }
+
+    function openCellModal(subjId, dayId) {
+      if (state.subjects.length === 0) { alert('กรุณาเพิ่มรายวิชาก่อนนะคะ'); return; }
+
+      const subjSel = document.getElementById('cellSubjSelect');
+      subjSel.innerHTML = state.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)} ${escapeHtml(s.subname || '')}</option>`).join('');
+      subjSel.value = subjId || state.subjects[0].id;
+
+      const daySel = document.getElementById('cellDaySelect');
+      daySel.innerHTML = state.days.map(d => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
+      daySel.value = dayId || state.days[0].id;
+
+      loadCellEditorItems();
+      cellModalObj.show();
+    }
+
+    function loadCellEditorItems() {
+      const subjId = document.getElementById('cellSubjSelect').value;
+      const dayId = document.getElementById('cellDaySelect').value;
+      const subj = state.subjects.find(x => x.id === subjId);
+      const day = state.days.find(d => d.id === dayId);
+      if (!subj || !day) return;
+
+      document.getElementById('cellModalTitle').textContent = `${subj.name} ${subj.subname || ''}`;
+      document.getElementById('cellModalSubtitle').textContent = `วัน${day.name}`;
+
+      const list = document.getElementById('cellSlotsList');
+      list.innerHTML = '';
+
+      const isSpecialSubject = subj.id === 'sub9' || (subj.name && subj.name.includes('คลาสพิเศษ'));
+      const existing = (subj.schedule && subj.schedule[dayId]) ? subj.schedule[dayId] : [];
+      if (existing.length === 0) {
+        addCellSlotItem(isSpecialSubject ? 'special' : 'normal');
+      } else {
+        existing.forEach(item => addCellSlotItem(item.status, item.time, item.note, item.topic || '', item.room || '', item.teacher || ''));
+      }
+
+      const copyBox = document.getElementById('copyDaysContainer');
+      copyBox.innerHTML = state.days
+        .filter(d => d.id !== dayId)
+        .map(d => `
+          <label class="copy-day-pill cursor-pointer select-none">
+            <input type="checkbox" class="d-none copy-day-cb" value="${d.id}" />
+            <span class="d-inline-block text-xs px-2.5 py-1 rounded-pill border bg-white text-slate-600">${escapeHtml(d.name)}</span>
+          </label>
+        `).join('');
+    }
+
+    function toggleSpecialFields(selectEl) {
+      const card = selectEl.closest('.cell-slot-editor');
+      const box = card.querySelector('.special-fields-box');
+      const noteWrap = card.querySelector('.slot-note-wrap');
+      const chipsWrap = card.querySelector('.quick-time-chips');
+      const timeInput = card.querySelector('.slot-time');
+      const val = selectEl.value;
+
+      if (val === 'special') {
+        box.classList.remove('d-none');
+      } else {
+        box.classList.add('d-none');
+      }
+
+      if (val === 'cancelled') {
+        if (!timeInput.value.trim()) timeInput.value = 'ยกเลิกคลาส';
+        noteWrap.classList.add('d-none');
+        chipsWrap.classList.add('d-none');
+      } else {
+        noteWrap.classList.remove('d-none');
+        chipsWrap.classList.remove('d-none');
+        if (timeInput.value.trim() === 'ยกเลิกคลาส') timeInput.value = '20:00 น.';
+      }
+    }
+
+    function setQuickTime(btn, timeStr) {
+      const card = btn.closest('.cell-slot-editor');
+      card.querySelector('.slot-time').value = timeStr;
+    }
+
+    function addCellSlotItem(status = 'normal', timeVal = '', noteVal, topicVal = '', roomVal = '', teacherVal = '') {
+      const list = document.getElementById('cellSlotsList');
+      const defaultTime = status === 'cancelled' ? (timeVal || 'ยกเลิกคลาส') : (timeVal || '20:00 น.');
+      const defaultNote = status === 'cancelled'
+        ? ''
+        : (noteVal !== undefined ? noteVal : (status === 'special' ? '' : '-'));
+      const showSpecialBox = status === 'special' || Boolean(topicVal) || Boolean(roomVal) || Boolean(teacherVal);
+
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded-3 border bg-light cell-slot-editor';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <select onchange="toggleSpecialFields(this)" class="form-select form-select-sm w-auto rounded-pill slot-status">
+            <option value="normal" ${status === 'normal' ? 'selected' : ''}>🔵 เวลาเรียนปกติ</option>
+            <option value="special" ${status === 'special' ? 'selected' : ''}>🟡 คลาสพิเศษ/สำคัญ</option>
+            <option value="cancelled" ${status === 'cancelled' ? 'selected' : ''}>🔴 ยกเลิกคลาส</option>
+          </select>
+          <button type="button" onclick="this.closest('.cell-slot-editor').remove()" class="btn btn-sm btn-outline-danger rounded-circle w-7 h-7 p-0">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="row g-2">
+          <div class="col-6">
+            <label class="text-xs text-muted">เวลาเรียน</label>
+            <input type="text" class="form-control form-control-sm slot-time" value="${escapeHtml(defaultTime)}" />
+          </div>
+          <div class="col-6 slot-note-wrap ${status === 'cancelled' ? 'd-none' : ''}">
+            <label class="text-xs text-muted">ข้อความรอง / จำนวนที่นั่ง</label>
+            <input type="text" class="form-control form-control-sm slot-note" value="${escapeHtml(defaultNote)}" placeholder="เช่น 50 คน หรือ ไม่จำกัด" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1 mt-2 quick-time-chips ${status === 'cancelled' ? 'd-none' : ''}">
+          ${QUICK_TIMES.map(t => `<button type="button" onclick="setQuickTime(this, '${t}')" class="time-chip-btn">${t}</button>`).join('')}
+        </div>
+        <div class="row g-2 mt-1.5 special-fields-box ${showSpecialBox && status !== 'cancelled' ? '' : 'd-none'}">
+          <div class="col-4">
+            <label class="text-xs text-amber-800 fw-medium"><i class="fa-solid fa-bookmark me-1"></i>หัวข้อคลาสพิเศษ</label>
+            <input type="text" class="form-control form-control-sm slot-topic border-warning-subtle" value="${escapeHtml(topicVal)}" placeholder="เช่น กิจกรรมพิเศษ" />
+          </div>
+          <div class="col-4">
+            <label class="text-xs text-amber-800 fw-medium"><i class="fa-solid fa-location-dot me-1"></i>สถานที่ (รอบนี้)</label>
+            <input type="text" class="form-control form-control-sm slot-room border-warning-subtle" value="${escapeHtml(roomVal)}" placeholder="เช่น ลานกว้าง" />
+          </div>
+          <div class="col-4">
+            <label class="text-xs text-amber-800 fw-medium"><i class="fa-solid fa-chalkboard-user me-1"></i>ผู้สอน (ถ้ามี)</label>
+            <input type="text" class="form-control form-control-sm slot-teacher border-warning-subtle" value="${escapeHtml(teacherVal)}" placeholder="เช่น อ.อาเทอร์" />
+          </div>
+        </div>
+      `;
+      list.appendChild(card);
+    }
+
+    function clearCellSlots() {
+      const subjId = document.getElementById('cellSubjSelect').value;
+      const dayId = document.getElementById('cellDaySelect').value;
+      const subj = state.subjects.find(x => x.id === subjId);
+      recordUndo();
+      if (subj && subj.schedule) delete subj.schedule[dayId];
+      saveState();
+      renderMainContent();
+      cellModalObj.hide();
+      showToast('ล้างข้อมูลช่องนี้เรียบร้อยค่ะ');
+    }
+
+    function saveCellModal() {
+      const subjId = document.getElementById('cellSubjSelect').value;
+      const dayId = document.getElementById('cellDaySelect').value;
+      const subj = state.subjects.find(x => x.id === subjId);
+      if (!subj) return;
+
+      const items = [];
+      document.querySelectorAll('.cell-slot-editor').forEach(el => {
+        const status = el.querySelector('.slot-status').value;
+        const time = el.querySelector('.slot-time').value.trim();
+        const note = el.querySelector('.slot-note').value.trim();
+        const topic = el.querySelector('.slot-topic') ? el.querySelector('.slot-topic').value.trim() : '';
+        const room = el.querySelector('.slot-room') ? el.querySelector('.slot-room').value.trim() : '';
+        const teacher = el.querySelector('.slot-teacher') ? el.querySelector('.slot-teacher').value.trim() : '';
+        if (time || status === 'cancelled') {
+          items.push({
+            status,
+            time: time || 'ยกเลิกคลาส',
+            note,
+            topic: status === 'cancelled' ? '' : topic,
+            room: status === 'cancelled' ? '' : room,
+            teacher: status === 'cancelled' ? '' : teacher
+          });
+        }
+      });
+
+      recordUndo();
+      if (!subj.schedule) subj.schedule = {};
+      if (items.length === 0) delete subj.schedule[dayId];
+      else subj.schedule[dayId] = items;
+
+      const copyDays = [...document.querySelectorAll('.copy-day-cb:checked')].map(cb => cb.value);
+      copyDays.forEach(targetDayId => {
+        if (items.length === 0) delete subj.schedule[targetDayId];
+        else subj.schedule[targetDayId] = JSON.parse(JSON.stringify(items));
+      });
+
+      saveState();
+      renderMainContent();
+      cellModalObj.hide();
+      showToast(copyDays.length > 0
+        ? `บันทึกเวลาเรียนและคัดลอกไป ${copyDays.length} วันเรียบร้อยค่ะ ✨`
+        : 'บันทึกเวลาเรียนเรียบร้อยค่ะ ✨');
+    }
+
+    function exportPNG() {
+      const target = document.getElementById('capture-area');
+      const wasPreview = document.body.classList.contains('preview-mode');
+      document.body.classList.add('preview-mode');
+      showToast('กำลังบันทึกภาพตารางเรียน PNG สักครู่นะคะ 📸');
+
+      setTimeout(() => {
+        html2canvas(target, { scale: 2, useCORS: true, backgroundColor: null }).then(canvas => {
+          if (!wasPreview) document.body.classList.remove('preview-mode');
+          const safeTitle = (state.meta.headerMainTitle || 'timetable').replace(/[\\/:*?"<>|\s]+/g, '-');
+          const safeYear = (state.meta.headerYearTitle || '').replace(/[\\/:*?"<>|\s]+/g, '-');
+          const dateTag = new Date().toISOString().slice(0, 10);
+          const link = document.createElement('a');
+          link.download = `${safeTitle}${safeYear ? '-' + safeYear : ''}-${state.layoutMode}-${state.posterSize}-${dateTag}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        });
+      }, 150);
+    }
+
+    function resetToDefault() {
+      if (!confirm('ต้องการรีเซ็ตกลับเป็นข้อมูลตัวอย่างตั้งต้นหรือไม่คะ?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem('fairyAcademySchedule_v7');
+      localStorage.removeItem('fairyAcademySchedule_v6');
+      location.reload();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>

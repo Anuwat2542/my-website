@@ -641,6 +641,7 @@
               <i class="fa-solid fa-floppy-disk me-1"></i> บันทึก
             </button>
             <span class="text-[11px] text-emerald-800 fw-medium" id="lastSavedDisplay">ยังไม่ได้บันทึก</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600" id="sharedSyncStatus">ยังไม่เชื่อมฐานข้อมูล</span>
             <button onclick="openHistoryModal('snapshots')" class="btn btn-light btn-sm rounded-pill px-2 py-0.5 text-[11px] border text-slate-700">
               <i class="fa-solid fa-clock-rotate-left me-1"></i>จุดบันทึก
             </button>
@@ -1099,6 +1100,20 @@
     const EDIT_LOG_KEY = 'fairyAcademyEditLog_v1';
     const MAX_EDIT_LOGS = 30;
 
+    // ตั้งค่า Supabase ก่อนนำเว็บขึ้นใช้งานร่วมกัน
+    // ใส่ Project URL และ anon/public key จาก Supabase (ห้ามใส่ service_role key)
+    const SUPABASE_URL = 'https://eqnupaydkmdblunthbhw.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_z0kVEscai4RZrbXe0AcWpA_NBalyVoL';
+    const SUPABASE_TABLE = 'fairy_schedule';
+    const SUPABASE_ROW_ID = 'main';
+    const REMOTE_POLL_INTERVAL = 5000;
+    let remoteReady = false;
+    let remoteDirty = false;
+    let remoteSaveTimer = null;
+    let remotePollTimer = null;
+    let lastRemoteUpdatedAt = null;
+    let remoteSaveInFlight = false;
+
     let state = {
       theme: 'pearl',
       layoutMode: 'daily', // 'daily' | 'board' | 'grid' | 'timeline' | 'subject'
@@ -1225,7 +1240,7 @@
       ];
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       subjectModalObj = new bootstrap.Modal(document.getElementById('subjectModal'));
       cellModalObj = new bootstrap.Modal(document.getElementById('cellModal'));
       historyModalObj = new bootstrap.Modal(document.getElementById('historyModal'));
@@ -1233,6 +1248,7 @@
       toastObj = new bootstrap.Toast(document.getElementById('fairyToast'), { delay: 2200 });
 
       loadState();
+      await initializeSharedSync();
       renderPickers();
       refreshFilterDropdown();
       renderMainContent();
@@ -1431,6 +1447,130 @@
         pendingEditLog = null;
       }
       updateLastSavedUI();
+      if (remoteReady) scheduleRemoteSave();
+    }
+
+    function isSupabaseConfigured() {
+      return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(SUPABASE_URL) &&
+        SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith('ใส่_');
+    }
+
+    function setSyncStatus(message, tone = 'muted') {
+      const el = document.getElementById('sharedSyncStatus');
+      if (!el) return;
+      const styles = {
+        muted: 'bg-slate-100 text-slate-600',
+        good: 'bg-emerald-100 text-emerald-700',
+        busy: 'bg-amber-100 text-amber-700',
+        bad: 'bg-rose-100 text-rose-700'
+      };
+      el.className = `text-[11px] px-2 py-0.5 rounded-full ${styles[tone] || styles.muted}`;
+      el.textContent = message;
+    }
+
+    function supabaseHeaders(extra = {}) {
+      return {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        ...extra
+      };
+    }
+
+    async function fetchRemoteState() {
+      const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${encodeURIComponent(SUPABASE_ROW_ID)}&select=id,payload,updated_at`;
+      const response = await fetch(url, { headers: supabaseHeaders() });
+      if (!response.ok) throw new Error(`อ่านฐานข้อมูลไม่สำเร็จ (${response.status})`);
+      const rows = await response.json();
+      return rows[0] || null;
+    }
+
+    async function pushRemoteState() {
+      if (!remoteReady || remoteSaveInFlight) return;
+      remoteSaveInFlight = true;
+      setSyncStatus('กำลังบันทึก...', 'busy');
+      try {
+        const stamp = new Date().toISOString();
+        const payload = JSON.parse(JSON.stringify(state));
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+          method: 'POST',
+          headers: supabaseHeaders({ 'Prefer': 'resolution=merge-duplicates,return=representation' }),
+          body: JSON.stringify({ id: SUPABASE_ROW_ID, payload, updated_at: stamp })
+        });
+        if (!response.ok) {
+          const detail = await response.text();
+          throw new Error(`บันทึกฐานข้อมูลไม่สำเร็จ (${response.status}): ${detail}`);
+        }
+        lastRemoteUpdatedAt = stamp;
+        remoteDirty = false;
+        setSyncStatus('ซิงก์แล้ว • ทุกคนเห็นข้อมูลนี้', 'good');
+      } catch (error) {
+        console.error('Fairy Academy sync:', error);
+        setSyncStatus('ซิงก์ไม่สำเร็จ • ตรวจการตั้งค่า', 'bad');
+      } finally {
+        remoteSaveInFlight = false;
+        if (remoteDirty) scheduleRemoteSave(500);
+      }
+    }
+
+    function scheduleRemoteSave(delay = 700) {
+      remoteDirty = true;
+      clearTimeout(remoteSaveTimer);
+      remoteSaveTimer = setTimeout(pushRemoteState, delay);
+    }
+
+    async function pollRemoteState() {
+      if (!remoteReady || remoteDirty || remoteSaveInFlight || document.visibilityState === 'hidden') return;
+      try {
+        const row = await fetchRemoteState();
+        if (!row || !row.payload || !row.updated_at) return;
+        if (!lastRemoteUpdatedAt || new Date(row.updated_at) > new Date(lastRemoteUpdatedAt)) {
+          state = { ...state, ...row.payload, meta: { ...state.meta, ...(row.payload.meta || {}) } };
+          lastRemoteUpdatedAt = row.updated_at;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          syncDOMFromState();
+          refreshFilterDropdown();
+          renderMainContent();
+          updateLastSavedUI();
+          setSyncStatus('อัปเดตข้อมูลจากเพื่อนแล้ว', 'good');
+        }
+      } catch (error) {
+        console.warn('Fairy Academy poll:', error);
+        setSyncStatus('ขาดการเชื่อมต่อ • จะลองใหม่', 'bad');
+      }
+    }
+
+    async function initializeSharedSync() {
+      if (!isSupabaseConfigured()) {
+        setSyncStatus('ยังไม่ตั้งค่า Supabase', 'bad');
+        return;
+      }
+      setSyncStatus('กำลังเชื่อมต่อ...', 'busy');
+      try {
+        const row = await fetchRemoteState();
+        if (row && row.payload) {
+          state = { ...state, ...row.payload, meta: { ...state.meta, ...(row.payload.meta || {}) } };
+          lastRemoteUpdatedAt = row.updated_at;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          syncDOMFromState();
+          setSyncStatus('เชื่อมต่อแล้ว • โหลดข้อมูลส่วนกลาง', 'good');
+        } else {
+          // ถ้ายังไม่มีข้อมูลกลาง ให้ข้อมูลปัจจุบันเป็นชุดเริ่มต้น
+          remoteReady = true;
+          remoteDirty = true;
+          await pushRemoteState();
+        }
+        remoteReady = true;
+        clearInterval(remotePollTimer);
+        remotePollTimer = setInterval(pollRemoteState, REMOTE_POLL_INTERVAL);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') pollRemoteState();
+        });
+      } catch (error) {
+        console.error('Fairy Academy initialize:', error);
+        remoteReady = false;
+        setSyncStatus('เชื่อมต่อไม่ได้ • ตรวจ URL/Key/SQL', 'bad');
+      }
     }
 
     function setLayout(mode) {
@@ -2900,10 +3040,22 @@
         beforeData: JSON.stringify(state),
         afterData: null
       });
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem('fairyAcademySchedule_v7');
-      localStorage.removeItem('fairyAcademySchedule_v6');
-      location.reload();
+      state = {
+        ...state,
+        theme: 'pearl', layoutMode: 'daily', posterSize: 'landscape', posterStyle: 'soft',
+        hideEmptyDays: false, meta: {
+          headerMainTitle: 'ตารางเรียน', headerYearTitle: 'ชั้นปีที่ 1',
+          headerSubBadge: 'ทุกวิชาเนื้อหาเดียวกันทั้งสัปดาห์', weekLabel: 'ตารางเรียนประจำสัปดาห์',
+          weekTimeZone: 'เวลาไทย', footerNote1: 'จำนวนผู้เข้าเรียน : ตามที่ระบุในแต่ละวิชา',
+          footerNote2: 'ห้องเรียน : ตามที่ระบุในแต่ละวิชา', footerNote3: '* ทุกวิชา...เนื้อหาเดียวกันตลอดทั้งสัปดาห์ *'
+        }, days: [
+          { id: 'd0', name: 'จันทร์' }, { id: 'd1', name: 'อังคาร' }, { id: 'd2', name: 'พุธ' },
+          { id: 'd3', name: 'พฤหัสบดี' }, { id: 'd4', name: 'ศุกร์' }, { id: 'd5', name: 'เสาร์' }, { id: 'd6', name: 'อาทิตย์' }
+        ], subjects: getDefaultSubjects()
+      };
+      recordUndo('รีเซ็ตตารางกลับเป็นข้อมูลตัวอย่างตั้งต้น', 'ระบบ');
+      saveState(); syncDOMFromState(); refreshFilterDropdown(); renderMainContent();
+      showToast('รีเซ็ตตารางส่วนกลางเรียบร้อยค่ะ');
     }
 
     function escapeHtml(str) {

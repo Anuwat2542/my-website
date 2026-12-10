@@ -558,6 +558,18 @@
       border-color: transparent;
     }
 
+    .history-tab-btn.active {
+      background: var(--primary-grad) !important;
+      color: #fff !important;
+      border-color: transparent !important;
+    }
+
+    .edit-log-cat-btn.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+
     body.preview-mode .edit-only { display: none !important; }
 
     @media print {
@@ -613,6 +625,10 @@
           <button onclick="undoLastAction()" id="btnUndo" disabled class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs" title="ย้อนกลับล่าสุด (Ctrl+Z)">
             <i class="fa-solid fa-reply me-1"></i> ย้อนกลับ
           </button>
+          <button onclick="openHistoryModal('editlog')" id="btnEditLog" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs" title="ดูประวัติการแก้ไขทั้งหมด">
+            <i class="fa-solid fa-list-check me-1 text-violet-600"></i> ประวัติการแก้ไข
+            <span id="editLogCountBadge" class="badge rounded-pill bg-violet-100 text-violet-700 ms-1 d-none">0</span>
+          </button>
           <button onclick="togglePreviewMode()" id="btnPreviewMode" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs">
             <i class="fa-regular fa-eye me-1 text-sky-600"></i> พรีวิว
           </button>
@@ -625,8 +641,8 @@
               <i class="fa-solid fa-floppy-disk me-1"></i> บันทึก
             </button>
             <span class="text-[11px] text-emerald-800 fw-medium" id="lastSavedDisplay">ยังไม่ได้บันทึก</span>
-            <button onclick="openHistoryModal()" class="btn btn-light btn-sm rounded-pill px-2 py-0.5 text-[11px] border text-slate-700">
-              <i class="fa-solid fa-clock-rotate-left me-1"></i>ประวัติ
+            <button onclick="openHistoryModal('snapshots')" class="btn btn-light btn-sm rounded-pill px-2 py-0.5 text-[11px] border text-slate-700">
+              <i class="fa-solid fa-clock-rotate-left me-1"></i>จุดบันทึก
             </button>
           </div>
 
@@ -903,35 +919,77 @@
     </div>
   </div>
 
-  <!-- Modal 3: ประวัติการบันทึก & สำรองไฟล์ JSON -->
+  <!-- Modal 3: ประวัติการแก้ไข & จุดบันทึก & สำรองไฟล์ JSON -->
   <div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content rounded-4 border-0 shadow-lg">
-        <div class="modal-header">
+        <div class="modal-header border-bottom-0 pb-2">
           <h5 class="modal-title fw-bold" style="color: var(--title-ink);">
-            <i class="fa-solid fa-clock-rotate-left text-emerald-600 me-2"></i>ประวัติการบันทึก & สำรองข้อมูล
+            <i class="fa-solid fa-clock-rotate-left text-violet-600 me-2"></i>ประวัติการแก้ไข & สำรองข้อมูล
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
+
+        <!-- แถบเลือกแท็บ -->
+        <div class="px-4 pb-2 border-b border-slate-100 flex flex-wrap gap-2">
+          <button type="button" id="tabBtnEditLog" onclick="switchHistoryTab('editlog')" class="btn btn-sm rounded-pill px-3 py-1.5 border bg-slate-50 fw-medium history-tab-btn">
+            <i class="fa-solid fa-list-check me-1"></i> ประวัติการแก้ไข (อัตโนมัติ)
+          </button>
+          <button type="button" id="tabBtnSnapshots" onclick="switchHistoryTab('snapshots')" class="btn btn-sm rounded-pill px-3 py-1.5 border bg-slate-50 fw-medium history-tab-btn">
+            <i class="fa-solid fa-floppy-disk me-1"></i> จุดบันทึก & สำรองไฟล์ (.json)
+          </button>
+        </div>
+
         <div class="modal-body">
-          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-3 bg-emerald-50 border border-emerald-200 mb-3">
-            <div class="text-xs">
-              <div class="fw-semibold text-emerald-900">สำรองข้อมูลลงไฟล์ (.json) เพื่อเก็บไว้หรือส่งให้เพื่อนแอดมิน</div>
-              <div class="text-emerald-700">สามารถนำเข้าไฟล์กลับมาแก้ไขต่อเมื่อไหร่ก็ได้ค่ะ</div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="exportJSON()" class="btn btn-sm btn-success rounded-pill px-3">
-                <i class="fa-solid fa-file-export me-1"></i> ส่งออกไฟล์ .json
+
+          <!-- แท็บ 1: ประวัติการแก้ไข (Edit Log) -->
+          <div id="tabPaneEditLog">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1" id="editLogCategoryFilters">
+                <button type="button" onclick="setEditLogCategory('all')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-xs edit-log-cat-btn active" data-cat="all">ทั้งหมด</button>
+                <button type="button" onclick="setEditLogCategory('เวลาเรียน')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-xs edit-log-cat-btn" data-cat="เวลาเรียน">เวลาเรียน</button>
+                <button type="button" onclick="setEditLogCategory('รายวิชา')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-xs edit-log-cat-btn" data-cat="รายวิชา">รายวิชา</button>
+                <button type="button" onclick="setEditLogCategory('วัน/วันที่')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-xs edit-log-cat-btn" data-cat="วัน/วันที่">วัน/วันที่</button>
+                <button type="button" onclick="setEditLogCategory('ข้อความ')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-xs edit-log-cat-btn" data-cat="ข้อความ">ข้อความ</button>
+                <button type="button" onclick="setEditLogCategory('ระบบ')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-xs edit-log-cat-btn" data-cat="ระบบ">ระบบ</button>
+              </div>
+              <button type="button" onclick="clearEditLogs()" id="btnClearEditLogs" class="btn btn-outline-danger btn-sm rounded-pill px-2.5 py-0.5 text-xs">
+                <i class="fa-solid fa-trash-can me-1"></i> ล้างประวัติ
               </button>
-              <label class="btn btn-sm btn-outline-success rounded-pill px-3 mb-0 cursor-pointer">
-                <i class="fa-solid fa-file-import me-1"></i> นำเข้าไฟล์ .json
-                <input type="file" accept=".json" onchange="importJSON(event)" class="d-none" />
-              </label>
             </div>
+
+            <div class="input-group input-group-sm mb-3">
+              <span class="input-group-text bg-slate-50 border-end-0 rounded-start-pill ps-3">
+                <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+              </span>
+              <input type="text" id="editLogSearchInput" oninput="renderEditLogList()" class="form-control border-start-0 rounded-end-pill" placeholder="ค้นหาประวัติ เช่น ชื่อวิชา, วันพุธ, ยกเลิกคลาส..." />
+            </div>
+
+            <div id="editLogContainer" class="space-y-2 max-h-80 overflow-y-auto pe-1"></div>
           </div>
 
-          <h6 class="text-sm fw-bold mb-2">จุดบันทึกล่าสุดในเบราว์เซอร์ (สูงสุด 10 รายการ)</h6>
-          <div id="historyListContainer" class="space-y-2 max-h-72 overflow-y-auto"></div>
+          <!-- แท็บ 2: จุดบันทึก & สำรองไฟล์ -->
+          <div id="tabPaneSnapshots" class="d-none">
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-3 bg-emerald-50 border border-emerald-200 mb-3">
+              <div class="text-xs">
+                <div class="fw-semibold text-emerald-900">สำรองข้อมูลลงไฟล์ (.json) เพื่อเก็บไว้หรือส่งให้เพื่อนแอดมิน</div>
+                <div class="text-emerald-700">สามารถนำเข้าไฟล์กลับมาแก้ไขต่อเมื่อไหร่ก็ได้ค่ะ</div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="exportJSON()" class="btn btn-sm btn-success rounded-pill px-3">
+                  <i class="fa-solid fa-file-export me-1"></i> ส่งออกไฟล์ .json
+                </button>
+                <label class="btn btn-sm btn-outline-success rounded-pill px-3 mb-0 cursor-pointer">
+                  <i class="fa-solid fa-file-import me-1"></i> นำเข้าไฟล์ .json
+                  <input type="file" accept=".json" onchange="importJSON(event)" class="d-none" />
+                </label>
+              </div>
+            </div>
+
+            <h6 class="text-sm fw-bold mb-2">จุดบันทึกล่าสุดในเบราว์เซอร์ (สูงสุด 10 รายการ)</h6>
+            <div id="historyListContainer" class="space-y-2 max-h-72 overflow-y-auto pe-1"></div>
+          </div>
+
         </div>
         <div class="modal-footer border-0">
           <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">ปิด</button>
@@ -1020,6 +1078,17 @@
       '#fef9c3', '#fce7f3', '#dcfce7', '#ffedd5', '#e0f2fe', '#ede9fe', '#ffe4e6'
     ];
 
+    const META_LABELS = {
+      headerMainTitle: 'หัวข้อหลักตาราง',
+      headerYearTitle: 'ชั้นปี / กลุ่มเรียน',
+      headerSubBadge: 'คำอธิบายใต้หัวข้อ',
+      weekLabel: 'ป้ายช่วงวันที่ / สัปดาห์',
+      weekTimeZone: 'ป้ายเขตเวลา',
+      footerNote1: 'หมายเหตุผู้เข้าเรียน',
+      footerNote2: 'หมายเหตุห้องเรียน',
+      footerNote3: 'หมายเหตุด้านล่างเพิ่มเติม'
+    };
+
     const VALID_THEMES = ['pearl', 'rosewater', 'meadow', 'twilight', 'peach', 'starlight'];
     const VALID_LAYOUTS = ['daily', 'board', 'grid', 'timeline', 'subject'];
     const VALID_SIZES = ['landscape', 'square', 'portrait'];
@@ -1027,6 +1096,8 @@
 
     const STORAGE_KEY = 'fairyAcademySchedule_v8';
     const HISTORY_KEY = 'fairyAcademyHistory_v5';
+    const EDIT_LOG_KEY = 'fairyAcademyEditLog_v1';
+    const MAX_EDIT_LOGS = 30;
 
     let state = {
       theme: 'pearl',
@@ -1060,6 +1131,9 @@
     };
 
     let undoStack = [];
+    let pendingEditLog = null;
+    let activeHistoryTab = 'editlog';
+    let currentEditLogCat = 'all';
     let currentFilter = 'all';
     let selectedSubjectIcon = 'fa-earth-asia';
     let selectedOrbColor = 'sky';
@@ -1164,6 +1238,7 @@
       renderMainContent();
       updateLastSavedUI();
       updateUndoButton();
+      updateEditLogBadge();
 
       document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
@@ -1261,10 +1336,61 @@
       updateHideEmptyBtn();
     }
 
-    function recordUndo() {
-      undoStack.push(JSON.stringify(state));
+    // =====================================================
+    // ระบบบันทึกประวัติการแก้ไข (Edit Log) & Undo
+    // =====================================================
+    function getEditLogList() {
+      try { return JSON.parse(localStorage.getItem(EDIT_LOG_KEY) || '[]'); }
+      catch { return []; }
+    }
+
+    function saveEditLogList(logs) {
+      let trimmed = logs.slice(0, MAX_EDIT_LOGS);
+      while (trimmed.length > 0) {
+        try {
+          localStorage.setItem(EDIT_LOG_KEY, JSON.stringify(trimmed));
+          return;
+        } catch (err) {
+          // กรณีพื้นที่เต็ม ให้ลดจำนวนรายการเก่าลง
+          trimmed = trimmed.slice(0, Math.max(0, trimmed.length - 3));
+        }
+      }
+    }
+
+    function appendEditLog(entry) {
+      const logs = getEditLogList();
+      logs.unshift(entry);
+      saveEditLogList(logs);
+      updateEditLogBadge();
+    }
+
+    function updateEditLogBadge() {
+      const badge = document.getElementById('editLogCountBadge');
+      if (!badge) return;
+      const count = getEditLogList().length;
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('d-none');
+      } else {
+        badge.classList.add('d-none');
+      }
+    }
+
+    function recordUndo(actionDesc = 'แก้ไขตารางเรียน', category = 'ทั่วไป', detail = '') {
+      const prevJson = JSON.stringify(state);
+      undoStack.push(prevJson);
       if (undoStack.length > 20) undoStack.shift();
       updateUndoButton();
+
+      pendingEditLog = {
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        timestamp: new Date().toISOString(),
+        action: actionDesc,
+        category: category,
+        detail: detail,
+        beforeData: prevJson,
+        afterData: null
+      };
     }
 
     function updateUndoButton() {
@@ -1274,9 +1400,19 @@
 
     function undoLastAction() {
       if (undoStack.length === 0) return;
+      const beforeUndoJson = JSON.stringify(state);
       const prevRaw = undoStack.pop();
       try {
         state = JSON.parse(prevRaw);
+        pendingEditLog = {
+          id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          timestamp: new Date().toISOString(),
+          action: 'ย้อนกลับการแก้ไขล่าสุด (Undo)',
+          category: 'ระบบ',
+          detail: 'ใช้ปุ่มย้อนกลับ / Ctrl+Z',
+          beforeData: beforeUndoJson,
+          afterData: null
+        };
         saveState();
         syncDOMFromState();
         refreshFilterDropdown();
@@ -1289,6 +1425,11 @@
     function saveState() {
       state.lastSavedAt = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (pendingEditLog) {
+        pendingEditLog.afterData = JSON.stringify(state);
+        appendEditLog(pendingEditLog);
+        pendingEditLog = null;
+      }
       updateLastSavedUI();
     }
 
@@ -1380,6 +1521,18 @@
       return `${day} ${month} ${year} • ${hh}:${mm}:${ss} น.`;
     }
 
+    function formatRelativeTime(isoStr) {
+      const diffSec = Math.floor((Date.now() - new Date(isoStr).getTime()) / 1000);
+      if (isNaN(diffSec) || diffSec < 0) return '';
+      if (diffSec < 60) return 'เมื่อสักครู่';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin} นาทีที่แล้ว`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr} ชั่วโมงที่แล้ว`;
+      const diffDay = Math.floor(diffHr / 24);
+      return `${diffDay} วันที่แล้ว`;
+    }
+
     function updateLastSavedUI() {
       const el = document.getElementById('lastSavedDisplay');
       el.textContent = state.lastSavedAt ? `บันทึกล่าสุด: ${formatThaiDateTime(state.lastSavedAt)}` : 'ยังไม่ได้บันทึก';
@@ -1404,7 +1557,160 @@
       catch { return []; }
     }
 
-    function openHistoryModal() {
+    function switchHistoryTab(tab) {
+      activeHistoryTab = tab === 'snapshots' ? 'snapshots' : 'editlog';
+      document.getElementById('tabBtnEditLog').classList.toggle('active', activeHistoryTab === 'editlog');
+      document.getElementById('tabBtnSnapshots').classList.toggle('active', activeHistoryTab === 'snapshots');
+      document.getElementById('tabPaneEditLog').classList.toggle('d-none', activeHistoryTab !== 'editlog');
+      document.getElementById('tabPaneSnapshots').classList.toggle('d-none', activeHistoryTab !== 'snapshots');
+
+      if (activeHistoryTab === 'editlog') renderEditLogList();
+      else renderSnapshotsList();
+    }
+
+    function openHistoryModal(defaultTab = 'editlog') {
+      switchHistoryTab(defaultTab);
+      historyModalObj.show();
+    }
+
+    function setEditLogCategory(cat) {
+      currentEditLogCat = cat;
+      document.querySelectorAll('.edit-log-cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderEditLogList();
+    }
+
+    function getCategoryBadgeStyle(cat) {
+      switch (cat) {
+        case 'เวลาเรียน': return 'bg-sky-50 text-sky-700 border-sky-200';
+        case 'รายวิชา': return 'bg-pink-50 text-pink-700 border-pink-200';
+        case 'วัน/วันที่': return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        case 'ข้อความ': return 'bg-amber-50 text-amber-800 border-amber-200';
+        case 'ระบบ': return 'bg-slate-100 text-slate-700 border-slate-300';
+        default: return 'bg-violet-50 text-violet-700 border-violet-200';
+      }
+    }
+
+    function summarizeStateText(jsonStr) {
+      if (!jsonStr) return '';
+      try {
+        const d = JSON.parse(jsonStr);
+        let classCount = 0;
+        (d.subjects || []).forEach(s => {
+          Object.values(s.schedule || {}).forEach(arr => { classCount += arr.length; });
+        });
+        return `${(d.subjects || []).length} รายวิชา • ${(d.days || []).length} วัน • ${classCount} คาบเรียน`;
+      } catch {
+        return '';
+      }
+    }
+
+    function renderEditLogList() {
+      const box = document.getElementById('editLogContainer');
+      if (!box) return;
+      const allLogs = getEditLogList();
+      const query = (document.getElementById('editLogSearchInput')?.value || '').trim().toLowerCase();
+
+      const clearBtn = document.getElementById('btnClearEditLogs');
+      if (clearBtn) clearBtn.disabled = allLogs.length === 0;
+
+      const filtered = allLogs.filter(item => {
+        if (currentEditLogCat !== 'all' && item.category !== currentEditLogCat) return false;
+        if (query) {
+          const hay = `${item.action} ${item.detail || ''} ${item.category || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (allLogs.length === 0) {
+        box.innerHTML = `<div class="text-center text-muted py-5 text-sm border border-dashed rounded-4 bg-slate-50">
+          <i class="fa-regular fa-clock text-2xl text-slate-400 d-block mb-2"></i>
+          ยังไม่มีประวัติการแก้ไขค่ะ<br>
+          <span class="text-xs">เมื่อมีการเพิ่ม/แก้ไขวิชา เวลาเรียน หรือข้อความ ระบบจะบันทึกให้อัตโนมัติที่นี่</span>
+        </div>`;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div class="text-center text-muted py-4 text-sm">ไม่พบประวัติการแก้ไขที่ตรงกับตัวกรองหรือคำค้นหาค่ะ</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map((item, idx) => {
+        const badgeCls = getCategoryBadgeStyle(item.category);
+        const rel = formatRelativeTime(item.timestamp);
+        const beforeSummary = summarizeStateText(item.beforeData);
+        const afterSummary = summarizeStateText(item.afterData);
+
+        return `<div class="p-3 rounded-3 border bg-white shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="flex-grow min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="text-[11px] px-2 py-0.5 rounded-full border fw-semibold ${badgeCls}">${escapeHtml(item.category || 'ทั่วไป')}</span>
+                <span class="fw-semibold text-sm text-slate-800">${escapeHtml(item.action)}</span>
+              </div>
+              ${item.detail ? `<div class="text-xs text-slate-600 mb-1"><i class="fa-solid fa-circle-info text-[10px] text-slate-400 me-1"></i>${escapeHtml(item.detail)}</div>` : ''}
+              <div class="text-[11px] text-slate-400 flex flex-wrap items-center gap-2">
+                <span><i class="fa-regular fa-clock me-1"></i>${formatThaiDateTime(item.timestamp)}${rel ? ` (${rel})` : ''}</span>
+                ${afterSummary ? `<span class="text-slate-500">• ${escapeHtml(afterSummary)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 flex-shrink-0">
+              ${item.beforeData ? `<button onclick="restoreFromEditLog('${item.id}', 'before')" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-0.5 text-[11px]" title="${escapeHtml(beforeSummary)}">
+                <i class="fa-solid fa-rotate-left me-1"></i>ก่อนแก้ไขนี้
+              </button>` : ''}
+              ${item.afterData && idx > 0 ? `<button onclick="restoreFromEditLog('${item.id}', 'after')" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-0.5 text-[11px]" title="${escapeHtml(afterSummary)}">
+                <i class="fa-solid fa-check me-1"></i>ใช้เวอร์ชันนี้
+              </button>` : ''}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function restoreFromEditLog(logId, versionType) {
+      const logs = getEditLogList();
+      const entry = logs.find(x => x.id === logId);
+      if (!entry) return;
+
+      const jsonStr = versionType === 'before' ? entry.beforeData : entry.afterData;
+      if (!jsonStr) return;
+
+      const label = versionType === 'before' ? 'ก่อน' : 'หลัง';
+      if (!confirm(`ต้องการย้อนตารางเรียนกลับไปยังสถานะ${label} "${entry.action}" ใช่ไหมคะ?`)) return;
+
+      try {
+        const restored = JSON.parse(jsonStr);
+        recordUndo(
+          `กู้คืนข้อมูล (${label}: ${entry.action})`,
+          'ระบบ',
+          `จากประวัติเมื่อ ${formatThaiDateTime(entry.timestamp)}`
+        );
+        state = restored;
+        saveState();
+        syncDOMFromState();
+        refreshFilterDropdown();
+        renderMainContent();
+        historyModalObj.hide();
+        showToast('กู้คืนข้อมูลจากประวัติการแก้ไขเรียบร้อยค่ะ ✨');
+      } catch (e) {
+        console.error(e);
+        alert('ไม่สามารถกู้คืนข้อมูลรายการนี้ได้ค่ะ');
+      }
+    }
+
+    function clearEditLogs() {
+      if (!confirm('ต้องการล้างประวัติการแก้ไขทั้งหมดใช่ไหมคะ? (ข้อมูลตารางเรียนปัจจุบันจะยังคงอยู่)')) return;
+      localStorage.removeItem(EDIT_LOG_KEY);
+      updateEditLogBadge();
+      renderEditLogList();
+      showToast('ล้างประวัติการแก้ไขแล้วค่ะ');
+    }
+
+    function renderSnapshotsList() {
       const list = getHistoryList();
       const box = document.getElementById('historyListContainer');
       if (list.length === 0) {
@@ -1429,14 +1735,13 @@
           </div>
         `).join('');
       }
-      historyModalObj.show();
     }
 
     function restoreSnapshot(id) {
       const list = getHistoryList();
       const found = list.find(x => x.id === id);
       if (!found || !confirm('ต้องการกู้คืนตารางจากจุดบันทึกนี้ใช่ไหมคะ?')) return;
-      recordUndo();
+      recordUndo('กู้คืนจากจุดบันทึก', 'ระบบ', `${found.title} (${formatThaiDateTime(found.savedAt)})`);
       state = JSON.parse(JSON.stringify(found.data));
       saveState();
       loadState();
@@ -1449,7 +1754,7 @@
     function deleteSnapshot(id) {
       const list = getHistoryList().filter(x => x.id !== id);
       localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
-      openHistoryModal();
+      renderSnapshotsList();
     }
 
     function exportJSON() {
@@ -1470,7 +1775,7 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed.subjects || !parsed.days) throw new Error('Invalid format');
-          recordUndo();
+          recordUndo('นำเข้าข้อมูลจากไฟล์สำรอง (.json)', 'ระบบ', file.name);
           state = parsed;
           saveState();
           loadState();
@@ -1510,9 +1815,11 @@
       const start = new Date(val + 'T00:00:00');
       if (isNaN(start.getTime())) return;
 
-      recordUndo();
       const appendDays = document.getElementById('chkAppendDayDate').checked;
       const updateBadge = document.getElementById('chkUpdateWeekBadge').checked;
+      const startTextPreview = `${start.getDate()} ${THAI_MONTHS_SHORT[start.getMonth()]} ${start.getFullYear() + 543}`;
+
+      recordUndo('ตั้งค่าวันที่ประจำสัปดาห์', 'วัน/วันที่', `เริ่มต้น ${startTextPreview}`);
 
       if (appendDays) {
         state.days.forEach((d, idx) => {
@@ -1539,7 +1846,7 @@
     }
 
     function clearWeeklyDates() {
-      recordUndo();
+      recordUndo('ล้างวันที่ออกจากชื่อวัน', 'วัน/วันที่', 'รีเซ็ตป้ายสัปดาห์เป็นค่าเริ่มต้น');
       state.days.forEach(d => { d.name = stripDateFromDayName(d.name); });
       state.meta.weekLabel = 'ตารางเรียนประจำสัปดาห์';
       saveState();
@@ -1559,7 +1866,9 @@
     function saveMetaField(key, text) {
       const cleaned = text.trim();
       if (state.meta[key] === cleaned) return;
-      recordUndo();
+      const oldText = state.meta[key] || '';
+      const label = META_LABELS[key] || key;
+      recordUndo(`แก้ไข${label}`, 'ข้อความ', `"${oldText}" → "${cleaned}"`);
       state.meta[key] = cleaned;
       saveState();
     }
@@ -1569,13 +1878,14 @@
       if (!day) return;
       const cleaned = value.trim() || 'วัน';
       if (day.name === cleaned) return;
-      recordUndo();
+      const oldName = day.name;
+      recordUndo(`เปลี่ยนชื่อวัน: ${oldName} → ${cleaned}`, 'วัน/วันที่');
       day.name = cleaned;
       saveState();
     }
 
     function addDayColumn() {
-      recordUndo();
+      recordUndo('เพิ่มวันใหม่ในตาราง', 'วัน/วันที่', 'เพิ่ม "วันใหม่"');
       state.days.push({ id: 'd_' + Date.now(), name: 'วันใหม่' });
       saveState();
       renderMainContent();
@@ -1587,8 +1897,9 @@
         alert('ต้องมีอย่างน้อย 1 วันในตารางค่ะ');
         return;
       }
+      const targetDay = state.days.find(d => d.id === dayId);
       if (!confirm('ต้องการลบวันนี้ออกจากตารางใช่ไหมคะ?')) return;
-      recordUndo();
+      recordUndo(`ลบวัน "${targetDay ? targetDay.name : ''}"`, 'วัน/วันที่');
       state.days = state.days.filter(d => d.id !== dayId);
       saveState();
       renderMainContent();
@@ -1597,7 +1908,7 @@
 
     function clearAllTimeSlots() {
       if (!confirm('ต้องการล้างช่วงเวลาเรียนทั้งหมด (คงรายวิชาไว้) ใช่ไหมคะ?')) return;
-      recordUndo();
+      recordUndo('ล้างช่วงเวลาเรียนทั้งหมด', 'เวลาเรียน', 'คงรายวิชาไว้ทั้งหมด');
       state.subjects.forEach(s => { s.schedule = {}; });
       saveState();
       renderMainContent();
@@ -1609,7 +1920,7 @@
       const subj = state.subjects.find(x => x.id === id);
       if (!subj) return;
       if (!confirm(`ต้องการล้างช่วงเวลาเรียนทั้งหมดของ "${subj.name}" ใช่ไหมคะ?`)) return;
-      recordUndo();
+      recordUndo(`ล้างเวลาเรียนของวิชา "${subj.name}"`, 'เวลาเรียน');
       subj.schedule = {};
       saveState();
       renderMainContent();
@@ -2310,11 +2621,13 @@
 
       if (!name) { alert('กรุณากรอกชื่อวิชาก่อนนะคะ 🌸'); return; }
 
-      recordUndo();
+      const fullLabel = `${name}${subname ? ' ' + subname : ''}`;
       if (id) {
+        recordUndo(`แก้ไขรายวิชา "${fullLabel}"`, 'รายวิชา', [room, seats, teacher].filter(Boolean).join(' • '));
         const idx = state.subjects.findIndex(x => x.id === id);
         if (idx !== -1) state.subjects[idx] = { ...state.subjects[idx], name, subname, teacher, seats, room, icon: selectedSubjectIcon, orbColor: selectedOrbColor };
       } else {
+        recordUndo(`เพิ่มรายวิชาใหม่ "${fullLabel}"`, 'รายวิชา', [room, seats, teacher].filter(Boolean).join(' • '));
         state.subjects.push({
           id: 'sub_' + Date.now(), name, subname, teacher, seats, room,
           icon: selectedSubjectIcon, orbColor: selectedOrbColor, schedule: {}
@@ -2330,8 +2643,9 @@
 
     function deleteSubject() {
       const id = document.getElementById('editSubjectId').value;
+      const target = state.subjects.find(x => x.id === id);
       if (!confirm('ต้องการลบวิชานี้ออกจากตารางใช่ไหมคะ?')) return;
-      recordUndo();
+      recordUndo(`ลบรายวิชา "${target ? target.name : ''}"`, 'รายวิชา');
       state.subjects = state.subjects.filter(x => x.id !== id);
       saveState();
       refreshFilterDropdown();
@@ -2343,7 +2657,8 @@
     function moveSubject(index, direction) {
       const target = index + direction;
       if (target < 0 || target >= state.subjects.length) return;
-      recordUndo();
+      const movingSubj = state.subjects[index];
+      recordUndo(`ย้ายลำดับวิชา "${movingSubj ? movingSubj.name : ''}"`, 'รายวิชา');
       const temp = state.subjects[index];
       state.subjects[index] = state.subjects[target];
       state.subjects[target] = temp;
@@ -2485,7 +2800,12 @@
       const subjId = document.getElementById('cellSubjSelect').value;
       const dayId = document.getElementById('cellDaySelect').value;
       const subj = state.subjects.find(x => x.id === subjId);
-      recordUndo();
+      const day = state.days.find(d => d.id === dayId);
+      recordUndo(
+        `ล้างเวลาเรียน: ${subj ? subj.name : ''}`,
+        'เวลาเรียน',
+        `วัน${day ? day.name : ''}`
+      );
       if (subj && subj.schedule) delete subj.schedule[dayId];
       saveState();
       renderMainContent();
@@ -2497,6 +2817,7 @@
       const subjId = document.getElementById('cellSubjSelect').value;
       const dayId = document.getElementById('cellDaySelect').value;
       const subj = state.subjects.find(x => x.id === subjId);
+      const day = state.days.find(d => d.id === dayId);
       if (!subj) return;
 
       const items = [];
@@ -2519,12 +2840,22 @@
         }
       });
 
-      recordUndo();
+      const copyDays = [...document.querySelectorAll('.copy-day-cb:checked')].map(cb => cb.value);
+      const timeSummary = items.length === 0
+        ? 'ล้างคาบเรียน'
+        : items.map(it => it.status === 'cancelled' ? 'ยกเลิกคลาส' : (it.status === 'special' ? `★ ${it.time}` : it.time)).join(', ');
+      const dayNames = [day ? day.name : '', ...copyDays.map(cid => state.days.find(d => d.id === cid)?.name || '')].filter(Boolean);
+
+      recordUndo(
+        `แก้ไขเวลาเรียน: ${subj.name}${subj.subname ? ' ' + subj.subname : ''}`,
+        'เวลาเรียน',
+        `วัน${dayNames.join(', ')} • ${timeSummary}`
+      );
+
       if (!subj.schedule) subj.schedule = {};
       if (items.length === 0) delete subj.schedule[dayId];
       else subj.schedule[dayId] = items;
 
-      const copyDays = [...document.querySelectorAll('.copy-day-cb:checked')].map(cb => cb.value);
       copyDays.forEach(targetDayId => {
         if (items.length === 0) delete subj.schedule[targetDayId];
         else subj.schedule[targetDayId] = JSON.parse(JSON.stringify(items));
@@ -2560,6 +2891,15 @@
 
     function resetToDefault() {
       if (!confirm('ต้องการรีเซ็ตกลับเป็นข้อมูลตัวอย่างตั้งต้นหรือไม่คะ?')) return;
+      appendEditLog({
+        id: 'log_' + Date.now() + '_reset',
+        timestamp: new Date().toISOString(),
+        action: 'รีเซ็ตตารางกลับเป็นข้อมูลตัวอย่างตั้งต้น',
+        category: 'ระบบ',
+        detail: 'สามารถกด "ก่อนแก้ไขนี้" เพื่อกู้คืนตารางเดิมกลับมาได้',
+        beforeData: JSON.stringify(state),
+        afterData: null
+      });
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem('fairyAcademySchedule_v7');
       localStorage.removeItem('fairyAcademySchedule_v6');

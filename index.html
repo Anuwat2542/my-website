@@ -104,21 +104,28 @@
 
     .day-date-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.88); color: var(--title-ink); border: 1px solid rgba(148, 163, 184, 0.25); margin-top: 3px; }
     .day-today-ring { box-shadow: 0 0 0 2px #ec4899, 0 6px 16px rgba(236, 72, 153, 0.16) !important; }
+    .day-holiday-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; margin-top: 3px; }
 
-    /* วันที่เลยกำหนดแล้ว -> โทนสีเทา */
-    .day-past { background: #f1f5f9 !important; border-color: #cbd5e1 !important; filter: grayscale(0.92); opacity: 0.72; transition: opacity 0.15s ease; }
+    /* วันหยุด (จันทร์-อังคาร) ที่เพิ่มคลาสพิเศษหรือคลาสเรียนได้ */
+    .day-holiday { background: #fffdf7 !important; border: 1.5px dashed #f59e0b !important; }
+    .day-holiday .day-sidebar-pill, .day-holiday .board-col-head, .grid-head-cell.day-holiday { background: #fef3c7 !important; color: #92400e !important; }
+    .grid-slot-cell.day-holiday { background: rgba(254, 249, 231, 0.85) !important; border: 1px dashed #fcd34d !important; }
+
+    /* วันที่เลยกำหนดแล้ว -> โทนสีเทา (ชนะสีวันหยุดด้วย) */
+    .day-past, .day-holiday.day-past { background: #f1f5f9 !important; border: 1.5px solid #cbd5e1 !important; filter: grayscale(0.92); opacity: 0.72; transition: opacity 0.15s ease; }
     .day-past:hover { opacity: 0.94; }
-    .day-past .day-sidebar-pill, .day-past .board-col-head, .grid-head-cell.day-past { background: #e2e8f0 !important; color: #64748b !important; }
-    .day-past .day-date-badge { background: #f8fafc !important; color: #64748b !important; border-color: #cbd5e1 !important; }
+    .day-past .day-sidebar-pill, .day-past .board-col-head, .grid-head-cell.day-past,
+    .day-holiday.day-past .day-sidebar-pill, .day-holiday.day-past .board-col-head, .grid-head-cell.day-holiday.day-past { background: #e2e8f0 !important; color: #64748b !important; }
+    .day-past .day-date-badge, .day-past .day-holiday-pill { background: #f8fafc !important; color: #64748b !important; border-color: #cbd5e1 !important; }
     .day-past .class-box, .day-past .board-slot-card { background: #e9eef4 !important; border-color: #cbd5e1 !important; border-top-color: #94a3b8 !important; border-left-color: #94a3b8 !important; }
-    .grid-slot-cell.day-past { background: #e9eef4 !important; border-color: #cbd5e1 !important; }
+    .grid-slot-cell.day-past, .grid-slot-cell.day-holiday.day-past { background: #e9eef4 !important; border: 1px solid #cbd5e1 !important; }
     .subj-day-row.day-past { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #64748b !important; }
     .subj-day-row.day-past .subj-day-pill { background: #e2e8f0 !important; color: #64748b !important; }
 
     .daily-list { display: flex; flex-direction: column; gap: 10px; }
     .day-row-card { background: #fff; border: 1.5px solid rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 12px 16px; display: flex; align-items: stretch; gap: 16px; box-shadow: 0 4px 14px rgba(30, 58, 95, 0.05); }
     .day-row-empty { padding: 8px 16px; background: rgba(255, 255, 255, 0.65); }
-    .day-sidebar-pill { width: 152px; min-width: 152px; border-radius: 14px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; color: #1e293b; }
+    .day-sidebar-pill { width: 156px; min-width: 156px; border-radius: 14px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; color: #1e293b; }
     .day-classes-grid { flex-grow: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
     .fairy-poster[data-size="square"] .day-classes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .fairy-poster[data-size="portrait"] .day-classes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -195,7 +202,7 @@
     <div id="updateAnnouncementBar" class="max-w-[1360px] mx-auto update-announce-bar rounded-2xl px-3.5 py-2 mb-2 no-print d-none">
       <div class="flex flex-wrap items-center justify-between gap-2 ps-1">
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="px-2.5 py-0.5 rounded-full text-white fw-semibold shadow-sm" style="background: var(--primary-grad);"><i class="fa-solid fa-sparkles me-1"></i>อัปเดตใหม่ <span id="announceBarVersion">v2.9</span></span>
+          <span class="px-2.5 py-0.5 rounded-full text-white fw-semibold shadow-sm" style="background: var(--primary-grad);"><i class="fa-solid fa-sparkles me-1"></i>อัปเดตใหม่ <span id="announceBarVersion">v3.0</span></span>
           <span class="fw-medium text-slate-700" id="announceBarSummary"></span>
         </div>
         <div class="flex items-center gap-1.5 ms-auto">
@@ -244,7 +251,8 @@
               <i class="fa-solid fa-sliders me-1 text-slate-600"></i>เพิ่มเติม
               <span id="editLogCountBadge" class="badge rounded-pill bg-violet-100 text-violet-700 ms-1 d-none">0</span>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-lg border p-1.5 text-xs" style="min-width: 240px;">
+            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-lg border p-1.5 text-xs" style="min-width: 245px;">
+              <li><button class="dropdown-item rounded-3 py-1.5" onclick="toggleWeekOrderWedMon()"><i class="fa-solid fa-arrows-rotate me-2 text-amber-600"></i>สลับเริ่มวันพุธ ↔ วันจันทร์</button></li>
               <li><button class="dropdown-item rounded-3 py-1.5" onclick="addDayColumn()"><i class="fa-solid fa-calendar-plus me-2 text-primary"></i>เพิ่มวันใหม่ในตาราง</button></li>
               <li><button class="dropdown-item rounded-3 py-1.5" onclick="openDateHelperModal()"><i class="fa-regular fa-calendar-days me-2 text-indigo-500"></i>ตั้งค่าวันที่แบบละเอียด</button></li>
               <li><button class="dropdown-item rounded-3 py-1.5" onclick="openCopyTextModal()"><i class="fa-regular fa-copy me-2 text-sky-600"></i>คัดลอกข้อความประกาศ</button></li>
@@ -265,11 +273,11 @@
         <div class="week-runner-pill flex flex-wrap items-center gap-1.5">
           <span class="fw-semibold text-[11.5px]" style="color: var(--title-ink);"><i class="fa-regular fa-calendar-days me-1 text-indigo-500"></i>สัปดาห์เริ่ม:</span>
           <button type="button" onclick="shiftWeekStart(-7)" class="btn btn-light btn-sm rounded-circle w-6 h-6 p-0 border text-[10px]" title="สัปดาห์ก่อนหน้า (-7 วัน)"><i class="fa-solid fa-chevron-left"></i></button>
-          <input type="date" id="quickWeekStartInput" onchange="setWeekStartDate(this.value)" class="form-control form-control-sm rounded-pill text-xs py-0.5 px-2 border-slate-200 w-auto bg-white" title="เลือกวันเริ่มต้นของสัปดาห์ วันที่ในตารางจะรันให้อัตโนมัติ" />
+          <input type="date" id="quickWeekStartInput" onchange="setWeekStartDate(this.value)" class="form-control form-control-sm rounded-pill text-xs py-0.5 px-2 border-slate-200 w-auto bg-white" title="เลือกวันเริ่มต้นของสัปดาห์ (ปกติคือวันพุธ) วันที่ในตารางจะรันให้อัตโนมัติ" />
           <button type="button" onclick="shiftWeekStart(7)" class="btn btn-light btn-sm rounded-circle w-6 h-6 p-0 border text-[10px]" title="สัปดาห์ถัดไป (+7 วัน)"><i class="fa-solid fa-chevron-right"></i></button>
-          <button type="button" onclick="setWeekToCurrentMonday()" class="btn btn-light btn-sm rounded-pill px-2 py-0.5 border text-[11px] fw-medium text-indigo-700" title="ตั้งเป็นวันจันทร์ของสัปดาห์นี้">สัปดาห์นี้</button>
+          <button type="button" onclick="setWeekToCurrentStart()" class="btn btn-light btn-sm rounded-pill px-2 py-0.5 border text-[11px] fw-medium text-indigo-700" title="ตั้งเป็นวันเริ่มต้นของสัปดาห์นี้">สัปดาห์นี้</button>
           <span id="weekRangeBadge" class="text-[11px] fw-semibold px-2 py-0.5 rounded-full bg-white border text-slate-700 d-none"></span>
-          <button type="button" id="btnSnapToMonday" onclick="snapWeekStartToMonday()" class="btn btn-warning btn-sm rounded-pill px-2 py-0.5 text-[11px] fw-medium d-none" title="ปรับวันเริ่มต้นให้ตรงกับวันจันทร์ของสัปดาห์นี้"></button>
+          <button type="button" id="btnSnapToStartDay" onclick="snapWeekStartToPreferredDay()" class="btn btn-warning btn-sm rounded-pill px-2 py-0.5 text-[11px] fw-medium d-none" title="ปรับวันเริ่มต้นให้ตรงกับวันแรกของตาราง"></button>
           <button type="button" id="btnClearWeekDate" onclick="clearWeekStartDate()" class="btn btn-link btn-sm p-0 px-1 text-slate-400 hover:text-rose-500 d-none" title="ล้างวันที่ประจำสัปดาห์"><i class="fa-solid fa-circle-xmark"></i></button>
         </div>
 
@@ -339,7 +347,7 @@
                 <span id="headerMainTitle" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('headerMainTitle', this.innerText)" class="font-cute text-3xl fw-bold" style="color: var(--title-ink);">ตารางเรียน</span>
                 <span id="headerYearTitle" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('headerYearTitle', this.innerText)" class="text-base fw-semibold px-3 py-0.5 rounded-full bg-white border shadow-sm" style="color: var(--title-ink);">ชั้นปีที่ 1</span>
               </div>
-              <div id="headerSubBadge" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('headerSubBadge', this.innerText)" class="text-sm text-slate-600 mt-0.5">ทุกวิชาเนื้อหาเดียวกันทั้งสัปดาห์</div>
+              <div id="headerSubBadge" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('headerSubBadge', this.innerText)" class="text-sm text-slate-600 mt-0.5">เริ่มเรียนวันพุธ - อาทิตย์ (จันทร์ - อังคาร วันหยุด / มีคลาสพิเศษได้)</div>
             </div>
           </div>
 
@@ -367,7 +375,7 @@
           </div>
           <div class="bg-white/90 rounded-full px-4 py-1.5 shadow-sm flex items-center gap-2 fw-medium" style="color: var(--title-ink);">
             <i class="fa-solid fa-star text-amber-400"></i>
-            <span id="footerNote3" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('footerNote3', this.innerText)">* ทุกวิชา...เนื้อหาเดียวกันตลอดทั้งสัปดาห์ *</span>
+            <span id="footerNote3" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('footerNote3', this.innerText)">* จันทร์ - อังคาร เป็นวันหยุด (อาจมีคลาสพิเศษหรือคลาสเรียนเพิ่มเติม) *</span>
           </div>
         </div>
 
@@ -498,11 +506,15 @@
         <div class="modal-body">
           <div class="mb-3">
             <label class="form-label text-sm fw-semibold">เลือกวันที่เริ่มต้นของสัปดาห์ (ระบบจะรันวันที่ให้อัตโนมัติ)</label>
-            <div class="flex gap-2"><input type="date" id="weekStartDateInput" oninput="previewWeeklyDatesModal()" class="form-control rounded-3" /><button type="button" onclick="fillModalCurrentMonday()" class="btn btn-outline-primary btn-sm rounded-3 text-nowrap px-3">จันทร์สัปดาห์นี้</button></div>
+            <div class="flex gap-2"><input type="date" id="weekStartDateInput" oninput="previewWeeklyDatesModal()" class="form-control rounded-3" /><button type="button" onclick="fillModalCurrentWeekStart()" class="btn btn-outline-primary btn-sm rounded-3 text-nowrap px-3" id="btnModalCurrentStart">สัปดาห์นี้</button></div>
           </div>
           <div id="weekDateModalPreview" class="p-2.5 rounded-3 bg-slate-50 border text-xs text-slate-700 mb-3"></div>
-          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="chkShowAutoDates" checked /><label class="form-check-label text-sm" for="chkShowAutoDates">แสดงป้ายวันที่อัตโนมัติในแต่ละวันของตาราง (เช่น 14 ธ.ค.)</label></div>
-          <div class="form-check"><input class="form-check-input" type="checkbox" id="chkUpdateWeekBadge" checked /><label class="form-check-label text-sm" for="chkUpdateWeekBadge">อัปเดตช่วงวันที่ที่มุมขวาบนของโปสเตอร์อัตโนมัติ</label></div>
+          <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="chkShowAutoDates" checked /><label class="form-check-label text-sm" for="chkShowAutoDates">แสดงป้ายวันที่อัตโนมัติในแต่ละวันของตาราง (เช่น 9 ธ.ค.)</label></div>
+          <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="chkUpdateWeekBadge" checked /><label class="form-check-label text-sm" for="chkUpdateWeekBadge">อัปเดตช่วงวันที่ที่มุมขวาบนของโปสเตอร์อัตโนมัติ</label></div>
+          <div class="p-2.5 rounded-3 bg-amber-50 border border-amber-200 flex items-center justify-between gap-2 text-xs">
+            <span class="text-amber-900">ลำดับวันปัจจุบัน: <strong id="currentOrderLabel">พุธ → อังคาร</strong></span>
+            <button type="button" onclick="toggleWeekOrderWedMon(); previewWeeklyDatesModal();" class="btn btn-sm btn-outline-warning text-dark rounded-pill px-2.5 py-0.5 text-[11px]">สลับ พุธ ↔ จันทร์</button>
+          </div>
         </div>
         <div class="modal-footer border-0 d-flex justify-content-between">
           <button type="button" onclick="clearWeeklyDates()" class="btn btn-outline-secondary btn-sm rounded-pill px-3">ล้างวันที่ทั้งหมด</button>
@@ -652,8 +664,25 @@
       { key: 'indigo', bg: '#e0e7ff', iconColor: '#4338ca', bar: '#818cf8', dot: '#a5b4fc' },
       { key: 'gold', bg: '#fef9c3', iconColor: '#a16207', bar: '#eab308', dot: '#fde047' }
     ];
-    const DAY_SOFT_COLORS = ['#fef9c3', '#fce7f3', '#dcfce7', '#ffedd5', '#e0f2fe', '#ede9fe', '#ffe4e6'];
+    const DAY_SOFT_COLORS = ['#dcfce7', '#ffedd5', '#e0f2fe', '#ede9fe', '#ffe4e6', '#fef9c3', '#fce7f3'];
     const META_LABELS = { headerMainTitle: 'หัวข้อหลักตาราง', headerYearTitle: 'ชั้นปี / กลุ่มเรียน', headerSubBadge: 'คำอธิบายใต้หัวข้อ', weekLabel: 'ป้ายช่วงวันที่ / สัปดาห์', weekTimeZone: 'ป้ายเขตเวลา', footerNote1: 'หมายเหตุผู้เข้าเรียน', footerNote2: 'หมายเหตุห้องเรียน', footerNote3: 'หมายเหตุด้านล่างเพิ่มเติม' };
+
+    function getDefaultDays(order = 'wed') {
+      if (order === 'mon') {
+        return [
+          { id: 'd0', name: 'จันทร์', isHoliday: true }, { id: 'd1', name: 'อังคาร', isHoliday: true },
+          { id: 'd2', name: 'พุธ', isHoliday: false }, { id: 'd3', name: 'พฤหัสบดี', isHoliday: false },
+          { id: 'd4', name: 'ศุกร์', isHoliday: false }, { id: 'd5', name: 'เสาร์', isHoliday: false },
+          { id: 'd6', name: 'อาทิตย์', isHoliday: false }
+        ];
+      }
+      return [
+        { id: 'd2', name: 'พุธ', isHoliday: false }, { id: 'd3', name: 'พฤหัสบดี', isHoliday: false },
+        { id: 'd4', name: 'ศุกร์', isHoliday: false }, { id: 'd5', name: 'เสาร์', isHoliday: false },
+        { id: 'd6', name: 'อาทิตย์', isHoliday: false },
+        { id: 'd0', name: 'จันทร์', isHoliday: true }, { id: 'd1', name: 'อังคาร', isHoliday: true }
+      ];
+    }
 
     function getDefaultMapPins() {
       return [
@@ -682,14 +711,14 @@
 
     const SYSTEM_UPDATES = [
       {
-        version: 'v2.9', date: '12 ธ.ค. 2569',
-        title: 'วันที่ผ่านไปแล้วเป็นสีเทาอัตโนมัติ + ค้นหาด่วน + ประกาศข้อความ ✨',
-        highlight: 'วันที่เลยผ่านมาแล้วจะเปลี่ยนเป็นโทนสีเทาให้อัตโนมัติ ดูแยกง่ายว่าวันไหนผ่านไปแล้ว พร้อมปุ่มคัดลอกข้อความประกาศ ค้นหาด่วน และชื่อผู้แก้ไข',
+        version: 'v3.0', date: '12 ธ.ค. 2569',
+        title: 'เริ่มเรียนวันพุธ + วันหยุด จันทร์-อังคาร + วันเลยกำหนดเป็นสีเทา ✨',
+        highlight: 'จัดเรียงตารางเริ่มวันพุธ → อังคาร พร้อมสถานะวันหยุด (เพิ่มคลาสพิเศษหรือคลาสเรียนได้) และวันที่ผ่านมาแล้วจะเปลี่ยนเป็นสีเทาอัตโนมัติ',
         items: [
-          { type: 'feature', icon: 'fa-clock-rotate-left', color: '#64748b', bg: '#f1f5f9', title: 'วันเลยกำหนดเป็นสีเทาอัตโนมัติ', desc: 'เมื่อตั้งวันเริ่มต้นสัปดาห์ วันที่ผ่านไปแล้วก่อนวันนี้จะปรับเป็นสีเทาอัตโนมัติครบทั้ง 5 มุมมอง' },
+          { type: 'feature', icon: 'fa-umbrella-beach', color: '#d97706', bg: '#fffbeb', title: 'เริ่มเรียนวันพุธ & วันหยุด จันทร์-อังคาร', desc: 'ตารางเริ่มที่วันพุธ ส่วนจันทร์-อังคารเป็นวันหยุดท้ายสัปดาห์ (กดปุ่ม ☂️ เพื่อสลับสถานะวันหยุด หรือเพิ่มคลาสพิเศษลงไปได้)' },
+          { type: 'feature', icon: 'fa-clock-rotate-left', color: '#64748b', bg: '#f1f5f9', title: 'วันเลยกำหนดเป็นสีเทาอัตโนมัติ', desc: 'วันที่ผ่านมาแล้วก่อนวันนี้จะปรับเป็นโทนสีเทาให้อัตโนมัติครบทั้ง 5 มุมมอง' },
           { type: 'feature', icon: 'fa-copy', color: '#0284c7', bg: '#e0f2fe', title: 'คัดลอกข้อความประกาศ & ค้นหาด่วน', desc: 'กดปุ่ม "ประกาศ" เพื่อคัดลอกข้อความตาราง และพิมพ์ค้นหาชื่อวิชา/ห้อง/ผู้สอนได้ทันที' },
-          { type: 'feature', icon: 'fa-user-pen', color: '#7c3aed', bg: '#f5f3ff', title: 'ระบุชื่อผู้แก้ไขในประวัติร่วมกัน', desc: 'ตั้งชื่อแอดมินประจำเครื่อง เพื่อระบุตัวตนผู้แก้ไขในประวัติการแก้ไขทุกครั้ง' },
-          { type: 'fix', icon: 'fa-wrench', color: '#d97706', bg: '#fffbeb', title: 'แก้บั๊กหน้าต่างอัปเดต & ปุ่มตัวกรอง', desc: 'แก้หัวหน้าต่างโดนบีบขาด และแก้ปุ่ม "ทั้งหมด" สีขาวกลืนทั้งหน้าอัปเดตและหน้าแผนที่' }
+          { type: 'fix', icon: 'fa-wrench', color: '#7c3aed', bg: '#f5f3ff', title: 'ชื่อผู้แก้ไข & แก้บั๊กหน้าต่างอัปเดต', desc: 'ระบุชื่อผู้แก้ไขในประวัติร่วมกัน และแก้บั๊กหัวหน้าต่างอัปเดตโดนบีบ/ปุ่มตัวกรองสีกลืน' }
         ]
       },
       {
@@ -724,9 +753,16 @@
     let state = {
       theme: 'pearl', layoutMode: 'daily', posterSize: 'landscape', posterStyle: 'soft',
       hideEmptyDays: false, weekStartDate: '', showAutoDayDates: true,
-      lastSavedAt: null, migratedSub8: true, migratedSub9: true,
-      meta: { headerMainTitle: 'ตารางเรียน', headerYearTitle: 'ชั้นปีที่ 1', headerSubBadge: 'ทุกวิชาเนื้อหาเดียวกันทั้งสัปดาห์', weekLabel: 'ตารางเรียนประจำสัปดาห์', weekTimeZone: 'เวลาไทย', footerNote1: 'จำนวนผู้เข้าเรียน : ตามที่ระบุในแต่ละวิชา', footerNote2: 'ห้องเรียน : ตามที่ระบุในแต่ละวิชา', footerNote3: '* ทุกวิชา...เนื้อหาเดียวกันตลอดทั้งสัปดาห์ *' },
-      days: [{ id: 'd0', name: 'จันทร์' }, { id: 'd1', name: 'อังคาร' }, { id: 'd2', name: 'พุธ' }, { id: 'd3', name: 'พฤหัสบดี' }, { id: 'd4', name: 'ศุกร์' }, { id: 'd5', name: 'เสาร์' }, { id: 'd6', name: 'อาทิตย์' }],
+      lastSavedAt: null, migratedSub8: true, migratedSub9: true, migratedWedStart: true,
+      meta: {
+        headerMainTitle: 'ตารางเรียน', headerYearTitle: 'ชั้นปีที่ 1',
+        headerSubBadge: 'เริ่มเรียนวันพุธ - อาทิตย์ (จันทร์ - อังคาร วันหยุด / มีคลาสพิเศษได้)',
+        weekLabel: 'ตารางเรียนประจำสัปดาห์', weekTimeZone: 'เวลาไทย',
+        footerNote1: 'จำนวนผู้เข้าเรียน : ตามที่ระบุในแต่ละวิชา',
+        footerNote2: 'ห้องเรียน : ตามที่ระบุในแต่ละวิชา',
+        footerNote3: '* จันทร์ - อังคาร เป็นวันหยุด (อาจมีคลาสพิเศษหรือคลาสเรียนเพิ่มเติม) *'
+      },
+      days: getDefaultDays('wed'),
       subjects: [], editLogs: [], schoolMap: { imageUrl: '', pins: getDefaultMapPins() }
     };
 
@@ -777,8 +813,19 @@
 
     function parseISODateLocal(iso) { if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null; const [y, m, d] = iso.split('-').map(Number), dt = new Date(y, m - 1, d); return isNaN(dt.getTime()) ? null : dt; }
     function toISODateLocal(dt) { return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`; }
-    function getMondayOfDateISO(iso) { const base = parseISODateLocal(iso) || new Date(), day = base.getDay(), diff = day === 0 ? -6 : 1 - day; return toISODateLocal(new Date(base.getFullYear(), base.getMonth(), base.getDate() + diff)); }
-    function getMondayOfCurrentWeekISO() { return getMondayOfDateISO(toISODateLocal(new Date())); }
+
+    // คำนวณวันเริ่มสัปดาห์ให้ตรงกับวันแรกในตาราง (ค่าเริ่มต้น: วันพุธ = 3)
+    function getPreferredStartWeekday() {
+      const firstClean = stripDateFromDayName(state.days[0]?.name || '');
+      const idx = THAI_WEEKDAYS_FULL.findIndex(w => firstClean.includes(w));
+      return idx !== -1 ? idx : 3;
+    }
+    function getStartOfWeekForDateISO(iso, targetWeekday = getPreferredStartWeekday()) {
+      const base = parseISODateLocal(iso) || new Date(), day = base.getDay(), diff = (day - targetWeekday + 7) % 7;
+      return toISODateLocal(new Date(base.getFullYear(), base.getMonth(), base.getDate() - diff));
+    }
+    function getCurrentWeekStartISO() { return getStartOfWeekForDateISO(toISODateLocal(new Date())); }
+
     function formatThaiWeekRange(startIso, dayCount = 7) {
       const start = parseISODateLocal(startIso); if (!start) return '';
       const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + Math.max(1, dayCount) - 1);
@@ -791,23 +838,17 @@
     function getDayDateInfo(dIdx) {
       const start = parseISODateLocal(state.weekStartDate); if (!start) return null;
       const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + dIdx), now = new Date();
-      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      const dtTime = dt.getTime();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), dtTime = dt.getTime();
       return {
         date: dt, iso: toISODateLocal(dt),
         shortText: `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]}`,
         fullText: `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear() + 543}`,
         weekdayThai: THAI_WEEKDAYS_FULL[dt.getDay()],
-        isToday: dtTime === todayStart,
-        isPast: dtTime < todayStart,
-        showBadge: state.showAutoDayDates !== false
+        isToday: dtTime === todayStart, isPast: dtTime < todayStart, showBadge: state.showAutoDayDates !== false
       };
     }
     function getTodayDayEntry() {
-      for (let i = 0; i < state.days.length; i++) {
-        const di = getDayDateInfo(i);
-        if (di?.isToday) return { day: state.days[i], idx: i, dateInfo: di };
-      }
+      for (let i = 0; i < state.days.length; i++) { const di = getDayDateInfo(i); if (di?.isToday) return { day: state.days[i], idx: i, dateInfo: di }; }
       const todayThai = THAI_WEEKDAYS_FULL[new Date().getDay()];
       const idx = state.days.findIndex(d => stripDateFromDayName(d.name).includes(todayThai));
       if (idx !== -1) return { day: state.days[idx], idx, dateInfo: getDayDateInfo(idx) };
@@ -825,9 +866,9 @@
       saveState(); syncDOMFromState(); renderMainContent();
       if (!silent) showToast(`รันวันที่สัปดาห์ ${rangeText} เรียบร้อยค่ะ 📅`);
     }
-    function shiftWeekStart(deltaDays) { const dt = parseISODateLocal(state.weekStartDate || getMondayOfCurrentWeekISO()) || new Date(); dt.setDate(dt.getDate() + deltaDays); setWeekStartDate(toISODateLocal(dt)); }
-    function setWeekToCurrentMonday() { setWeekStartDate(getMondayOfCurrentWeekISO()); }
-    function snapWeekStartToMonday() { if (state.weekStartDate) setWeekStartDate(getMondayOfDateISO(state.weekStartDate)); }
+    function shiftWeekStart(deltaDays) { const dt = parseISODateLocal(state.weekStartDate || getCurrentWeekStartISO()) || new Date(); dt.setDate(dt.getDate() + deltaDays); setWeekStartDate(toISODateLocal(dt)); }
+    function setWeekToCurrentStart() { setWeekStartDate(getCurrentWeekStartISO()); }
+    function snapWeekStartToPreferredDay() { if (state.weekStartDate) setWeekStartDate(getStartOfWeekForDateISO(state.weekStartDate)); }
     function clearWeekStartDate() {
       if (!state.weekStartDate && state.meta.weekLabel === 'ตารางเรียนประจำสัปดาห์') return;
       recordUndo('ล้างวันที่ประจำสัปดาห์', 'วัน/วันที่', 'รีเซ็ตป้ายสัปดาห์เป็นค่าเริ่มต้น');
@@ -835,17 +876,91 @@
       saveState(); syncDOMFromState(); renderMainContent(); showToast('ล้างวันที่ประจำสัปดาห์แล้วค่ะ');
     }
     function updateWeekQuickBarUI() {
-      const inp = document.getElementById('quickWeekStartInput'), badge = document.getElementById('weekRangeBadge'), clearBtn = document.getElementById('btnClearWeekDate'), snapBtn = document.getElementById('btnSnapToMonday');
+      const inp = document.getElementById('quickWeekStartInput'), badge = document.getElementById('weekRangeBadge'), clearBtn = document.getElementById('btnClearWeekDate'), snapBtn = document.getElementById('btnSnapToStartDay');
       if (!inp) return;
       inp.value = state.weekStartDate || '';
-      const start = parseISODateLocal(state.weekStartDate);
+      const start = parseISODateLocal(state.weekStartDate), prefWd = getPreferredStartWeekday();
       if (start) {
         badge.textContent = formatThaiWeekRange(state.weekStartDate, state.days.length); badge.classList.remove('d-none'); clearBtn.classList.remove('d-none');
-        if (start.getDay() !== 1 && stripDateFromDayName(state.days[0]?.name || '') === 'จันทร์') {
-          const monDt = parseISODateLocal(getMondayOfDateISO(state.weekStartDate));
-          snapBtn.textContent = `ปรับเป็นจันทร์ (${monDt.getDate()} ${THAI_MONTHS_SHORT[monDt.getMonth()]})`; snapBtn.classList.remove('d-none');
+        if (start.getDay() !== prefWd) {
+          const snapDt = parseISODateLocal(getStartOfWeekForDateISO(state.weekStartDate, prefWd));
+          snapBtn.textContent = `ปรับเป็นวัน${THAI_WEEKDAYS_FULL[prefWd]} (${snapDt.getDate()} ${THAI_MONTHS_SHORT[snapDt.getMonth()]})`;
+          snapBtn.classList.remove('d-none');
         } else snapBtn.classList.add('d-none');
       } else { badge.classList.add('d-none'); clearBtn.classList.add('d-none'); snapBtn.classList.add('d-none'); }
+      const orderLbl = document.getElementById('currentOrderLabel');
+      if (orderLbl) orderLbl.textContent = state.days[0]?.id === 'd2' ? 'พุธ → อังคาร (จ.-อ. วันหยุด)' : 'จันทร์ → อาทิตย์';
+    }
+
+    function toggleWeekOrderWedMon() {
+      const isCurrentlyWed = state.days[0]?.id === 'd2';
+      const targetOrder = isCurrentlyWed ? 'mon' : 'wed';
+      const orderIds = targetOrder === 'wed' ? ['d2', 'd3', 'd4', 'd5', 'd6', 'd0', 'd1'] : ['d0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6'];
+      recordUndo(`สลับลำดับสัปดาห์เป็นเริ่มวัน${targetOrder === 'wed' ? 'พุธ' : 'จันทร์'}`, 'วัน/วันที่');
+      const byId = new Map(state.days.map(d => [d.id, d]));
+      const reordered = [];
+      orderIds.forEach(id => {
+        if (byId.has(id)) {
+          const d = byId.get(id);
+          if (id === 'd0' || id === 'd1') d.isHoliday = true;
+          reordered.push(d); byId.delete(id);
+        }
+      });
+      byId.forEach(d => reordered.push(d));
+      state.days = reordered;
+      if (state.weekStartDate) {
+        const dt = parseISODateLocal(state.weekStartDate);
+        if (dt) {
+          dt.setDate(dt.getDate() + (targetOrder === 'wed' ? 2 : -2));
+          state.weekStartDate = toISODateLocal(dt);
+          state.meta.weekLabel = `สัปดาห์ ${formatThaiWeekRange(state.weekStartDate, state.days.length)}`;
+        }
+      }
+      saveState(); syncDOMFromState(); renderMainContent();
+      showToast(targetOrder === 'wed' ? 'ปรับตารางเริ่มวันพุธ (จ.-อ. วันหยุด) แล้วค่ะ 📅' : 'ปรับตารางเริ่มวันจันทร์แล้วค่ะ 📅');
+    }
+
+    function toggleDayHoliday(dayId) {
+      const day = state.days.find(d => d.id === dayId); if (!day) return;
+      const next = !day.isHoliday;
+      recordUndo(`ตั้งค่าวัน${day.name} เป็น${next ? 'วันหยุด' : 'วันเรียนปกติ'}`, 'วัน/วันที่');
+      day.isHoliday = next;
+      saveState(); renderMainContent();
+      showToast(next ? `ตั้งวัน${day.name} เป็นวันหยุดแล้วค่ะ ☂️` : `เปลี่ยนวัน${day.name} เป็นวันเรียนปกติแล้วค่ะ`);
+    }
+
+    function applyWedStartMigration(obj) {
+      if (!obj || obj.migratedWedStart) return false;
+      const days = Array.isArray(obj.days) ? obj.days : [];
+      if (days.length > 0 && days[0]?.id === 'd0') {
+        const byId = new Map(days.map(d => [d.id, d]));
+        const reordered = [];
+        ['d2', 'd3', 'd4', 'd5', 'd6', 'd0', 'd1'].forEach(id => {
+          if (byId.has(id)) {
+            const d = byId.get(id);
+            if (id === 'd0' || id === 'd1') d.isHoliday = true;
+            reordered.push(d); byId.delete(id);
+          }
+        });
+        byId.forEach(d => reordered.push(d));
+        obj.days = reordered;
+        if (obj.weekStartDate) {
+          const dt = parseISODateLocal(obj.weekStartDate);
+          if (dt && dt.getDay() === 1) {
+            dt.setDate(dt.getDate() + 2);
+            obj.weekStartDate = toISODateLocal(dt);
+            if (obj.meta) obj.meta.weekLabel = `สัปดาห์ ${formatThaiWeekRange(obj.weekStartDate, obj.days.length)}`;
+          }
+        }
+      } else {
+        days.forEach(d => { if ((d.id === 'd0' || d.id === 'd1') && d.isHoliday === undefined) d.isHoliday = true; });
+      }
+      if (obj.meta) {
+        if (obj.meta.headerSubBadge === 'ทุกวิชาเนื้อหาเดียวกันทั้งสัปดาห์') obj.meta.headerSubBadge = 'เริ่มเรียนวันพุธ - อาทิตย์ (จันทร์ - อังคาร วันหยุด / มีคลาสพิเศษได้)';
+        if (obj.meta.footerNote3 === '* ทุกวิชา...เนื้อหาเดียวกันตลอดทั้งสัปดาห์ *') obj.meta.footerNote3 = '* จันทร์ - อังคาร เป็นวันหยุด (อาจมีคลาสพิเศษหรือคลาสเรียนเพิ่มเติม) *';
+      }
+      obj.migratedWedStart = true;
+      return true;
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
@@ -874,7 +989,7 @@
     function openCopyTextModal() {
       const scopeSel = document.getElementById('copyTextScope');
       let todayDayId = null, opts = '<option value="all">ทั้งสัปดาห์ (ทุกวัน)</option>';
-      state.days.forEach((d, idx) => { const di = getDayDateInfo(idx); if (di?.isToday) todayDayId = d.id; opts += `<option value="${d.id}">${escapeHtml(d.name)}${di?.showBadge ? ` (${di.shortText})` : ''}${di?.isToday ? ' ★ วันนี้' : ''}</option>`; });
+      state.days.forEach((d, idx) => { const di = getDayDateInfo(idx); if (di?.isToday) todayDayId = d.id; opts += `<option value="${d.id}">${escapeHtml(d.name)}${di?.showBadge ? ` (${di.shortText})` : ''}${d.isHoliday ? ' [วันหยุด]' : ''}${di?.isToday ? ' ★ วันนี้' : ''}</option>`; });
       scopeSel.innerHTML = opts; scopeSel.value = todayDayId || 'all';
       generateCopyAnnouncementText(); copyTextModalObj.show();
     }
@@ -888,9 +1003,9 @@
       let added = false;
       targetDays.forEach(({ d, idx }) => {
         const di = getDayDateInfo(idx), { dayEvents } = getDayEventsAndConflicts(d.id);
-        if (skipEmpty && dayEvents.length === 0) return;
-        added = true; lines.push(bold(`📅 วัน${d.name}${di?.showBadge ? ` (${di.shortText})` : ''}`));
-        if (!dayEvents.length) lines.push('  • ไม่มีคลาสเรียน');
+        if (skipEmpty && !dayEvents.length) return;
+        added = true; lines.push(bold(`📅 วัน${d.name}${di?.showBadge ? ` (${di.shortText})` : ''}${d.isHoliday ? ' [วันหยุด]' : ''}`));
+        if (!dayEvents.length) lines.push(d.isHoliday ? '  • ☂️ วันหยุด (ไม่มีคลาสเรียน)' : '  • ไม่มีคลาสเรียน');
         else dayEvents.forEach(ev => {
           const sub = ev.subj.subname ? ` ${ev.subj.subname}` : '';
           if (ev.slot.status === 'cancelled') lines.push(`  • ❌ ${ev.subj.name}${sub} — ยกเลิกคลาส`);
@@ -1020,7 +1135,7 @@
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed, hideEmptyDays: Boolean(parsed.hideEmptyDays), weekStartDate: typeof parsed.weekStartDate === 'string' ? parsed.weekStartDate : '', showAutoDayDates: parsed.showAutoDayDates !== false, meta: { ...state.meta, ...(parsed.meta || {}) }, days: Array.isArray(parsed.days) && parsed.days.length > 0 ? parsed.days : state.days, subjects: Array.isArray(parsed.subjects) ? parsed.subjects : getDefaultSubjects(), editLogs: Array.isArray(parsed.editLogs) ? parsed.editLogs : [], schoolMap: normalizeSchoolMap(parsed.schoolMap) };
+          state = { ...state, ...parsed, hideEmptyDays: Boolean(parsed.hideEmptyDays), weekStartDate: typeof parsed.weekStartDate === 'string' ? parsed.weekStartDate : '', showAutoDayDates: parsed.showAutoDayDates !== false, meta: { ...state.meta, ...(parsed.meta || {}) }, days: Array.isArray(parsed.days) && parsed.days.length > 0 ? parsed.days : getDefaultDays('wed'), subjects: Array.isArray(parsed.subjects) ? parsed.subjects : getDefaultSubjects(), editLogs: Array.isArray(parsed.editLogs) ? parsed.editLogs : [], schoolMap: normalizeSchoolMap(parsed.schoolMap) };
           if (!VALID_THEMES.includes(state.theme)) state.theme = 'pearl';
           if (!VALID_LAYOUTS.includes(state.layoutMode)) state.layoutMode = 'daily';
           if (!VALID_SIZES.includes(state.posterSize)) state.posterSize = 'landscape';
@@ -1029,9 +1144,10 @@
           let needsSave = false;
           if (!parsed.migratedSub8) { if (!state.subjects.some(s => s.id === 'sub8' || (s.name && s.name.includes('อารยะสัมพันธ์')))) state.subjects.push({ id: 'sub8', name: 'วิชาอารยะสัมพันธ์', subname: '', seats: '50 คน', room: 'ห้องแลคเชอร์', teacher: '', icon: 'fa-scroll', orbColor: 'indigo', schedule: {} }); state.migratedSub8 = true; needsSave = true; }
           if (!parsed.migratedSub9) { if (!state.subjects.some(s => s.id === 'sub9' || (s.name && s.name.includes('คลาสพิเศษ')))) state.subjects.push({ id: 'sub9', name: 'คลาสพิเศษ', subname: '', seats: '', room: 'ระบุสถานที่แต่ละรอบ', teacher: '', icon: 'fa-star', orbColor: 'gold', schedule: {} }); state.migratedSub9 = true; needsSave = true; }
+          if (applyWedStartMigration(state)) needsSave = true;
           if (needsSave) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) { console.error(e); }
-      } else { state.subjects = getDefaultSubjects(); state.schoolMap = normalizeSchoolMap(state.schoolMap); state.migratedSub8 = true; state.migratedSub9 = true; state.lastSavedAt = new Date().toISOString(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      } else { state.days = getDefaultDays('wed'); state.subjects = getDefaultSubjects(); state.schoolMap = normalizeSchoolMap(state.schoolMap); state.migratedSub8 = true; state.migratedSub9 = true; state.migratedWedStart = true; state.lastSavedAt = new Date().toISOString(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
       syncDOMFromState();
     }
     function syncDOMFromState() {
@@ -1092,6 +1208,7 @@
         if (!lastRemoteUpdatedAt || new Date(row.updated_at) > new Date(lastRemoteUpdatedAt)) {
           const localLogs = getEditLogList(), localMap = state.schoolMap;
           state = { ...state, ...row.payload, meta: { ...state.meta, ...(row.payload.meta || {}) }, editLogs: Array.isArray(row.payload.editLogs) ? row.payload.editLogs : localLogs, schoolMap: row.payload.schoolMap ? normalizeSchoolMap(row.payload.schoolMap) : normalizeSchoolMap(localMap) };
+          applyWedStartMigration(state);
           lastRemoteUpdatedAt = row.updated_at; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
           syncDOMFromState(); refreshFilterDropdown(); renderMainContent(); updateLastSavedUI();
           if (document.getElementById('historyModal')?.classList.contains('show') && activeHistoryTab === 'editlog') renderEditLogList();
@@ -1108,8 +1225,11 @@
         if (row?.payload) {
           const localLogs = getEditLogList(), localMap = state.schoolMap;
           state = { ...state, ...row.payload, meta: { ...state.meta, ...(row.payload.meta || {}) }, editLogs: Array.isArray(row.payload.editLogs) ? row.payload.editLogs : localLogs, schoolMap: row.payload.schoolMap ? normalizeSchoolMap(row.payload.schoolMap) : normalizeSchoolMap(localMap) };
+          const migratedRemote = applyWedStartMigration(state);
           lastRemoteUpdatedAt = row.updated_at; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
           syncDOMFromState(); setSyncStatus('ซิงก์พร้อมใช้งาน', 'good');
+          remoteReady = true;
+          if (migratedRemote) { remoteDirty = true; await pushRemoteState(); }
         } else { remoteReady = true; remoteDirty = true; await pushRemoteState(); }
         remoteReady = true; clearInterval(remotePollTimer); remotePollTimer = setInterval(pollRemoteState, REMOTE_POLL_INTERVAL);
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pollRemoteState(); });
@@ -1159,16 +1279,28 @@
     function exportJSON() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `aethera-schedule-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(url); }
     function importJSON(event) { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (e) => { try { const parsed = JSON.parse(e.target.result); if (!parsed.subjects || !parsed.days) throw new Error('Invalid'); const currentLogs = getEditLogList(), currentMap = state.schoolMap; recordUndo('นำเข้าข้อมูลจากไฟล์สำรอง (.json)', 'ระบบ', file.name); state = { ...state, ...parsed, meta: { ...state.meta, ...(parsed.meta || {}) }, editLogs: Array.isArray(parsed.editLogs) ? parsed.editLogs : currentLogs, schoolMap: parsed.schoolMap ? normalizeSchoolMap(parsed.schoolMap) : normalizeSchoolMap(currentMap) }; saveState(); syncDOMFromState(); refreshFilterDropdown(); renderMainContent(); historyModalObj.hide(); showToast('นำเข้าไฟล์สำรองเรียบร้อยแล้วค่ะ 📂'); } catch { alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจากเว็บนี้ค่ะ'); } }; reader.readAsText(file); event.target.value = ''; }
 
-    function openDateHelperModal() { document.getElementById('weekStartDateInput').value = state.weekStartDate || getMondayOfCurrentWeekISO(); document.getElementById('chkShowAutoDates').checked = state.showAutoDayDates !== false; document.getElementById('chkUpdateWeekBadge').checked = true; previewWeeklyDatesModal(); dateHelperModalObj.show(); }
-    function fillModalCurrentMonday() { document.getElementById('weekStartDateInput').value = getMondayOfCurrentWeekISO(); previewWeeklyDatesModal(); }
-    function previewWeeklyDatesModal() { const val = document.getElementById('weekStartDateInput').value, box = document.getElementById('weekDateModalPreview'), start = parseISODateLocal(val); if (!start) { box.innerHTML = '<span class="text-slate-400">กรุณาเลือกวันที่เริ่มต้นเพื่อดูตัวอย่างค่ะ</span>'; return; } const chips = state.days.map((d, idx) => { const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + idx); return `<span class="px-2 py-0.5 rounded-full bg-white border text-slate-700">${escapeHtml(stripDateFromDayName(d.name))} <b>${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]}</b></span>`; }).join(''); box.innerHTML = `<div class="fw-semibold mb-1.5 text-indigo-700">ตัวอย่างวันที่ที่จะรันอัตโนมัติ (${formatThaiWeekRange(val, state.days.length)}):</div><div class="flex flex-wrap gap-1">${chips}</div>`; }
+    function openDateHelperModal() {
+      document.getElementById('weekStartDateInput').value = state.weekStartDate || getCurrentWeekStartISO();
+      document.getElementById('chkShowAutoDates').checked = state.showAutoDayDates !== false;
+      document.getElementById('chkUpdateWeekBadge').checked = true;
+      document.getElementById('btnModalCurrentStart').textContent = `วัน${THAI_WEEKDAYS_FULL[getPreferredStartWeekday()]}นี้`;
+      previewWeeklyDatesModal(); dateHelperModalObj.show();
+    }
+    function fillModalCurrentWeekStart() { document.getElementById('weekStartDateInput').value = getCurrentWeekStartISO(); previewWeeklyDatesModal(); }
+    function previewWeeklyDatesModal() {
+      const val = document.getElementById('weekStartDateInput').value, box = document.getElementById('weekDateModalPreview'), start = parseISODateLocal(val);
+      updateWeekQuickBarUI();
+      if (!start) { box.innerHTML = '<span class="text-slate-400">กรุณาเลือกวันที่เริ่มต้นเพื่อดูตัวอย่างค่ะ</span>'; return; }
+      const chips = state.days.map((d, idx) => { const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + idx); return `<span class="px-2 py-0.5 rounded-full border ${d.isHoliday ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-white text-slate-700'}">${escapeHtml(stripDateFromDayName(d.name))} <b>${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]}</b>${d.isHoliday ? ' (หยุด)' : ''}</span>`; }).join('');
+      box.innerHTML = `<div class="fw-semibold mb-1.5 text-indigo-700">ตัวอย่างวันที่ที่จะรันอัตโนมัติ (${formatThaiWeekRange(val, state.days.length)}):</div><div class="flex flex-wrap gap-1">${chips}</div>`;
+    }
     function applyWeeklyDates() { const val = document.getElementById('weekStartDateInput').value; if (!val) { alert('กรุณาเลือกวันที่เริ่มต้นก่อนนะคะ'); return; } setWeekStartDate(val, { showDates: document.getElementById('chkShowAutoDates').checked, updateBadge: document.getElementById('chkUpdateWeekBadge').checked }); dateHelperModalObj.hide(); }
     function clearWeeklyDates() { clearWeekStartDate(); dateHelperModalObj.hide(); }
 
     function singleLineEdit(e, el) { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } }
     function saveMetaField(key, text) { const cleaned = text.trim(); if (state.meta[key] === cleaned) return; recordUndo(`แก้ไข${META_LABELS[key] || key}`, 'ข้อความ', `"${state.meta[key] || ''}" → "${cleaned}"`); state.meta[key] = cleaned; saveState(); }
     function saveDayName(dayId, value) { const day = state.days.find(d => d.id === dayId); if (!day) return; const cleaned = value.trim() || 'วัน'; if (day.name === cleaned) return; recordUndo(`เปลี่ยนชื่อวัน: ${day.name} → ${cleaned}`, 'วัน/วันที่'); day.name = cleaned; saveState(); }
-    function addDayColumn() { recordUndo('เพิ่มวันใหม่ในตาราง', 'วัน/วันที่', 'เพิ่ม "วันใหม่"'); state.days.push({ id: 'd_' + Date.now(), name: 'วันใหม่' }); saveState(); syncDOMFromState(); renderMainContent(); showToast('เพิ่มวันใหม่เรียบร้อยค่ะ'); }
+    function addDayColumn() { recordUndo('เพิ่มวันใหม่ในตาราง', 'วัน/วันที่', 'เพิ่ม "วันใหม่"'); state.days.push({ id: 'd_' + Date.now(), name: 'วันใหม่', isHoliday: false }); saveState(); syncDOMFromState(); renderMainContent(); showToast('เพิ่มวันใหม่เรียบร้อยค่ะ'); }
     function removeDayColumn(dayId) { if (state.days.length <= 1) { alert('ต้องมีอย่างน้อย 1 วันในตารางค่ะ'); return; } const targetDay = state.days.find(d => d.id === dayId); if (!confirm('ต้องการลบวันนี้ออกจากตารางใช่ไหมคะ?')) return; recordUndo(`ลบวัน "${targetDay ? targetDay.name : ''}"`, 'วัน/วันที่'); state.days = state.days.filter(d => d.id !== dayId); saveState(); syncDOMFromState(); renderMainContent(); showToast('ลบวันเรียบร้อยค่ะ'); }
     function clearAllTimeSlots() { if (!confirm('ต้องการล้างช่วงเวลาเรียนทั้งหมด (คงรายวิชาไว้) ใช่ไหมคะ?')) return; recordUndo('ล้างช่วงเวลาเรียนทั้งหมด', 'เวลาเรียน', 'คงรายวิชาไว้ทั้งหมด'); state.subjects.forEach(s => { s.schedule = {}; }); saveState(); renderMainContent(); showToast('ล้างช่วงเวลาทั้งหมดเรียบร้อยค่ะ ✨'); }
     function clearSubjectTimeSlots() { const id = document.getElementById('editSubjectId').value, subj = state.subjects.find(x => x.id === id); if (!subj || !confirm(`ต้องการล้างช่วงเวลาเรียนทั้งหมดของ "${subj.name}" ใช่ไหมคะ?`)) return; recordUndo(`ล้างเวลาเรียนของวิชา "${subj.name}"`, 'เวลาเรียน'); subj.schedule = {}; saveState(); renderMainContent(); subjectModalObj.hide(); showToast(`ล้างช่วงเวลาของ ${subj.name} เรียบร้อยค่ะ`); }
@@ -1192,7 +1324,7 @@
         const te = getTodayDayEntry();
         if (te) {
           let cnt = 0; state.subjects.forEach(s => { cnt += ((s.schedule && s.schedule[te.day.id]) || []).length; });
-          todayPill.innerHTML = `<span class="px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 fw-medium"><i class="fa-solid fa-calendar-check me-1"></i>วันนี้ (${escapeHtml(te.day.name)}${te.dateInfo?.showBadge ? ' ' + escapeHtml(te.dateInfo.shortText) : ''}) มี ${cnt} คลาส</span>`;
+          todayPill.innerHTML = `<span class="px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 fw-medium"><i class="fa-solid fa-calendar-check me-1"></i>วันนี้ (${escapeHtml(te.day.name)}${te.dateInfo?.showBadge ? ' ' + escapeHtml(te.dateInfo.shortText) : ''}) ${te.day.isHoliday ? '• วันหยุด ' : ''}มี ${cnt} คลาส</span>`;
           todayPill.classList.remove('d-none');
         } else todayPill.classList.add('d-none');
       }
@@ -1208,6 +1340,10 @@
       if (!dateInfo || !dateInfo.showBadge) return '';
       return `<div class="day-date-badge"><span>${escapeHtml(dateInfo.shortText)}</span>${dateInfo.isToday ? '<span class="edit-only px-1.5 rounded-full bg-pink-500 text-white text-[9px] fw-bold">วันนี้</span>' : (dateInfo.isPast ? '<span class="edit-only px-1.5 rounded-full bg-slate-300 text-slate-600 text-[9px] fw-semibold">ผ่านแล้ว</span>' : '')}</div>`;
     }
+    function renderHolidayPillHTML(day, hasClasses = false) {
+      if (!day.isHoliday) return '';
+      return `<div class="day-holiday-pill"><i class="fa-solid fa-umbrella-beach text-[9px]"></i><span>${hasClasses ? 'วันหยุด • มีคลาส' : 'วันหยุด'}</span></div>`;
+    }
 
     function renderMainContent() { updateStatsBar(); if (state.layoutMode === 'daily') renderDailyEasyView(); else if (state.layoutMode === 'board') renderBoardView(); else if (state.layoutMode === 'grid') renderCleanGridView(); else if (state.layoutMode === 'timeline') renderTimelineView(); else renderSubjectCardsView(); }
 
@@ -1217,9 +1353,17 @@
         const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length], dateInfo = getDayDateInfo(dIdx), { dayEvents, timeCounts } = getDayEventsAndConflicts(day.id), isEmpty = !dayEvents.length;
         if ((state.hideEmptyDays || currentSearchQuery) && isEmpty) return;
         renderedDayCount++;
-        html += `<div class="day-row-card ${isEmpty ? 'day-row-empty' : ''} ${dateInfo?.isToday ? 'day-today-ring' : ''} ${dateInfo?.isPast ? 'day-past' : ''}">
-          <div class="day-sidebar-pill" style="background:${dayBg};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-base leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}<div class="text-xs text-slate-600 mt-0.5">${isEmpty ? 'ไม่มีคลาส' : `${dayEvents.length} คลาส`}</div></div>
-          <div class="flex-grow flex items-center">${isEmpty ? `<div class="w-100 flex items-center justify-between text-sm text-slate-400 px-2"><span><i class="fa-regular fa-moon me-2"></i>วันพักผ่อน — ไม่มีคลาสเรียนในวันนี้</span><button onclick="openCellModal('', '${day.id}', true)" class="edit-only btn btn-light btn-sm rounded-pill px-3 border text-xs text-slate-600"><i class="fa-solid fa-plus text-pink-500 me-1"></i> เพิ่มคลาสวันนี้</button></div>` : `<div class="day-classes-grid">${dayEvents.map(ev => renderClassCardHTML(ev, day.id, timeCounts)).join('')}</div>`}</div>
+        const holCls = day.isHoliday ? 'day-holiday' : '', pastCls = dateInfo?.isPast ? 'day-past' : '', todayCls = dateInfo?.isToday ? 'day-today-ring' : '';
+        html += `<div class="day-row-card ${isEmpty ? 'day-row-empty' : ''} ${holCls} ${todayCls} ${pastCls}">
+          <div class="day-sidebar-pill" style="background:${dayBg};">
+            <button onclick="toggleDayHoliday('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[8.5px] ${day.isHoliday ? 'text-amber-600' : 'text-slate-400'} position-absolute top-1 start-1" title="${day.isHoliday ? 'เปลี่ยนเป็นวันเรียนปกติ' : 'ตั้งเป็นวันหยุด'}"><i class="fa-solid fa-umbrella-beach"></i></button>
+            <button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1" title="ลบวัน"><i class="fa-solid fa-xmark"></i></button>
+            <div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-base leading-tight">${escapeHtml(day.name)}</div>
+            ${renderDayDatePillHTML(dateInfo)}
+            ${renderHolidayPillHTML(day, !isEmpty)}
+            <div class="text-xs text-slate-600 mt-0.5">${isEmpty ? (day.isHoliday ? 'พักผ่อน' : 'ไม่มีคลาส') : `${dayEvents.length} คลาส`}</div>
+          </div>
+          <div class="flex-grow flex items-center">${isEmpty ? `<div class="w-100 flex items-center justify-between text-sm ${day.isHoliday ? 'text-amber-800/80' : 'text-slate-400'} px-2"><span><i class="fa-solid ${day.isHoliday ? 'fa-umbrella-beach text-amber-500' : 'fa-regular fa-moon'} me-2"></i>${day.isHoliday ? 'วันหยุดประจำสัปดาห์ — พักผ่อน (สามารถเพิ่มคลาสพิเศษหรือคลาสเรียนได้)' : 'วันพักผ่อน — ไม่มีคลาสเรียนในวันนี้'}</span><button onclick="openCellModal('', '${day.id}', true)" class="edit-only btn btn-light btn-sm rounded-pill px-3 border text-xs text-slate-700"><i class="fa-solid fa-plus text-pink-500 me-1"></i> ${day.isHoliday ? 'เพิ่มคลาสพิเศษ / เรียน' : 'เพิ่มคลาสวันนี้'}</button></div>` : `<div class="day-classes-grid">${dayEvents.map(ev => renderClassCardHTML(ev, day.id, timeCounts)).join('')}</div>`}</div>
           ${!isEmpty ? `<div class="edit-only flex items-center"><button onclick="openCellModal('', '${day.id}', true)" class="btn btn-light btn-sm rounded-circle w-8 h-8 p-0 border text-pink-500" title="เพิ่มคลาสในวันนี้"><i class="fa-solid fa-plus"></i></button></div>` : ''}
         </div>`;
       });
@@ -1245,8 +1389,8 @@
       let html = `<div class="board-grid" style="grid-template-columns:repeat(${colsCount}, minmax(0, 1fr));">`;
       if (!visibleDays.length) html += '<div class="day-row-card justify-center py-4 text-slate-500 text-sm" style="grid-column:1 / -1;">ไม่พบคลาสที่ตรงกับคำค้นหาหรือตัวกรองในขณะนี้ค่ะ</div>';
       else visibleDays.forEach(({ day, dIdx, dayEvents, timeCounts, dateInfo }) => {
-        const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length];
-        html += `<div class="board-col-card ${dateInfo?.isToday ? 'day-today-ring' : ''} ${dateInfo?.isPast ? 'day-past' : ''}"><div class="board-col-head" style="background:${dayBg};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}<div class="text-[11px] text-slate-600 mt-0.5">${!dayEvents.length ? 'ว่าง' : `${dayEvents.length} คลาส`}</div></div><div class="flex flex-col gap-2 flex-grow">${!dayEvents.length ? '<div class="text-center text-xs text-slate-400 py-5 my-auto"><i class="fa-regular fa-moon d-block mb-1 text-base"></i>ไม่มีคลาส</div>' : dayEvents.map(ev => { const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length], isCancel = ev.slot.status === 'cancelled', isSpecial = ev.slot.status === 'special', hasConflict = !isCancel && ev.timeKeys.some(k => timeCounts[k] > 1), extraCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : ''), timeText = escapeHtml(ev.slot.time || '').replace(/\n/g, ' / '), seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats || ''), displayTopic = (ev.slot.topic || '').trim(), displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room, displayTeacher = (ev.slot.teacher && ev.slot.teacher.trim()) ? ev.slot.teacher.trim() : (ev.subj.teacher || '').trim(); return `<div class="board-slot-card ${extraCls}" onclick="openCellModal('${ev.subj.id}', '${day.id}')" style="border-left:3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};"><div class="flex items-center justify-between gap-1 mb-1"><span class="fw-bold text-xs" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${timeText}` : timeText)}</span>${hasConflict ? '<span class="edit-only text-[9px] px-1 rounded bg-rose-100 text-rose-700 fw-semibold">ชนกัน</span>' : ''}</div><div class="fw-semibold text-[12.5px] leading-snug text-slate-800">${escapeHtml(ev.subj.name)}${ev.subj.subname ? `<span class="text-[11px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}</div>${!isCancel && displayTopic ? `<div class="text-[11px] fw-semibold text-amber-900 bg-amber-100/75 rounded px-1.5 py-0.5 mt-1">${escapeHtml(displayTopic)}</div>` : ''}${!isCancel && seatLabel ? `<div class="text-[10.5px] text-slate-500 mt-1"><i class="fa-solid fa-users text-[9px] text-pink-400 me-1"></i>${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}${displayRoom ? `<div class="text-[10.5px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-1"></i>${escapeHtml(displayRoom)}</div>` : ''}${!isCancel && displayTeacher ? `<div class="text-[10px] text-slate-400 mt-0.5 leading-tight"><i class="fa-solid fa-chalkboard-user text-[9px] text-indigo-400 me-1"></i>${escapeHtml(displayTeacher)}</div>` : ''}</div>`; }).join('')}</div><button onclick="openCellModal('', '${day.id}', true)" class="edit-only btn btn-light btn-sm rounded-pill border text-[11px] text-pink-600 w-100 mt-auto"><i class="fa-solid fa-plus me-1"></i>เพิ่มคลาส</button></div>`;
+        const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length], holCls = day.isHoliday ? 'day-holiday' : '', pastCls = dateInfo?.isPast ? 'day-past' : '', todayCls = dateInfo?.isToday ? 'day-today-ring' : '';
+        html += `<div class="board-col-card ${holCls} ${todayCls} ${pastCls}"><div class="board-col-head" style="background:${dayBg};"><button onclick="toggleDayHoliday('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[8.5px] ${day.isHoliday ? 'text-amber-600' : 'text-slate-400'} position-absolute top-1 start-1" title="${day.isHoliday ? 'เปลี่ยนเป็นวันเรียนปกติ' : 'ตั้งเป็นวันหยุด'}"><i class="fa-solid fa-umbrella-beach"></i></button><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}${renderHolidayPillHTML(day, dayEvents.length > 0)}<div class="text-[11px] text-slate-600 mt-0.5">${!dayEvents.length ? (day.isHoliday ? 'พักผ่อน' : 'ว่าง') : `${dayEvents.length} คลาส`}</div></div><div class="flex flex-col gap-2 flex-grow">${!dayEvents.length ? `<div class="text-center text-xs ${day.isHoliday ? 'text-amber-700/80' : 'text-slate-400'} py-5 my-auto"><i class="fa-solid ${day.isHoliday ? 'fa-umbrella-beach' : 'fa-regular fa-moon'} d-block mb-1 text-base"></i>${day.isHoliday ? 'วันหยุด<br><span class="text-[10px]">(เพิ่มคลาสพิเศษได้)</span>' : 'ไม่มีคลาส'}</div>` : dayEvents.map(ev => { const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length], isCancel = ev.slot.status === 'cancelled', isSpecial = ev.slot.status === 'special', hasConflict = !isCancel && ev.timeKeys.some(k => timeCounts[k] > 1), extraCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : ''), timeText = escapeHtml(ev.slot.time || '').replace(/\n/g, ' / '), seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats || ''), displayTopic = (ev.slot.topic || '').trim(), displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room, displayTeacher = (ev.slot.teacher && ev.slot.teacher.trim()) ? ev.slot.teacher.trim() : (ev.subj.teacher || '').trim(); return `<div class="board-slot-card ${extraCls}" onclick="openCellModal('${ev.subj.id}', '${day.id}')" style="border-left:3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};"><div class="flex items-center justify-between gap-1 mb-1"><span class="fw-bold text-xs" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${timeText}` : timeText)}</span>${hasConflict ? '<span class="edit-only text-[9px] px-1 rounded bg-rose-100 text-rose-700 fw-semibold">ชนกัน</span>' : ''}</div><div class="fw-semibold text-[12.5px] leading-snug text-slate-800">${escapeHtml(ev.subj.name)}${ev.subj.subname ? `<span class="text-[11px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}</div>${!isCancel && displayTopic ? `<div class="text-[11px] fw-semibold text-amber-900 bg-amber-100/75 rounded px-1.5 py-0.5 mt-1">${escapeHtml(displayTopic)}</div>` : ''}${!isCancel && seatLabel ? `<div class="text-[10.5px] text-slate-500 mt-1"><i class="fa-solid fa-users text-[9px] text-pink-400 me-1"></i>${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}${displayRoom ? `<div class="text-[10.5px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-1"></i>${escapeHtml(displayRoom)}</div>` : ''}${!isCancel && displayTeacher ? `<div class="text-[10px] text-slate-400 mt-0.5 leading-tight"><i class="fa-solid fa-chalkboard-user text-[9px] text-indigo-400 me-1"></i>${escapeHtml(displayTeacher)}</div>` : ''}</div>`; }).join('')}</div><button onclick="openCellModal('', '${day.id}', true)" class="edit-only btn btn-light btn-sm rounded-pill border text-[11px] text-pink-600 w-100 mt-auto"><i class="fa-solid fa-plus me-1"></i>${day.isHoliday ? 'เพิ่มคลาสพิเศษ' : 'เพิ่มคลาส'}</button></div>`;
       });
       container.innerHTML = html + '</div>' + renderSubjectManageFooterBar();
     }
@@ -1265,13 +1409,13 @@
     function renderCleanGridView() {
       const container = document.getElementById('mainContentArea'), firstColW = state.posterSize === 'portrait' ? 210 : (state.posterSize === 'square' ? 260 : 320), visibleSubjects = filterVisibleSubjectsList();
       let html = `<div class="clean-grid" style="grid-template-columns:${firstColW}px repeat(${state.days.length}, minmax(0, 1fr));"><div class="grid-head-cell flex-row gap-2"><i class="fa-solid fa-book-open text-pink-500"></i><span>รายวิชา</span></div>`;
-      state.days.forEach((day, dIdx) => { const dateInfo = getDayDateInfo(dIdx); html += `<div class="grid-head-cell ${dateInfo?.isToday ? 'day-today-ring' : ''} ${dateInfo?.isPast ? 'day-past' : ''}" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><span contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)">${escapeHtml(day.name)}</span>${renderDayDatePillHTML(dateInfo)}</div>`; });
+      state.days.forEach((day, dIdx) => { const dateInfo = getDayDateInfo(dIdx); html += `<div class="grid-head-cell ${day.isHoliday ? 'day-holiday' : ''} ${dateInfo?.isToday ? 'day-today-ring' : ''} ${dateInfo?.isPast ? 'day-past' : ''}" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};"><button onclick="toggleDayHoliday('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[8.5px] ${day.isHoliday ? 'text-amber-600' : 'text-slate-400'} position-absolute top-1 start-1" title="สลับวันหยุด"><i class="fa-solid fa-umbrella-beach"></i></button><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><span contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)">${escapeHtml(day.name)}</span>${renderDayDatePillHTML(dateInfo)}${renderHolidayPillHTML(day, false)}</div>`; });
       visibleSubjects.forEach(subj => {
         const sIdx = state.subjects.findIndex(x => x.id === subj.id), med = MEDALLION_PALETTES.find(p => p.key === subj.orbColor) || MEDALLION_PALETTES[sIdx % MEDALLION_PALETTES.length], mapLookup = encodeURIComponent(subj.room || subj.name);
         html += `<div class="grid-subj-cell"><div class="subj-icon-circle" style="background:${med.bg}; color:${med.iconColor};"><i class="fa-solid ${subj.icon || 'fa-star'}"></i></div><div class="flex-grow min-w-0 leading-snug"><div class="fw-bold text-[13.5px]" style="color:var(--title-ink);">${escapeHtml(subj.name)}${subj.subname ? `<div class="text-xs fw-semibold text-slate-600">${escapeHtml(subj.subname)}</div>` : ''}</div>${subj.seats ? `<div class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-users text-[10px] text-pink-500 me-1"></i>${escapeHtml(subj.seats)}</div>` : ''}${subj.room ? `<div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-[10px] text-amber-500 me-1"></i>${escapeHtml(subj.room)}</div>` : ''}${subj.teacher ? `<div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(subj.teacher)}</div>` : ''}</div><div class="edit-only position-absolute top-1.5 end-1.5 flex gap-1 opacity-75 hover:opacity-100"><button onclick="openMapFromSubjectRoom('${mapLookup}')" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-emerald-600 text-[9px]"><i class="fa-solid fa-map-location-dot"></i></button>${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-[9px]"><i class="fa-solid fa-arrow-up"></i></button>` : ''}${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-[9px]"><i class="fa-solid fa-arrow-down"></i></button>` : ''}<button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-pink-600 text-[9px]"><i class="fa-solid fa-pen"></i></button></div></div>`;
         state.days.forEach((day, dIdx) => {
           const dateInfo = getDayDateInfo(dIdx), allSlots = (subj.schedule && subj.schedule[day.id]) || [], slots = currentFilter === 'special' ? allSlots.filter(sl => sl.status === 'special' || subj.id === 'sub9') : allSlots;
-          html += `<div class="grid-slot-cell ${dateInfo?.isPast ? 'day-past' : ''}" onclick="openCellModal('${subj.id}', '${day.id}')">`;
+          html += `<div class="grid-slot-cell ${day.isHoliday ? 'day-holiday' : ''} ${dateInfo?.isPast ? 'day-past' : ''}" onclick="openCellModal('${subj.id}', '${day.id}')">`;
           if (!slots.length) html += '<span class="text-slate-300 fw-bold">·</span>';
           else slots.forEach(item => {
             if (item.status === 'cancelled') html += `<div class="grid-time-cancel"><i class="fa-solid fa-circle-xmark me-1"></i>${escapeHtml(item.time || 'ยกเลิกคลาส')}</div>`;
@@ -1288,19 +1432,19 @@
       state.days.forEach(day => state.subjects.forEach(subj => ((subj.schedule && subj.schedule[day.id]) || []).forEach(slot => { if (!matchesFilter(subj, slot)) return; const keys = slot.status !== 'cancelled' ? extractAllTimeKeys(slot.time) : []; if (keys.length) keys.forEach(k => timeKeySet.add(k)); else hasUntimedSlot = true; })));
       const timeColumns = [...timeKeySet].sort((a, b) => parseMinutes(a) - parseMinutes(b)); if (hasUntimedSlot) timeColumns.push('__untimed__');
       if (!timeColumns.length) { container.innerHTML = `<div class="day-row-card justify-center py-5 text-slate-500 text-sm flex-col items-center gap-2"><div><i class="fa-regular fa-clock text-2xl text-pink-400"></i></div><div>ไม่พบช่วงเวลาเรียนที่แสดงในไทม์ไลน์ค่ะ</div><button onclick="openCellModal('', '${state.days[0]?.id || ''}', true)" class="edit-only btn btn-fairy btn-sm rounded-pill px-4 mt-1"><i class="fa-solid fa-plus me-1"></i> เพิ่มเวลาเรียน</button></div>` + renderSubjectManageFooterBar(); return; }
-      const dayColW = state.posterSize === 'portrait' ? 128 : 160;
+      const dayColW = state.posterSize === 'portrait' ? 132 : 165;
       let html = `<div class="clean-grid" style="grid-template-columns:${dayColW}px repeat(${timeColumns.length}, minmax(0, 1fr));"><div class="grid-head-cell flex-row gap-1.5"><i class="fa-regular fa-clock text-pink-500"></i><span>วัน / เวลา</span></div>`;
       timeColumns.forEach(tk => { const u = tk === '__untimed__'; html += `<div class="grid-head-cell" style="${u ? 'background:#fff1f2; color:#be123c;' : ''}"><span class="fw-bold text-sm">${u ? 'ยกเลิก / อื่นๆ' : `${tk} น.`}</span></div>`; });
       let renderedRows = 0;
       state.days.forEach((day, dIdx) => {
-        const { dayEvents } = getDayEventsAndConflicts(day.id), dateInfo = getDayDateInfo(dIdx), pastCls = dateInfo?.isPast ? 'day-past' : '';
+        const { dayEvents } = getDayEventsAndConflicts(day.id), dateInfo = getDayDateInfo(dIdx), holCls = day.isHoliday ? 'day-holiday' : '', pastCls = dateInfo?.isPast ? 'day-past' : '';
         if ((state.hideEmptyDays || currentSearchQuery) && !dayEvents.length) return;
         renderedRows++;
-        html += `<div class="grid-head-cell ${dateInfo?.isToday ? 'day-today-ring' : ''} ${pastCls}" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}<div class="text-[11px] text-slate-600 fw-normal mt-0.5">${!dayEvents.length ? 'ว่าง' : `${dayEvents.length} คลาส`}</div></div>`;
+        html += `<div class="grid-head-cell ${holCls} ${dateInfo?.isToday ? 'day-today-ring' : ''} ${pastCls}" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};"><button onclick="toggleDayHoliday('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[8.5px] ${day.isHoliday ? 'text-amber-600' : 'text-slate-400'} position-absolute top-1 start-1" title="สลับวันหยุด"><i class="fa-solid fa-umbrella-beach"></i></button><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}${renderHolidayPillHTML(day, dayEvents.length > 0)}<div class="text-[11px] text-slate-600 fw-normal mt-0.5">${!dayEvents.length ? (day.isHoliday ? 'พักผ่อน' : 'ว่าง') : `${dayEvents.length} คลาส`}</div></div>`;
         timeColumns.forEach(tk => {
           const matches = dayEvents.filter(ev => tk === '__untimed__' ? !ev.timeKeys.length : ev.timeKeys.includes(tk));
-          if (!matches.length) html += `<div class="grid-slot-cell ${pastCls}" onclick="openCellModal('', '${day.id}', true)"><span class="text-slate-300 fw-bold">·</span></div>`;
-          else html += `<div class="grid-slot-cell ${pastCls} justify-start p-1.5 gap-1.5">${matches.map(ev => { const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length], isCancel = ev.slot.status === 'cancelled', isSpecial = ev.slot.status === 'special', displayTopic = (ev.slot.topic || '').trim(), displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room, seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats || ''), cardCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : 'bg-slate-50 border border-slate-200'); return `<div onclick="openCellModal('${ev.subj.id}', '${day.id}')" class="w-100 rounded-xl p-2 text-start ${cardCls}" style="border-left:3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};"><div class="fw-bold text-[12px] leading-snug" style="color:${isCancel ? '#be123c' : 'var(--title-ink)'};">${isSpecial ? '★ ' : ''}${escapeHtml(ev.subj.name)}${ev.subj.subname ? `<span class="text-[10.5px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}</div>${isCancel ? `<div class="text-[11px] text-rose-700 fw-semibold mt-0.5">${escapeHtml(ev.slot.time || 'ยกเลิกคลาส')}</div>` : `${ev.timeKeys.length > 1 ? `<div class="text-[10px] text-slate-500 fw-medium">(${escapeHtml(ev.slot.time)})</div>` : ''}${displayTopic ? `<div class="text-[10.5px] fw-semibold text-amber-900 bg-amber-100/80 rounded px-1.5 py-0.5 mt-0.5">${escapeHtml(displayTopic)}</div>` : ''}${seatLabel ? `<div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}${displayRoom ? `<div class="text-[10px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-0.5"></i>${escapeHtml(displayRoom)}</div>` : ''}`}</div>`; }).join('')}</div>`;
+          if (!matches.length) html += `<div class="grid-slot-cell ${holCls} ${pastCls}" onclick="openCellModal('', '${day.id}', true)"><span class="text-slate-300 fw-bold">·</span></div>`;
+          else html += `<div class="grid-slot-cell ${holCls} ${pastCls} justify-start p-1.5 gap-1.5">${matches.map(ev => { const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length], isCancel = ev.slot.status === 'cancelled', isSpecial = ev.slot.status === 'special', displayTopic = (ev.slot.topic || '').trim(), displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room, seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats || ''), cardCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : 'bg-slate-50 border border-slate-200'); return `<div onclick="openCellModal('${ev.subj.id}', '${day.id}')" class="w-100 rounded-xl p-2 text-start ${cardCls}" style="border-left:3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};"><div class="fw-bold text-[12px] leading-snug" style="color:${isCancel ? '#be123c' : 'var(--title-ink)'};">${isSpecial ? '★ ' : ''}${escapeHtml(ev.subj.name)}${ev.subj.subname ? `<span class="text-[10.5px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}</div>${isCancel ? `<div class="text-[11px] text-rose-700 fw-semibold mt-0.5">${escapeHtml(ev.slot.time || 'ยกเลิกคลาส')}</div>` : `${ev.timeKeys.length > 1 ? `<div class="text-[10px] text-slate-500 fw-medium">(${escapeHtml(ev.slot.time)})</div>` : ''}${displayTopic ? `<div class="text-[10.5px] fw-semibold text-amber-900 bg-amber-100/80 rounded px-1.5 py-0.5 mt-0.5">${escapeHtml(displayTopic)}</div>` : ''}${seatLabel ? `<div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}${displayRoom ? `<div class="text-[10px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-0.5"></i>${escapeHtml(displayRoom)}</div>` : ''}`}</div>`; }).join('')}</div>`;
         });
       });
       if (!renderedRows) html += '<div class="day-row-card justify-center py-4 text-slate-500 text-sm" style="grid-column:1 / -1;">ไม่พบข้อมูลที่ตรงกับตัวกรองค่ะ</div>';
@@ -1313,7 +1457,7 @@
       visibleSubjects.forEach(subj => {
         const sIdx = state.subjects.findIndex(x => x.id === subj.id), med = MEDALLION_PALETTES.find(p => p.key === subj.orbColor) || MEDALLION_PALETTES[sIdx % MEDALLION_PALETTES.length], mapLookup = encodeURIComponent(subj.room || subj.name), daySlots = [];
         state.days.forEach((day, dIdx) => ((subj.schedule && subj.schedule[day.id]) || []).forEach(slot => { if (currentFilter === 'special' && slot.status !== 'special' && subj.id !== 'sub9') return; if (!matchesSearchOnly(subj, slot) && !matchesSearchOnly(subj, null)) return; daySlots.push({ day, dIdx, slot, dateInfo: getDayDateInfo(dIdx) }); }));
-        html += `<div class="subj-card-box" style="border-top:4px solid ${med.bar};"><div><div class="flex items-start justify-between gap-2 mb-2.5"><div class="flex items-start gap-2.5"><div class="subj-icon-circle" style="background:${med.bg}; color:${med.iconColor};"><i class="fa-solid ${subj.icon || 'fa-star'}"></i></div><div class="leading-snug"><div class="subj-card-title fw-bold text-[15.5px]" style="color:var(--title-ink);">${escapeHtml(subj.name)}</div>${subj.subname ? `<div class="text-xs fw-semibold text-slate-600">${escapeHtml(subj.subname)}</div>` : ''}<div class="flex flex-wrap gap-1.5 mt-1">${subj.seats ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-100"><i class="fa-solid fa-users text-[9px] me-1"></i>${escapeHtml(subj.seats)}</span>` : ''}${subj.teacher ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100"><i class="fa-solid fa-chalkboard-user text-[9px] me-1"></i>${escapeHtml(subj.teacher)}</span>` : ''}</div></div></div><div class="edit-only flex gap-1 flex-shrink-0"><button onclick="openMapFromSubjectRoom('${mapLookup}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-emerald-600 text-[10px]"><i class="fa-solid fa-map-location-dot"></i></button>${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>` : ''}${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>` : ''}<button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-pink-600 text-[10px]"><i class="fa-solid fa-pen"></i></button></div></div>${subj.room ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mb-2.5 border border-slate-100 flex items-center justify-between gap-2"><div><i class="fa-solid fa-location-dot text-amber-500 me-1.5"></i>${escapeHtml(subj.room)}</div><button type="button" onclick="openMapFromSubjectRoom('${mapLookup}')" class="edit-only btn btn-link btn-sm p-0 text-emerald-600 text-[11px] text-decoration-none flex-shrink-0">แผนที่</button></div>` : ''}<div class="space-y-1.5 mb-2">${!daySlots.length ? '<div class="text-center text-xs text-slate-400 py-3 border border-dashed rounded-xl">ยังไม่ได้กำหนดวัน-เวลาเรียน</div>' : daySlots.map(({ day, dIdx, slot, dateInfo }) => { const isCancel = slot.status === 'cancelled', isSpecial = slot.status === 'special', rowCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : ''), pastCls = dateInfo?.isPast ? 'day-past' : '', slotTopic = (slot.topic || '').trim(), slotRoom = (slot.room || '').trim(), slotTeacher = (slot.teacher || '').trim(), slotNote = slot.note && slot.note !== '-' ? slot.note : ''; return `<div onclick="openCellModal('${subj.id}', '${day.id}')" class="subj-day-row ${rowCls} ${pastCls}"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 flex-wrap"><span class="subj-day-pill text-xs fw-bold px-2 py-0.5 rounded-lg text-slate-800" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};">${escapeHtml(day.name)}${dateInfo?.showBadge ? ` <span class="fw-normal opacity-80">${escapeHtml(dateInfo.shortText)}</span>` : ''}</span><span class="fw-bold text-sm" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${escapeHtml(slot.time)}` : escapeHtml(slot.time))}</span></div>${!isCancel && slotNote ? `<span class="text-[11px] text-slate-500">${escapeHtml(slotNote.replace(/[()]/g, ''))}</span>` : ''}</div>${!isCancel && (slotTopic || slotRoom || slotTeacher) ? `<div class="mt-1 ps-1 text-[11.5px] space-y-0.5">${slotTopic ? `<div class="fw-semibold text-amber-900"><i class="fa-solid fa-bookmark text-[10px] text-amber-600 me-1"></i>${escapeHtml(slotTopic)}</div>` : ''}${slotRoom ? `<div class="text-slate-600"><i class="fa-solid fa-location-dot text-[10px] text-amber-500 me-1"></i>${escapeHtml(slotRoom)}</div>` : ''}${slotTeacher ? `<div class="text-slate-500"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(slotTeacher)}</div>` : ''}</div>` : ''}</div>`; }).join('')}</div></div><button onclick="openCellModal('${subj.id}', '${state.days[0]?.id || ''}')" class="edit-only btn btn-light btn-sm rounded-pill border text-xs text-pink-600 w-100 mt-1"><i class="fa-solid fa-plus me-1"></i> จัดการวัน-เวลาวิชานี้</button></div>`;
+        html += `<div class="subj-card-box" style="border-top:4px solid ${med.bar};"><div><div class="flex items-start justify-between gap-2 mb-2.5"><div class="flex items-start gap-2.5"><div class="subj-icon-circle" style="background:${med.bg}; color:${med.iconColor};"><i class="fa-solid ${subj.icon || 'fa-star'}"></i></div><div class="leading-snug"><div class="subj-card-title fw-bold text-[15.5px]" style="color:var(--title-ink);">${escapeHtml(subj.name)}</div>${subj.subname ? `<div class="text-xs fw-semibold text-slate-600">${escapeHtml(subj.subname)}</div>` : ''}<div class="flex flex-wrap gap-1.5 mt-1">${subj.seats ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-100"><i class="fa-solid fa-users text-[9px] me-1"></i>${escapeHtml(subj.seats)}</span>` : ''}${subj.teacher ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100"><i class="fa-solid fa-chalkboard-user text-[9px] me-1"></i>${escapeHtml(subj.teacher)}</span>` : ''}</div></div></div><div class="edit-only flex gap-1 flex-shrink-0"><button onclick="openMapFromSubjectRoom('${mapLookup}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-emerald-600 text-[10px]"><i class="fa-solid fa-map-location-dot"></i></button>${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>` : ''}${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>` : ''}<button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-pink-600 text-[10px]"><i class="fa-solid fa-pen"></i></button></div></div>${subj.room ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mb-2.5 border border-slate-100 flex items-center justify-between gap-2"><div><i class="fa-solid fa-location-dot text-amber-500 me-1.5"></i>${escapeHtml(subj.room)}</div><button type="button" onclick="openMapFromSubjectRoom('${mapLookup}')" class="edit-only btn btn-link btn-sm p-0 text-emerald-600 text-[11px] text-decoration-none flex-shrink-0">แผนที่</button></div>` : ''}<div class="space-y-1.5 mb-2">${!daySlots.length ? '<div class="text-center text-xs text-slate-400 py-3 border border-dashed rounded-xl">ยังไม่ได้กำหนดวัน-เวลาเรียน</div>' : daySlots.map(({ day, dIdx, slot, dateInfo }) => { const isCancel = slot.status === 'cancelled', isSpecial = slot.status === 'special', rowCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : ''), pastCls = dateInfo?.isPast ? 'day-past' : '', slotTopic = (slot.topic || '').trim(), slotRoom = (slot.room || '').trim(), slotTeacher = (slot.teacher || '').trim(), slotNote = slot.note && slot.note !== '-' ? slot.note : ''; return `<div onclick="openCellModal('${subj.id}', '${day.id}')" class="subj-day-row ${rowCls} ${pastCls}"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 flex-wrap"><span class="subj-day-pill text-xs fw-bold px-2 py-0.5 rounded-lg text-slate-800" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};">${escapeHtml(day.name)}${dateInfo?.showBadge ? ` <span class="fw-normal opacity-80">${escapeHtml(dateInfo.shortText)}</span>` : ''}${day.isHoliday ? ' <span class="text-[10px] text-amber-800">(หยุด)</span>' : ''}</span><span class="fw-bold text-sm" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${escapeHtml(slot.time)}` : escapeHtml(slot.time))}</span></div>${!isCancel && slotNote ? `<span class="text-[11px] text-slate-500">${escapeHtml(slotNote.replace(/[()]/g, ''))}</span>` : ''}</div>${!isCancel && (slotTopic || slotRoom || slotTeacher) ? `<div class="mt-1 ps-1 text-[11.5px] space-y-0.5">${slotTopic ? `<div class="fw-semibold text-amber-900"><i class="fa-solid fa-bookmark text-[10px] text-amber-600 me-1"></i>${escapeHtml(slotTopic)}</div>` : ''}${slotRoom ? `<div class="text-slate-600"><i class="fa-solid fa-location-dot text-[10px] text-amber-500 me-1"></i>${escapeHtml(slotRoom)}</div>` : ''}${slotTeacher ? `<div class="text-slate-500"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(slotTeacher)}</div>` : ''}</div>` : ''}</div>`; }).join('')}</div></div><button onclick="openCellModal('${subj.id}', '${state.days[0]?.id || ''}')" class="edit-only btn btn-light btn-sm rounded-pill border text-xs text-pink-600 w-100 mt-1"><i class="fa-solid fa-plus me-1"></i> จัดการวัน-เวลาวิชานี้</button></div>`;
       });
       if (!visibleSubjects.length) html += '<div class="day-row-card justify-center py-4 text-slate-500 text-sm" style="grid-column:1 / -1;">ไม่พบรายวิชาที่ตรงกับคำค้นหาค่ะ</div>';
       container.innerHTML = html + '</div>';
@@ -1356,11 +1500,16 @@
 
     function openCellModal(subjId, dayId, preferEmptySubject = false) {
       if (!state.subjects.length) { alert('กรุณาเพิ่มรายวิชาก่อนนะคะ'); return; }
-      const targetDayId = dayId || state.days[0].id; let targetSubjId = subjId;
-      if (!targetSubjId && preferEmptySubject) { const emptySubj = state.subjects.find(s => !s.schedule || !s.schedule[targetDayId] || !s.schedule[targetDayId].length); targetSubjId = emptySubj ? emptySubj.id : state.subjects[0].id; }
+      const targetDayId = dayId || state.days[0].id, targetDay = state.days.find(d => d.id === targetDayId);
+      let targetSubjId = subjId;
+      if (!targetSubjId && preferEmptySubject) {
+        const specialSubj = targetDay?.isHoliday ? state.subjects.find(s => (s.id === 'sub9' || (s.name && s.name.includes('คลาสพิเศษ'))) && (!s.schedule || !s.schedule[targetDayId] || !s.schedule[targetDayId].length)) : null;
+        const emptySubj = specialSubj || state.subjects.find(s => !s.schedule || !s.schedule[targetDayId] || !s.schedule[targetDayId].length);
+        targetSubjId = emptySubj ? emptySubj.id : state.subjects[0].id;
+      }
       if (!targetSubjId) targetSubjId = state.subjects[0].id;
       const subjSel = document.getElementById('cellSubjSelect'); subjSel.innerHTML = state.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)} ${escapeHtml(s.subname || '')}</option>`).join(''); subjSel.value = targetSubjId;
-      const daySel = document.getElementById('cellDaySelect'); daySel.innerHTML = state.days.map((d, idx) => { const di = getDayDateInfo(idx); return `<option value="${d.id}">${escapeHtml(d.name)}${di?.showBadge ? ` (${di.shortText})` : ''}</option>`; }).join(''); daySel.value = targetDayId;
+      const daySel = document.getElementById('cellDaySelect'); daySel.innerHTML = state.days.map((d, idx) => { const di = getDayDateInfo(idx); return `<option value="${d.id}">${escapeHtml(d.name)}${di?.showBadge ? ` (${di.shortText})` : ''}${d.isHoliday ? ' [วันหยุด]' : ''}</option>`; }).join(''); daySel.value = targetDayId;
       loadCellEditorItems(); cellModalObj.show();
     }
     function loadCellEditorItems() {
@@ -1368,9 +1517,9 @@
       if (!subj || !day) return;
       const dateInfo = getDayDateInfo(dIdx), existing = (subj.schedule && subj.schedule[dayId]) ? subj.schedule[dayId] : [];
       document.getElementById('cellModalTitle').textContent = `${subj.name} ${subj.subname || ''}`;
-      document.getElementById('cellModalSubtitle').textContent = `วัน${day.name}${dateInfo?.showBadge ? ` (${dateInfo.fullText})` : ''} • ${existing.length > 0 ? `มี ${existing.length} คาบแล้ว` : 'ยังไม่มีคาบเรียนในวันนี้'}`;
+      document.getElementById('cellModalSubtitle').textContent = `วัน${day.name}${dateInfo?.showBadge ? ` (${dateInfo.fullText})` : ''}${day.isHoliday ? ' • วันหยุด' : ''} • ${existing.length > 0 ? `มี ${existing.length} คาบแล้ว` : 'ยังไม่มีคาบเรียนในวันนี้'}`;
       const list = document.getElementById('cellSlotsList'); list.innerHTML = '';
-      const isSpecialSubject = subj.id === 'sub9' || (subj.name && subj.name.includes('คลาสพิเศษ'));
+      const isSpecialSubject = subj.id === 'sub9' || (subj.name && subj.name.includes('คลาสพิเศษ')) || Boolean(day.isHoliday);
       if (!existing.length) addCellSlotItem(isSpecialSubject ? 'special' : 'normal');
       else existing.forEach(item => addCellSlotItem(item.status, item.time, item.note, item.topic || '', item.room || '', item.teacher || ''));
       document.getElementById('copyDaysContainer').innerHTML = state.days.filter(d => d.id !== dayId).map(d => `<label class="copy-day-pill cursor-pointer select-none"><input type="checkbox" class="d-none copy-day-cb" value="${d.id}" /><span class="d-inline-block text-xs px-2.5 py-1 rounded-pill border bg-white text-slate-600">${escapeHtml(d.name)}</span></label>`).join('');
@@ -1432,7 +1581,12 @@
     function resetToDefault() {
       if (!confirm('ต้องการรีเซ็ตกลับเป็นข้อมูลตัวอย่างตั้งต้นหรือไม่คะ?')) return;
       recordUndo('รีเซ็ตตารางกลับเป็นข้อมูลตัวอย่างตั้งต้น', 'ระบบ', 'สามารถกด "ก่อนแก้ไขนี้" เพื่อกู้คืนตารางเดิมกลับมาได้');
-      state = { ...state, theme: 'pearl', layoutMode: 'daily', posterSize: 'landscape', posterStyle: 'soft', hideEmptyDays: false, weekStartDate: '', showAutoDayDates: true, meta: { headerMainTitle: 'ตารางเรียน', headerYearTitle: 'ชั้นปีที่ 1', headerSubBadge: 'ทุกวิชาเนื้อหาเดียวกันทั้งสัปดาห์', weekLabel: 'ตารางเรียนประจำสัปดาห์', weekTimeZone: 'เวลาไทย', footerNote1: 'จำนวนผู้เข้าเรียน : ตามที่ระบุในแต่ละวิชา', footerNote2: 'ห้องเรียน : ตามที่ระบุในแต่ละวิชา', footerNote3: '* ทุกวิชา...เนื้อหาเดียวกันตลอดทั้งสัปดาห์ *' }, days: [{ id: 'd0', name: 'จันทร์' }, { id: 'd1', name: 'อังคาร' }, { id: 'd2', name: 'พุธ' }, { id: 'd3', name: 'พฤหัสบดี' }, { id: 'd4', name: 'ศุกร์' }, { id: 'd5', name: 'เสาร์' }, { id: 'd6', name: 'อาทิตย์' }], subjects: getDefaultSubjects() };
+      state = {
+        ...state, theme: 'pearl', layoutMode: 'daily', posterSize: 'landscape', posterStyle: 'soft', hideEmptyDays: false, weekStartDate: '', showAutoDayDates: true, migratedWedStart: true,
+        meta: { headerMainTitle: 'ตารางเรียน', headerYearTitle: 'ชั้นปีที่ 1', headerSubBadge: 'เริ่มเรียนวันพุธ - อาทิตย์ (จันทร์ - อังคาร วันหยุด / มีคลาสพิเศษได้)', weekLabel: 'ตารางเรียนประจำสัปดาห์', weekTimeZone: 'เวลาไทย', footerNote1: 'จำนวนผู้เข้าเรียน : ตามที่ระบุในแต่ละวิชา', footerNote2: 'ห้องเรียน : ตามที่ระบุในแต่ละวิชา', footerNote3: '* จันทร์ - อังคาร เป็นวันหยุด (อาจมีคลาสพิเศษหรือคลาสเรียนเพิ่มเติม) *' },
+        days: getDefaultDays('wed'),
+        subjects: getDefaultSubjects()
+      };
       saveState(); syncDOMFromState(); refreshFilterDropdown(); renderMainContent(); showToast('รีเซ็ตตารางส่วนกลางเรียบร้อยค่ะ');
     }
 

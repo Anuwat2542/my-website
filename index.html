@@ -105,6 +105,16 @@
     .day-date-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.88); color: var(--title-ink); border: 1px solid rgba(148, 163, 184, 0.25); margin-top: 3px; }
     .day-today-ring { box-shadow: 0 0 0 2px #ec4899, 0 6px 16px rgba(236, 72, 153, 0.16) !important; }
 
+    /* วันที่เลยกำหนดแล้ว -> โทนสีเทา */
+    .day-past { background: #f1f5f9 !important; border-color: #cbd5e1 !important; filter: grayscale(0.92); opacity: 0.72; transition: opacity 0.15s ease; }
+    .day-past:hover { opacity: 0.94; }
+    .day-past .day-sidebar-pill, .day-past .board-col-head, .grid-head-cell.day-past { background: #e2e8f0 !important; color: #64748b !important; }
+    .day-past .day-date-badge { background: #f8fafc !important; color: #64748b !important; border-color: #cbd5e1 !important; }
+    .day-past .class-box, .day-past .board-slot-card { background: #e9eef4 !important; border-color: #cbd5e1 !important; border-top-color: #94a3b8 !important; border-left-color: #94a3b8 !important; }
+    .grid-slot-cell.day-past { background: #e9eef4 !important; border-color: #cbd5e1 !important; }
+    .subj-day-row.day-past { background: #f1f5f9 !important; border-color: #cbd5e1 !important; color: #64748b !important; }
+    .subj-day-row.day-past .subj-day-pill { background: #e2e8f0 !important; color: #64748b !important; }
+
     .daily-list { display: flex; flex-direction: column; gap: 10px; }
     .day-row-card { background: #fff; border: 1.5px solid rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 12px 16px; display: flex; align-items: stretch; gap: 16px; box-shadow: 0 4px 14px rgba(30, 58, 95, 0.05); }
     .day-row-empty { padding: 8px 16px; background: rgba(255, 255, 255, 0.65); }
@@ -210,11 +220,7 @@
           </div>
           <button onclick="openSubjectModal()" class="btn btn-fairy btn-sm rounded-pill px-2.5 py-1 fw-medium text-xs"><i class="fa-solid fa-plus me-1"></i> เพิ่มวิชา</button>
           <button onclick="openSchoolMapModal()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1 border text-xs fw-medium" title="เปิดดูแผนที่โรงเรียนและตำแหน่งห้องเรียน"><i class="fa-solid fa-map-location-dot me-1 text-emerald-600"></i> แผนที่</button>
-          <button onclick="openCopyTextModal()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1 border text-xs fw-medium" title="คัดลอกข้อความประกาศลง Discord / LINE"><i class="fa-regular fa-copy me-1 text-indigo-500"></i> ประกาศ</button>
-          <button onclick="openDiscordModal()" id="btnDiscordBot" class="btn btn-light btn-sm rounded-pill px-2.5 py-1 border text-xs fw-medium" title="ตั้งค่าบอทแจ้งเตือนเข้า Discord">
-            <i class="fa-brands fa-discord me-1 text-indigo-600"></i> บอท Discord
-            <span id="discordAutoStatusBadge" class="badge rounded-pill bg-emerald-500 text-white ms-1 d-none" style="font-size: 9px;">ON</span>
-          </button>
+          <button onclick="openCopyTextModal()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1 border text-xs fw-medium" title="สร้างและคัดลอกข้อความประกาศตารางเรียน"><i class="fa-regular fa-copy me-1 text-indigo-500"></i> ประกาศ</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
@@ -224,7 +230,7 @@
             <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600" id="sharedSyncStatus">ยังไม่เชื่อมฐานข้อมูล</span>
           </div>
 
-          <button onclick="undoLastAction()" id="btnUndo" disabled class="btn btn-light btn-sm rounded-pill px-2 py-1 border text-xs" title="ย้อนกลับล่าสุด (Ctrl+Z)"><i class="fa-solid fa-reply"></i></button>
+          <button onclick="undoLastAction()" id="btnUndo" disabled class="btn btn-light btn-sm rounded-pill px-2.5 py-1 border text-xs" title="ย้อนกลับล่าสุด (Ctrl+Z)"><i class="fa-solid fa-reply me-1"></i> ย้อนกลับ</button>
           <button onclick="togglePreviewMode()" id="btnPreviewMode" class="btn btn-light btn-sm rounded-pill px-2.5 py-1 border text-xs" title="ดูตัวอย่างก่อนบันทึกภาพ"><i class="fa-regular fa-eye me-1 text-sky-600"></i> พรีวิว</button>
           <button onclick="exportPNG()" id="btnExportPNG" class="btn btn-dark btn-sm rounded-pill px-2.5 py-1 text-xs fw-medium"><i class="fa-solid fa-camera me-1"></i> บันทึก PNG</button>
 
@@ -238,11 +244,10 @@
               <i class="fa-solid fa-sliders me-1 text-slate-600"></i>เพิ่มเติม
               <span id="editLogCountBadge" class="badge rounded-pill bg-violet-100 text-violet-700 ms-1 d-none">0</span>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-lg border p-1.5 text-xs" style="min-width: 245px;">
+            <ul class="dropdown-menu dropdown-menu-end rounded-4 shadow-lg border p-1.5 text-xs" style="min-width: 240px;">
               <li><button class="dropdown-item rounded-3 py-1.5" onclick="addDayColumn()"><i class="fa-solid fa-calendar-plus me-2 text-primary"></i>เพิ่มวันใหม่ในตาราง</button></li>
               <li><button class="dropdown-item rounded-3 py-1.5" onclick="openDateHelperModal()"><i class="fa-regular fa-calendar-days me-2 text-indigo-500"></i>ตั้งค่าวันที่แบบละเอียด</button></li>
-              <li><button class="dropdown-item rounded-3 py-1.5" onclick="openCopyTextModal()"><i class="fa-regular fa-copy me-2 text-sky-600"></i>คัดลอกข้อความประกาศ (Discord/LINE)</button></li>
-              <li><button class="dropdown-item rounded-3 py-1.5" onclick="openDiscordModal()"><i class="fa-brands fa-discord me-2 text-indigo-600"></i>ตั้งค่าบอทเตือนเข้า Discord</button></li>
+              <li><button class="dropdown-item rounded-3 py-1.5" onclick="openCopyTextModal()"><i class="fa-regular fa-copy me-2 text-sky-600"></i>คัดลอกข้อความประกาศ</button></li>
               <li><hr class="dropdown-divider my-1"></li>
               <li><button class="dropdown-item rounded-3 py-1.5" onclick="openHistoryModal('editlog')"><i class="fa-solid fa-list-check me-2 text-violet-600"></i>ประวัติการแก้ไข (ซิงก์ร่วมกัน)</button></li>
               <li><button class="dropdown-item rounded-3 py-1.5" onclick="openHistoryModal('snapshots')"><i class="fa-solid fa-clock-rotate-left me-2 text-emerald-600"></i>จุดบันทึก & สำรองไฟล์ (.json)</button></li>
@@ -602,98 +607,22 @@
     </div>
   </div>
 
-  <!-- Modal 7: คัดลอกข้อความประกาศ (Discord / LINE) -->
+  <!-- Modal 7: คัดลอกข้อความประกาศ -->
   <div class="modal fade" id="copyTextModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content rounded-4 border-0 shadow-lg">
-        <div class="modal-header"><h5 class="modal-title fw-bold" style="color: var(--title-ink);"><i class="fa-regular fa-copy text-indigo-500 me-2"></i>สร้างข้อความประกาศตารางเรียน (Discord / LINE)</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-header"><h5 class="modal-title fw-bold" style="color: var(--title-ink);"><i class="fa-regular fa-copy text-indigo-500 me-2"></i>สร้างข้อความประกาศตารางเรียน</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
         <div class="modal-body">
           <div class="row g-2 mb-3">
             <div class="col-md-5"><label class="form-label text-xs fw-semibold mb-1">ช่วงเวลาที่ต้องการส่ง</label><select id="copyTextScope" onchange="generateCopyAnnouncementText()" class="form-select form-select-sm rounded-3"></select></div>
-            <div class="col-md-4"><label class="form-label text-xs fw-semibold mb-1">รูปแบบข้อความ</label><select id="copyTextFormat" onchange="generateCopyAnnouncementText()" class="form-select form-select-sm rounded-3"><option value="discord">Discord (มีตัวหนา **)</option><option value="line">LINE / ข้อความทั่วไป</option></select></div>
+            <div class="col-md-4"><label class="form-label text-xs fw-semibold mb-1">รูปแบบข้อความ</label><select id="copyTextFormat" onchange="generateCopyAnnouncementText()" class="form-select form-select-sm rounded-3"><option value="discord">มีตัวหนา (**ข้อความ**)</option><option value="line">ข้อความทั่วไป / LINE</option></select></div>
             <div class="col-md-3 flex items-end"><div class="form-check mb-1"><input class="form-check-input" type="checkbox" id="copySkipEmptyDays" checked onchange="generateCopyAnnouncementText()" /><label class="form-check-label text-xs" for="copySkipEmptyDays">ข้ามวันว่าง</label></div></div>
           </div>
           <textarea id="copyTextPreview" rows="12" class="form-control rounded-3 text-xs bg-slate-50" readonly style="font-family: 'Prompt', sans-serif; line-height: 1.55;"></textarea>
         </div>
         <div class="modal-footer border-0 d-flex justify-content-between">
-          <span class="text-xs text-slate-500">กด "คัดลอกข้อความ" แล้วนำไปวางใน Discord หรือ LINE ได้เลยค่ะ</span>
+          <span class="text-xs text-slate-500">กด "คัดลอกข้อความ" แล้วนำไปวางส่งได้เลยค่ะ</span>
           <div class="flex gap-2"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">ปิด</button><button type="button" onclick="copyAnnouncementToClipboard()" class="btn btn-fairy rounded-pill px-4"><i class="fa-regular fa-copy me-1"></i> คัดลอกข้อความ</button></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 8: บอทแจ้งเตือนใน Discord (Webhook & Auto-Remind) -->
-  <div class="modal fade" id="discordModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
-        <div class="updates-hero px-4 py-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white text-lg shadow-sm" style="background: linear-gradient(135deg, #5865F2 0%, #818cf8 100%);">
-                <i class="fa-brands fa-discord"></i>
-              </div>
-              <div>
-                <h5 class="font-cute fw-bold mb-0 text-lg" style="color: var(--title-ink);">บอทแจ้งเตือนใน Discord 🔔</h5>
-                <div class="text-xs text-slate-600">เชื่อมต่อ Discord Webhook เพื่อส่งตารางเรียนสวยๆ และเตือนก่อนเริ่มคลาสอัตโนมัติ</div>
-              </div>
-            </div>
-            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-          </div>
-        </div>
-
-        <div class="modal-body space-y-3 text-xs">
-          <div class="p-3 rounded-3 bg-indigo-50/70 border border-indigo-200">
-            <label class="form-label fw-bold text-indigo-950 mb-1">1. ลิงก์ Discord Webhook URL</label>
-            <div class="flex gap-2">
-              <input type="url" id="discordWebhookUrl" class="form-control form-control-sm rounded-3" placeholder="https://discord.com/api/webhooks/..." />
-              <button type="button" onclick="testDiscordWebhook()" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap">ทดสอบส่ง</button>
-            </div>
-            <div class="text-[11px] text-slate-600 mt-1">วิธีเอาลิงก์: เข้า Discord → ตั้งค่าช่อง (Edit Channel) → การผสานรวม (Integrations) → Webhooks → คัดลอก Webhook URL (เก็บไว้เฉพาะเครื่องนี้เพื่อความปลอดภัย)</div>
-          </div>
-
-          <div class="row g-2">
-            <div class="col-md-6">
-              <label class="form-label fw-semibold mb-1">แท็กแจ้งเตือน (Mention) ถ้าต้องการ</label>
-              <input type="text" id="discordMentionText" class="form-control form-control-sm rounded-3" placeholder="เช่น @everyone หรือ <@&ID_ยศ>" />
-            </div>
-            <div class="col-md-6">
-              <label class="form-label fw-semibold mb-1">เตือนล่วงหน้าก่อนเวลาเรียน</label>
-              <select id="discordLeadMinutes" class="form-select form-select-sm rounded-3">
-                <option value="5">ก่อนเริ่มเรียน 5 นาที</option>
-                <option value="10">ก่อนเริ่มเรียน 10 นาที</option>
-                <option value="15" selected>ก่อนเริ่มเรียน 15 นาที</option>
-                <option value="30">ก่อนเริ่มเรียน 30 นาที</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="p-2.5 rounded-3 bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
-            <div class="form-check mb-0">
-              <input class="form-check-input" type="checkbox" id="discordAutoRemindChk" onchange="saveDiscordSettings()" />
-              <label class="form-check-label fw-semibold text-emerald-900" for="discordAutoRemindChk">
-                เปิดเตือนเข้า Discord อัตโนมัติระหว่างเปิดหน้าเว็บนี้ค้างไว้
-              </label>
-            </div>
-            <button type="button" onclick="saveDiscordSettings()" class="btn btn-sm btn-success rounded-pill px-3">บันทึกการตั้งค่า</button>
-          </div>
-
-          <div class="p-3 rounded-3 bg-white border">
-            <div class="fw-bold text-slate-800 mb-2"><i class="fa-solid fa-paper-plane text-indigo-500 me-1"></i>ส่งตารางเรียนเข้า Discord ทันที</div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="sendDiscordTodaySchedule()" class="btn btn-sm btn-fairy rounded-pill px-3"><i class="fa-solid fa-calendar-day me-1"></i> ส่งตาราง "วันนี้" (Embed)</button>
-              <button type="button" onclick="sendDiscordWeekSchedule()" class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="fa-solid fa-calendar-week me-1"></i> ส่งตาราง "ทั้งสัปดาห์" (Embed)</button>
-            </div>
-          </div>
-
-          <div class="p-2.5 rounded-3 bg-slate-50 border">
-            <div class="fw-semibold text-slate-700 mb-1">ประวัติการส่งเตือนจากหน้าเว็บนี้</div>
-            <div id="discordLogBox" class="text-[11px] text-slate-500 max-h-24 overflow-y-auto">ยังไม่มีประวัติการส่งเตือนค่ะ</div>
-          </div>
-        </div>
-
-        <div class="modal-footer border-0">
-          <button type="button" class="btn btn-light rounded-pill px-4 btn-sm" data-bs-dismiss="modal">ปิด</button>
         </div>
       </div>
     </div>
@@ -754,10 +683,10 @@
     const SYSTEM_UPDATES = [
       {
         version: 'v2.9', date: '12 ธ.ค. 2569',
-        title: 'เพิ่มบอทแจ้งเตือน Discord + ประกาศข้อความ + ค้นหาด่วน 🔔',
-        highlight: 'เชื่อมต่อ Discord Webhook ส่งตารางเข้าห้องดิสอัตโนมัติก่อนเวลาเรียน คัดลอกประกาศลง Discord/LINE ค้นหาด่วน และแก้บั๊กหน้าอัปเดต',
+        title: 'วันที่ผ่านไปแล้วเป็นสีเทาอัตโนมัติ + ค้นหาด่วน + ประกาศข้อความ ✨',
+        highlight: 'วันที่เลยผ่านมาแล้วจะเปลี่ยนเป็นโทนสีเทาให้อัตโนมัติ ดูแยกง่ายว่าวันไหนผ่านไปแล้ว พร้อมปุ่มคัดลอกข้อความประกาศ ค้นหาด่วน และชื่อผู้แก้ไข',
         items: [
-          { type: 'feature', icon: 'fa-discord', color: '#5865F2', bg: '#eef2ff', title: 'บอทแจ้งเตือนใน Discord (Webhook)', desc: 'ส่งตารางวันนี้/ทั้งสัปดาห์เป็นการ์ด Embed สวยๆ และตั้งเตือนล่วงหน้าก่อนเริ่มคลาสอัตโนมัติ (5-30 นาที)' },
+          { type: 'feature', icon: 'fa-clock-rotate-left', color: '#64748b', bg: '#f1f5f9', title: 'วันเลยกำหนดเป็นสีเทาอัตโนมัติ', desc: 'เมื่อตั้งวันเริ่มต้นสัปดาห์ วันที่ผ่านไปแล้วก่อนวันนี้จะปรับเป็นสีเทาอัตโนมัติครบทั้ง 5 มุมมอง' },
           { type: 'feature', icon: 'fa-copy', color: '#0284c7', bg: '#e0f2fe', title: 'คัดลอกข้อความประกาศ & ค้นหาด่วน', desc: 'กดปุ่ม "ประกาศ" เพื่อคัดลอกข้อความตาราง และพิมพ์ค้นหาชื่อวิชา/ห้อง/ผู้สอนได้ทันที' },
           { type: 'feature', icon: 'fa-user-pen', color: '#7c3aed', bg: '#f5f3ff', title: 'ระบุชื่อผู้แก้ไขในประวัติร่วมกัน', desc: 'ตั้งชื่อแอดมินประจำเครื่อง เพื่อระบุตัวตนผู้แก้ไขในประวัติการแก้ไขทุกครั้ง' },
           { type: 'fix', icon: 'fa-wrench', color: '#d97706', bg: '#fffbeb', title: 'แก้บั๊กหน้าต่างอัปเดต & ปุ่มตัวกรอง', desc: 'แก้หัวหน้าต่างโดนบีบขาด และแก้ปุ่ม "ทั้งหมด" สีขาวกลืนทั้งหน้าอัปเดตและหน้าแผนที่' }
@@ -777,8 +706,6 @@
     const UPDATE_SEEN_KEY = 'fairyAcademyUpdateSeen_v1';
     const UPDATE_BANNER_DISMISSED_KEY = 'fairyAcademyUpdateBannerDismissed_v1';
     const ADMIN_NAME_KEY = 'aetheraAdminName_v1';
-    const DISCORD_CFG_KEY = 'aetheraDiscordConfig_v1';
-    const DISCORD_SENT_KEY = 'aetheraDiscordSent_v1';
     const VALID_THEMES = ['pearl', 'rosewater', 'meadow', 'twilight', 'peach', 'starlight'];
     const VALID_LAYOUTS = ['daily', 'board', 'grid', 'timeline', 'subject'];
     const VALID_SIZES = ['landscape', 'square', 'portrait'];
@@ -806,9 +733,8 @@
     let undoStack = [], pendingEditLog = null, activeHistoryTab = 'editlog';
     let currentEditLogCat = 'all', currentUpdateFilter = 'all', currentFilter = 'all', currentSearchQuery = '';
     let selectedSubjectIcon = 'fa-earth-asia', selectedOrbColor = 'sky';
-    let subjectModalObj, cellModalObj, historyModalObj, dateHelperModalObj, updatesModalObj, schoolMapModalObj, copyTextModalObj, discordModalObj, toastObj;
+    let subjectModalObj, cellModalObj, historyModalObj, dateHelperModalObj, updatesModalObj, schoolMapModalObj, copyTextModalObj, toastObj;
     let mapZoom = 1, mapShowPins = true, mapPinEditMode = false, mapMovingPinId = null, selectedMapPinId = 'loc_garden', currentMapZoneFilter = 'all', mapInlineEditingPinId = null, mapPendingNewPinPos = null;
-    let discordLogs = [];
 
     function getDefaultSubjects() {
       return [
@@ -863,10 +789,29 @@
       return `${sD} ${sM} ${sY} - ${eD} ${eM} ${eY}`;
     }
     function getDayDateInfo(dIdx) {
-      if (state.showAutoDayDates === false) return null;
       const start = parseISODateLocal(state.weekStartDate); if (!start) return null;
       const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + dIdx), now = new Date();
-      return { date: dt, iso: toISODateLocal(dt), shortText: `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]}`, fullText: `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear() + 543}`, weekdayThai: THAI_WEEKDAYS_FULL[dt.getDay()], isToday: dt.getFullYear() === now.getFullYear() && dt.getMonth() === now.getMonth() && dt.getDate() === now.getDate() };
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const dtTime = dt.getTime();
+      return {
+        date: dt, iso: toISODateLocal(dt),
+        shortText: `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]}`,
+        fullText: `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear() + 543}`,
+        weekdayThai: THAI_WEEKDAYS_FULL[dt.getDay()],
+        isToday: dtTime === todayStart,
+        isPast: dtTime < todayStart,
+        showBadge: state.showAutoDayDates !== false
+      };
+    }
+    function getTodayDayEntry() {
+      for (let i = 0; i < state.days.length; i++) {
+        const di = getDayDateInfo(i);
+        if (di?.isToday) return { day: state.days[i], idx: i, dateInfo: di };
+      }
+      const todayThai = THAI_WEEKDAYS_FULL[new Date().getDay()];
+      const idx = state.days.findIndex(d => stripDateFromDayName(d.name).includes(todayThai));
+      if (idx !== -1) return { day: state.days[idx], idx, dateInfo: getDayDateInfo(idx) };
+      return null;
     }
     function stripDateFromDayName(name) { return String(name || '').replace(/\s+\d{1,2}\s+[\u0E00-\u0E7F.]+\s*$/, '').trim() || String(name || ''); }
     function setWeekStartDate(isoVal, options = {}) {
@@ -911,15 +856,11 @@
       updatesModalObj = new bootstrap.Modal(document.getElementById('updatesModal'));
       schoolMapModalObj = new bootstrap.Modal(document.getElementById('schoolMapModal'));
       copyTextModalObj = new bootstrap.Modal(document.getElementById('copyTextModal'));
-      discordModalObj = new bootstrap.Modal(document.getElementById('discordModal'));
       toastObj = new bootstrap.Toast(document.getElementById('fairyToast'), { delay: 2200 });
 
-      loadState(); initSystemUpdatesUI(); updateAdminNameUI(); loadDiscordSettingsUI();
+      loadState(); initSystemUpdatesUI(); updateAdminNameUI();
       await initializeSharedSync();
       renderPickers(); refreshFilterDropdown(); renderMainContent(); updateLastSavedUI(); updateUndoButton(); updateEditLogBadge();
-
-      setInterval(checkDiscordAutoReminders, 30000);
-      setTimeout(checkDiscordAutoReminders, 2500);
 
       document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); manualSaveSnapshot(); }
@@ -930,173 +871,16 @@
       });
     });
 
-    // =====================================================
-    // ระบบบอทแจ้งเตือนใน Discord (Webhook & Auto-Remind)
-    // =====================================================
-    function getDiscordConfig() {
-      try { return { webhookUrl: '', mention: '', leadMinutes: 15, autoRemind: false, ...JSON.parse(localStorage.getItem(DISCORD_CFG_KEY) || '{}') }; }
-      catch { return { webhookUrl: '', mention: '', leadMinutes: 15, autoRemind: false }; }
-    }
-    function loadDiscordSettingsUI() {
-      const cfg = getDiscordConfig();
-      const urlEl = document.getElementById('discordWebhookUrl'); if (urlEl) urlEl.value = cfg.webhookUrl || '';
-      const menEl = document.getElementById('discordMentionText'); if (menEl) menEl.value = cfg.mention || '';
-      const leadEl = document.getElementById('discordLeadMinutes'); if (leadEl) leadEl.value = String(cfg.leadMinutes || 15);
-      const chkEl = document.getElementById('discordAutoRemindChk'); if (chkEl) chkEl.checked = Boolean(cfg.autoRemind);
-      document.getElementById('discordAutoStatusBadge')?.classList.toggle('d-none', !(cfg.autoRemind && cfg.webhookUrl));
-      renderDiscordLogs();
-    }
-    function openDiscordModal() { loadDiscordSettingsUI(); discordModalObj.show(); }
-    function saveDiscordSettings() {
-      const cfg = {
-        webhookUrl: (document.getElementById('discordWebhookUrl')?.value || '').trim(),
-        mention: (document.getElementById('discordMentionText')?.value || '').trim(),
-        leadMinutes: parseInt(document.getElementById('discordLeadMinutes')?.value || '15', 10) || 15,
-        autoRemind: Boolean(document.getElementById('discordAutoRemindChk')?.checked)
-      };
-      if (cfg.autoRemind && !cfg.webhookUrl.startsWith('https://discord.com/api/webhooks/') && !cfg.webhookUrl.startsWith('https://discordapp.com/api/webhooks/')) {
-        alert('กรุณาใส่ลิงก์ Discord Webhook URL ให้ถูกต้องก่อนเปิดแจ้งเตือนอัตโนมัตินะคะ');
-        document.getElementById('discordAutoRemindChk').checked = false; cfg.autoRemind = false;
-      }
-      localStorage.setItem(DISCORD_CFG_KEY, JSON.stringify(cfg));
-      document.getElementById('discordAutoStatusBadge')?.classList.toggle('d-none', !(cfg.autoRemind && cfg.webhookUrl));
-      showToast('บันทึกการตั้งค่า Discord แล้วค่ะ 🔔');
-    }
-    function addDiscordLog(msg) {
-      const t = new Date(); const hhmm = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
-      discordLogs.unshift(`[${hhmm}] ${msg}`);
-      if (discordLogs.length > 15) discordLogs.pop();
-      renderDiscordLogs();
-    }
-    function renderDiscordLogs() {
-      const box = document.getElementById('discordLogBox'); if (!box) return;
-      box.innerHTML = discordLogs.length === 0 ? 'ยังไม่มีประวัติการส่งเตือนค่ะ' : discordLogs.map(x => `<div>• ${escapeHtml(x)}</div>`).join('');
-    }
-    async function postToDiscordWebhook(payload) {
-      const cfg = getDiscordConfig();
-      if (!cfg.webhookUrl) { alert('กรุณาใส่ Discord Webhook URL ก่อนนะคะ'); return false; }
-      const res = await fetch(cfg.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return true;
-    }
-    async function testDiscordWebhook() {
-      saveDiscordSettings();
-      try {
-        await postToDiscordWebhook({
-          username: 'Aethera Academy Bot',
-          embeds: [{ title: '✨ ทดสอบการเชื่อมต่อ Discord สำเร็จ!', description: `ระบบแจ้งเตือนตารางเรียน **${state.meta.headerMainTitle} ${state.meta.headerYearTitle}** พร้อมใช้งานแล้วค่ะ`, color: 6333946 }]
-        });
-        addDiscordLog('ทดสอบส่งข้อความเข้า Discord สำเร็จ');
-        showToast('ส่งข้อความทดสอบเข้า Discord แล้วค่ะ ✅');
-      } catch (err) { alert('ส่งไม่สำเร็จ กรุณาตรวจสอบ Webhook URL อีกครั้งค่ะ (' + err.message + ')'); }
-    }
-    function getTodayDayEntry() {
-      for (let i = 0; i < state.days.length; i++) {
-        const di = getDayDateInfo(i);
-        if (di?.isToday) return { day: state.days[i], idx: i, dateInfo: di };
-      }
-      const todayThai = THAI_WEEKDAYS_FULL[new Date().getDay()];
-      const idx = state.days.findIndex(d => stripDateFromDayName(d.name).includes(todayThai));
-      if (idx !== -1) return { day: state.days[idx], idx, dateInfo: getDayDateInfo(idx) };
-      return null;
-    }
-    async function sendDiscordTodaySchedule() {
-      saveDiscordSettings();
-      const cfg = getDiscordConfig(), entry = getTodayDayEntry();
-      if (!entry) { alert('ไม่พบวันตรงกับวันนี้ในตารางค่ะ'); return; }
-      const { dayEvents } = getDayEventsAndConflicts(entry.day.id);
-      const desc = dayEvents.length === 0 ? '🌙 วันนี้ไม่มีคลาสเรียนค่ะ' : dayEvents.map(ev => {
-        const sub = ev.subj.subname ? ` ${ev.subj.subname}` : '';
-        if (ev.slot.status === 'cancelled') return `❌ **${ev.subj.name}${sub}** — ยกเลิกคลาส`;
-        const room = (ev.slot.room || '').trim() || ev.subj.room || '-';
-        const topic = (ev.slot.topic || '').trim() ? ` [${ev.slot.topic.trim()}]` : '';
-        return `${ev.slot.status === 'special' ? '⭐' : '📘'} **${ev.slot.time}** | ${ev.subj.name}${sub}${topic}\n└ 📍 ${room}`;
-      }).join('\n\n');
-      try {
-        await postToDiscordWebhook({
-          username: 'Aethera Academy Bot',
-          content: cfg.mention || undefined,
-          embeds: [{ title: `📅 ตารางเรียนวันนี้ — วัน${entry.day.name}${entry.dateInfo ? ` (${entry.dateInfo.fullText})` : ''}`, description: desc, color: 15950006, footer: { text: `${state.meta.headerMainTitle} • ${state.meta.headerYearTitle}` } }]
-        });
-        addDiscordLog(`ส่งตารางวัน${entry.day.name}เข้า Discord แล้ว`);
-        showToast('ส่งตารางวันนี้เข้า Discord เรียบร้อยค่ะ 🔔');
-      } catch (err) { alert('ส่งไม่สำเร็จ: ' + err.message); }
-    }
-    async function sendDiscordWeekSchedule() {
-      saveDiscordSettings();
-      const cfg = getDiscordConfig();
-      const fields = [];
-      state.days.forEach((d, idx) => {
-        const di = getDayDateInfo(idx), { dayEvents } = getDayEventsAndConflicts(d.id);
-        if (dayEvents.length === 0) return;
-        const val = dayEvents.map(ev => ev.slot.status === 'cancelled'
-          ? `❌ ${ev.subj.name} (ยกเลิก)`
-          : `${ev.slot.status === 'special' ? '⭐' : '•'} **${ev.slot.time}** ${ev.subj.name}${ev.subj.subname ? ` ${ev.subj.subname}` : ''}`
-        ).join('\n');
-        fields.push({ name: `📅 วัน${d.name}${di ? ` (${di.shortText})` : ''}`, value: val.slice(0, 1020), inline: false });
-      });
-      try {
-        await postToDiscordWebhook({
-          username: 'Aethera Academy Bot',
-          content: cfg.mention || undefined,
-          embeds: [{ title: `✨ ${state.meta.headerMainTitle} ${state.meta.headerYearTitle} (${state.meta.weekLabel})`, description: state.meta.headerSubBadge || '', fields: fields.slice(0, 24), color: 6333946 }]
-        });
-        addDiscordLog('ส่งตารางทั้งสัปดาห์เข้า Discord แล้ว');
-        showToast('ส่งตารางทั้งสัปดาห์เข้า Discord เรียบร้อยค่ะ ✨');
-      } catch (err) { alert('ส่งไม่สำเร็จ: ' + err.message); }
-    }
-    async function checkDiscordAutoReminders() {
-      const cfg = getDiscordConfig();
-      if (!cfg.autoRemind || !cfg.webhookUrl) return;
-      const entry = getTodayDayEntry(); if (!entry) return;
-      const now = new Date(), nowMins = now.getHours() * 60 + now.getMinutes(), todayKey = toISODateLocal(now);
-      let sentMap = {}; try { sentMap = JSON.parse(localStorage.getItem(DISCORD_SENT_KEY) || '{}'); } catch {}
-      const tasks = [];
-      state.subjects.forEach(subj => {
-        ((subj.schedule && subj.schedule[entry.day.id]) || []).forEach(slot => {
-          if (slot.status === 'cancelled') return;
-          extractAllTimeKeys(slot.time).forEach(tk => {
-            const [hh, mm] = tk.split(':').map(Number), classMins = hh * 60 + mm, diff = classMins - nowMins;
-            const sentKey = `${todayKey}|${entry.day.id}|${subj.id}|${tk}`;
-            if (diff >= 0 && diff <= cfg.leadMinutes && !sentMap[sentKey]) {
-              sentMap[sentKey] = true;
-              tasks.push({ subj, slot, tk, diff });
-            }
-          });
-        });
-      });
-      if (tasks.length === 0) return;
-      localStorage.setItem(DISCORD_SENT_KEY, JSON.stringify(sentMap));
-      for (const t of tasks) {
-        const room = (t.slot.room || '').trim() || t.subj.room || '-';
-        const teacher = (t.slot.teacher || '').trim() || t.subj.teacher || '';
-        const topic = (t.slot.topic || '').trim();
-        try {
-          await postToDiscordWebhook({
-            username: 'Aethera Academy Bot',
-            content: cfg.mention || undefined,
-            embeds: [{
-              title: `⏰ ใกล้ถึงเวลาเรียนแล้ว! (อีก ${t.diff === 0 ? 'ไม่กี่อึดใจ' : t.diff + ' นาที'})`,
-              description: `**${t.subj.name} ${t.subj.subname || ''}**${topic ? `\n📌 หัวข้อ: ${topic}` : ''}\n🕒 เวลา: **${t.tk} น.**\n📍 สถานที่: ${room}${teacher ? `\n👨‍🏫 ผู้สอน: ${teacher}` : ''}`,
-              color: t.slot.status === 'special' ? 15381256 : 3447003
-            }]
-          });
-          addDiscordLog(`เตือนอัตโนมัติ: ${t.subj.name} (${t.tk} น.)`);
-        } catch (err) { addDiscordLog(`ส่งเตือนไม่สำเร็จ: ${t.subj.name}`); }
-      }
-    }
-
-    // คัดลอกข้อความประกาศ (Discord / LINE)
     function openCopyTextModal() {
       const scopeSel = document.getElementById('copyTextScope');
       let todayDayId = null, opts = '<option value="all">ทั้งสัปดาห์ (ทุกวัน)</option>';
-      state.days.forEach((d, idx) => { const di = getDayDateInfo(idx); if (di?.isToday) todayDayId = d.id; opts += `<option value="${d.id}">${escapeHtml(d.name)}${di ? ` (${di.shortText})` : ''}${di?.isToday ? ' ★ วันนี้' : ''}</option>`; });
+      state.days.forEach((d, idx) => { const di = getDayDateInfo(idx); if (di?.isToday) todayDayId = d.id; opts += `<option value="${d.id}">${escapeHtml(d.name)}${di?.showBadge ? ` (${di.shortText})` : ''}${di?.isToday ? ' ★ วันนี้' : ''}</option>`; });
       scopeSel.innerHTML = opts; scopeSel.value = todayDayId || 'all';
       generateCopyAnnouncementText(); copyTextModalObj.show();
     }
     function generateCopyAnnouncementText() {
-      const scope = document.getElementById('copyTextScope').value, isDiscord = document.getElementById('copyTextFormat').value === 'discord', skipEmpty = document.getElementById('copySkipEmptyDays').checked;
-      const bold = (txt) => isDiscord ? `**${txt}**` : txt, lines = [];
+      const scope = document.getElementById('copyTextScope').value, isBold = document.getElementById('copyTextFormat').value === 'discord', skipEmpty = document.getElementById('copySkipEmptyDays').checked;
+      const bold = (txt) => isBold ? `**${txt}**` : txt, lines = [];
       lines.push(bold(`✨ ${state.meta.headerMainTitle} ${state.meta.headerYearTitle} (${state.meta.weekLabel})`));
       if (state.meta.headerSubBadge) lines.push(`📌 ${state.meta.headerSubBadge} • ⏰ ${state.meta.weekTimeZone}`);
       lines.push('');
@@ -1105,8 +889,8 @@
       targetDays.forEach(({ d, idx }) => {
         const di = getDayDateInfo(idx), { dayEvents } = getDayEventsAndConflicts(d.id);
         if (skipEmpty && dayEvents.length === 0) return;
-        added = true; lines.push(bold(`📅 วัน${d.name}${di ? ` (${di.shortText})` : ''}`));
-        if (dayEvents.length === 0) lines.push('  • ไม่มีคลาสเรียน');
+        added = true; lines.push(bold(`📅 วัน${d.name}${di?.showBadge ? ` (${di.shortText})` : ''}`));
+        if (!dayEvents.length) lines.push('  • ไม่มีคลาสเรียน');
         else dayEvents.forEach(ev => {
           const sub = ev.subj.subname ? ` ${ev.subj.subname}` : '';
           if (ev.slot.status === 'cancelled') lines.push(`  • ❌ ${ev.subj.name}${sub} — ยกเลิกคลาส`);
@@ -1149,7 +933,6 @@
       }).join('') || '<div class="text-center text-muted py-4 text-sm">ไม่มีรายการอัปเดตในหมวดหมู่นี้ค่ะ</div>';
     }
 
-    // แผนที่โรงเรียน
     function getPinZoneMeta(zone) { if (zone === 'class') return { label: 'ห้องเรียน', icon: 'fa-book-open', bg: '#eff6ff', ink: '#1d4ed8', pinBg: '#2563eb', pinText: '#fff' }; if (zone === 'admin') return { label: 'อาคาร/พิธีการ', icon: 'fa-landmark', bg: '#fef3c7', ink: '#92400e', pinBg: '#d97706', pinText: '#fff' }; return { label: 'พักผ่อน/อื่นๆ', icon: 'fa-leaf', bg: '#ecfdf5', ink: '#047857', pinBg: '#059669', pinText: '#fff' }; }
     function findClassesForPin(pin) {
       const kws = (pin.keywords?.length ? pin.keywords : [pin.name]).map(k => k.toLowerCase().trim()).filter(Boolean), pinLower = (pin.name || '').toLowerCase(), matched = [];
@@ -1193,7 +976,7 @@
       if (!pin) { box.innerHTML = '<div class="text-center text-xs text-slate-500 py-2">คลิกที่หมุดบนแผนที่หรือรายชื่อด้านขวาเพื่อดูรายละเอียดสถานที่ค่ะ</div>'; return; }
       if (mapInlineEditingPinId === pin.id) { box.innerHTML = `<div class="fw-bold text-sm mb-2" style="color:var(--title-ink);"><i class="fa-solid fa-pen text-pink-500 me-1"></i>แก้ไขข้อมูลหมุด</div><div class="row g-2 text-xs"><div class="col-md-7"><label class="form-label mb-0.5 fw-semibold">ชื่อสถานที่ *</label><input type="text" id="editMapPinName" class="form-control form-control-sm rounded-3" value="${escapeHtml(pin.name)}" /></div><div class="col-md-5"><label class="form-label mb-0.5 fw-semibold">หมวดหมู่</label><select id="editMapPinZone" class="form-select form-select-sm rounded-3"><option value="class" ${pin.zone === 'class' ? 'selected' : ''}>📚 ห้องเรียน</option><option value="admin" ${pin.zone === 'admin' ? 'selected' : ''}>🏛️ อาคาร/พิธีการ</option><option value="facility" ${pin.zone === 'facility' ? 'selected' : ''}>🌿 พักผ่อน/อื่นๆ</option></select></div><div class="col-md-6"><label class="form-label mb-0.5 fw-semibold">คำอธิบายเพิ่มเติม</label><input type="text" id="editMapPinDesc" class="form-control form-control-sm rounded-3" value="${escapeHtml(pin.desc || '')}" /></div><div class="col-md-6"><label class="form-label mb-0.5 fw-semibold">คำค้นหาเชื่อมชื่อห้อง (คั่นด้วย ,)</label><input type="text" id="editMapPinKeywords" class="form-control form-control-sm rounded-3" value="${escapeHtml((pin.keywords || []).join(', '))}" /></div></div><div class="flex justify-end gap-2 mt-2.5"><button type="button" onclick="cancelInlinePinEdit()" class="btn btn-sm btn-light rounded-pill px-3">ยกเลิก</button><button type="button" onclick="saveInlinePinEdit('${pin.id}')" class="btn btn-sm btn-fairy rounded-pill px-3">บันทึกหมุด</button></div>`; return; }
       const z = getPinZoneMeta(pin.zone), matchedClasses = findClassesForPin(pin);
-      box.innerHTML = `<div class="flex flex-wrap items-start justify-between gap-2"><div><div class="flex flex-wrap items-center gap-2"><span class="text-[11px] px-2.5 py-0.5 rounded-full fw-semibold" style="background:${z.bg}; color:${z.ink};"><i class="fa-solid ${z.icon} me-1"></i>${z.label}</span><h6 class="fw-bold mb-0 text-sm" style="color:var(--title-ink);">${escapeHtml(pin.name)}</h6></div>${pin.desc ? `<div class="text-xs text-slate-600 mt-1">${escapeHtml(pin.desc)}</div>` : ''}</div>${mapPinEditMode ? `<div class="flex flex-wrap gap-1"><button type="button" onclick="startMovingPin('${pin.id}')" class="btn btn-sm ${mapMovingPinId === pin.id ? 'btn-primary' : 'btn-outline-primary'} rounded-pill px-2.5 py-0.5 text-[11px]"><i class="fa-solid fa-arrows-up-down-left-right me-1"></i>${mapMovingPinId === pin.id ? 'คลิกตำแหน่งใหม่บนแผนที่' : 'ย้ายตำแหน่งหมุด'}</button><button type="button" onclick="openInlinePinEdit('${pin.id}')" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-0.5 text-[11px]"><i class="fa-solid fa-pen me-1"></i>แก้ไขข้อมูล</button><button type="button" onclick="deleteMapPin('${pin.id}')" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-0.5 text-[11px]"><i class="fa-solid fa-trash-can"></i></button></div>` : ''}</div><div class="mt-2.5 pt-2 border-t border-slate-100"><div class="text-xs fw-semibold text-slate-700 mb-1.5"><i class="fa-solid fa-graduation-cap text-pink-500 me-1"></i>รายวิชาที่เรียนในสถานที่นี้ (${matchedClasses.length} วิชา):</div>${matchedClasses.length === 0 ? '<div class="text-xs text-slate-400">ยังไม่มีวิชาในตารางที่ระบุสถานที่นี้</div>' : `<div class="flex flex-wrap gap-2">${matchedClasses.map(({ subj, slotsSummary }) => `<div class="p-2 rounded-3 bg-slate-50 border text-xs flex-grow" style="min-width:210px;"><div class="flex items-center justify-between gap-2 mb-1"><span class="fw-bold text-slate-800"><i class="fa-solid ${subj.icon || 'fa-star'} text-pink-500 me-1"></i>${escapeHtml(subj.name)} ${escapeHtml(subj.subname || '')}</span><button type="button" onclick="openSubjectFromMap('${subj.id}')" class="btn btn-link btn-sm p-0 text-[11px] text-decoration-none">แก้ไขวิชา</button></div>${slotsSummary.length === 0 ? '<div class="text-[11px] text-slate-400">ยังไม่ได้ลงเวลาเรียนในสัปดาห์นี้</div>' : `<div class="flex flex-wrap gap-1">${slotsSummary.map(sl => `<span class="text-[10.5px] px-2 py-0.5 rounded-full border ${sl.status === 'cancelled' ? 'bg-rose-50 text-rose-700 border-rose-200' : (sl.status === 'special' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-white text-slate-700')}">${escapeHtml(sl.dayName)} • ${escapeHtml(sl.time)}</span>`).join('')}</div>`}</div>`).join('')}</div>`}</div>`;
+      box.innerHTML = `<div class="flex flex-wrap items-start justify-between gap-2"><div><div class="flex flex-wrap items-center gap-2"><span class="text-[11px] px-2.5 py-0.5 rounded-full fw-semibold" style="background:${z.bg}; color:${z.ink};"><i class="fa-solid ${z.icon} me-1"></i>${z.label}</span><h6 class="fw-bold mb-0 text-sm" style="color:var(--title-ink);">${escapeHtml(pin.name)}</h6></div>${pin.desc ? `<div class="text-xs text-slate-600 mt-1">${escapeHtml(pin.desc)}</div>` : ''}</div>${mapPinEditMode ? `<div class="flex flex-wrap gap-1"><button type="button" onclick="startMovingPin('${pin.id}')" class="btn btn-sm ${mapMovingPinId === pin.id ? 'btn-primary' : 'btn-outline-primary'} rounded-pill px-2.5 py-0.5 text-[11px]"><i class="fa-solid fa-arrows-up-down-left-right me-1"></i>${mapMovingPinId === pin.id ? 'คลิกตำแหน่งใหม่บนแผนที่' : 'ย้ายตำแหน่งหมุด'}</button><button type="button" onclick="openInlinePinEdit('${pin.id}')" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-0.5 text-[11px]"><i class="fa-solid fa-pen me-1"></i>แก้ไขข้อมูล</button><button type="button" onclick="deleteMapPin('${pin.id}')" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-0.5 text-[11px]"><i class="fa-solid fa-trash-can"></i></button></div>` : ''}</div><div class="mt-2.5 pt-2 border-t border-slate-100"><div class="text-xs fw-semibold text-slate-700 mb-1.5"><i class="fa-solid fa-graduation-cap text-pink-500 me-1"></i>รายวิชาที่เรียนในสถานที่นี้ (${matchedClasses.length} วิชา):</div>${!matchedClasses.length ? '<div class="text-xs text-slate-400">ยังไม่มีวิชาในตารางที่ระบุสถานที่นี้</div>' : `<div class="flex flex-wrap gap-2">${matchedClasses.map(({ subj, slotsSummary }) => `<div class="p-2 rounded-3 bg-slate-50 border text-xs flex-grow" style="min-width:210px;"><div class="flex items-center justify-between gap-2 mb-1"><span class="fw-bold text-slate-800"><i class="fa-solid ${subj.icon || 'fa-star'} text-pink-500 me-1"></i>${escapeHtml(subj.name)} ${escapeHtml(subj.subname || '')}</span><button type="button" onclick="openSubjectFromMap('${subj.id}')" class="btn btn-link btn-sm p-0 text-[11px] text-decoration-none">แก้ไขวิชา</button></div>${!slotsSummary.length ? '<div class="text-[11px] text-slate-400">ยังไม่ได้ลงเวลาเรียนในสัปดาห์นี้</div>' : `<div class="flex flex-wrap gap-1">${slotsSummary.map(sl => `<span class="text-[10.5px] px-2 py-0.5 rounded-full border ${sl.status === 'cancelled' ? 'bg-rose-50 text-rose-700 border-rose-200' : (sl.status === 'special' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-white text-slate-700')}">${escapeHtml(sl.dayName)} • ${escapeHtml(sl.time)}</span>`).join('')}</div>`}</div>`).join('')}</div>`}</div>`;
     }
     function openSubjectFromMap(subjId) { schoolMapModalObj.hide(); setTimeout(() => openSubjectModal(subjId), 220); }
     function setMapZoneFilter(zone) { currentMapZoneFilter = zone; document.querySelectorAll('.map-zone-btn').forEach(b => b.classList.toggle('active', b.dataset.zone === zone)); renderMapDirectory(); }
@@ -1232,7 +1015,6 @@
     function promptMapImageUrl() { const current = state.schoolMap?.imageUrl?.startsWith('http') ? state.schoolMap.imageUrl : '', url = prompt('วางลิงก์ URL ของรูปแผนที่โรงเรียน (https://...):', current); if (url === null) return; const trimmed = url.trim(); if (trimmed && !/^https?:\/\/|^data:image\//i.test(trimmed)) { alert('กรุณาใส่ลิงก์ที่ขึ้นต้นด้วย http:// หรือ https:// นะคะ'); return; } recordUndo('ตั้งค่าลิงก์รูปแผนที่โรงเรียน', 'ระบบ'); state.schoolMap = normalizeSchoolMap(state.schoolMap); state.schoolMap.imageUrl = trimmed; saveState(); renderSchoolMapModal(); showToast(trimmed ? 'ตั้งค่ารูปแผนที่เรียบร้อยค่ะ 🗺️' : 'สลับกลับไปใช้ผังจำลองแล้วค่ะ'); }
     function clearCustomMapImage() { if (!confirm('ต้องการลบภาพแผนที่ที่อัปโหลดและกลับไปใช้ผังจำลองเริ่มต้นใช่ไหมคะ?')) return; recordUndo('คืนค่ารูปแผนที่เป็นผังเริ่มต้น', 'ระบบ'); state.schoolMap = normalizeSchoolMap(state.schoolMap); state.schoolMap.imageUrl = ''; saveState(); renderSchoolMapModal(); showToast('กลับไปใช้ผังแผนที่เริ่มต้นแล้วค่ะ'); }
 
-    // โหลด/บันทึก/ซิงก์/ประวัติ
     function loadState() {
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('fairyAcademySchedule_v7') || localStorage.getItem('fairyAcademySchedule_v6');
       if (raw) {
@@ -1243,7 +1025,7 @@
           if (!VALID_LAYOUTS.includes(state.layoutMode)) state.layoutMode = 'daily';
           if (!VALID_SIZES.includes(state.posterSize)) state.posterSize = 'landscape';
           if (!VALID_STYLES.includes(state.posterStyle)) state.posterStyle = 'soft';
-          if (state.editLogs.length === 0) { try { const leg = JSON.parse(localStorage.getItem(EDIT_LOG_KEY) || '[]'); if (Array.isArray(leg) && leg.length > 0) state.editLogs = leg.slice(0, MAX_EDIT_LOGS); } catch {} }
+          if (!state.editLogs.length) { try { const leg = JSON.parse(localStorage.getItem(EDIT_LOG_KEY) || '[]'); if (Array.isArray(leg) && leg.length) state.editLogs = leg.slice(0, MAX_EDIT_LOGS); } catch {} }
           let needsSave = false;
           if (!parsed.migratedSub8) { if (!state.subjects.some(s => s.id === 'sub8' || (s.name && s.name.includes('อารยะสัมพันธ์')))) state.subjects.push({ id: 'sub8', name: 'วิชาอารยะสัมพันธ์', subname: '', seats: '50 คน', room: 'ห้องแลคเชอร์', teacher: '', icon: 'fa-scroll', orbColor: 'indigo', schedule: {} }); state.migratedSub8 = true; needsSave = true; }
           if (!parsed.migratedSub9) { if (!state.subjects.some(s => s.id === 'sub9' || (s.name && s.name.includes('คลาสพิเศษ')))) state.subjects.push({ id: 'sub9', name: 'คลาสพิเศษ', subname: '', seats: '', room: 'ระบุสถานที่แต่ละรอบ', teacher: '', icon: 'fa-star', orbColor: 'gold', schedule: {} }); state.migratedSub9 = true; needsSave = true; }
@@ -1268,7 +1050,7 @@
     function appendEditLog(entry) { if (!Array.isArray(state.editLogs)) state.editLogs = []; state.editLogs.unshift(entry); if (state.editLogs.length > MAX_EDIT_LOGS) state.editLogs = state.editLogs.slice(0, MAX_EDIT_LOGS); updateEditLogBadge(); }
     function updateEditLogBadge() { const badge = document.getElementById('editLogCountBadge'); if (!badge) return; const count = getEditLogList().length; badge.textContent = count; badge.classList.toggle('d-none', count === 0); }
     function recordUndo(actionDesc = 'แก้ไขตารางเรียน', category = 'ทั่วไป', detail = '') { const prevJson = serializeScheduleSnapshot(state); undoStack.push(prevJson); if (undoStack.length > 20) undoStack.shift(); updateUndoButton(); pendingEditLog = { id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), timestamp: new Date().toISOString(), action: actionDesc, category, detail, editor: getAdminName(), beforeData: prevJson, afterData: null }; }
-    function updateUndoButton() { const btn = document.getElementById('btnUndo'); if (btn) btn.disabled = undoStack.length === 0; }
+    function updateUndoButton() { const btn = document.getElementById('btnUndo'); if (btn) btn.disabled = !undoStack.length; }
     function undoLastAction() {
       if (!undoStack.length) return;
       const beforeUndoJson = serializeScheduleSnapshot(state), prevRaw = undoStack.pop();
@@ -1356,7 +1138,7 @@
     function renderEditLogList() {
       const box = document.getElementById('editLogContainer'); if (!box) return;
       const allLogs = getEditLogList(), query = (document.getElementById('editLogSearchInput')?.value || '').trim().toLowerCase();
-      const clearBtn = document.getElementById('btnClearEditLogs'); if (clearBtn) clearBtn.disabled = allLogs.length === 0;
+      const clearBtn = document.getElementById('btnClearEditLogs'); if (clearBtn) clearBtn.disabled = !allLogs.length;
       const filtered = allLogs.filter(it => (currentEditLogCat === 'all' || it.category === currentEditLogCat) && (!query || `${it.action} ${it.detail || ''} ${it.category || ''} ${it.editor || ''}`.toLowerCase().includes(query)));
       if (!allLogs.length) { box.innerHTML = '<div class="text-center text-muted py-5 text-sm border border-dashed rounded-4 bg-slate-50"><i class="fa-regular fa-clock text-2xl text-slate-400 d-block mb-2"></i>ยังไม่มีประวัติการแก้ไขค่ะ</div>'; return; }
       if (!filtered.length) { box.innerHTML = '<div class="text-center text-muted py-4 text-sm">ไม่พบประวัติการแก้ไขที่ตรงกับตัวกรองหรือคำค้นหาค่ะ</div>'; return; }
@@ -1410,7 +1192,7 @@
         const te = getTodayDayEntry();
         if (te) {
           let cnt = 0; state.subjects.forEach(s => { cnt += ((s.schedule && s.schedule[te.day.id]) || []).length; });
-          todayPill.innerHTML = `<span class="px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 fw-medium"><i class="fa-solid fa-calendar-check me-1"></i>วันนี้ (${escapeHtml(te.day.name)}${te.dateInfo ? ' ' + escapeHtml(te.dateInfo.shortText) : ''}) มี ${cnt} คลาส</span>`;
+          todayPill.innerHTML = `<span class="px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-200 fw-medium"><i class="fa-solid fa-calendar-check me-1"></i>วันนี้ (${escapeHtml(te.day.name)}${te.dateInfo?.showBadge ? ' ' + escapeHtml(te.dateInfo.shortText) : ''}) มี ${cnt} คลาส</span>`;
           todayPill.classList.remove('d-none');
         } else todayPill.classList.add('d-none');
       }
@@ -1422,17 +1204,20 @@
       state.subjects.forEach((subj, sIdx) => ((subj.schedule && subj.schedule[dayId]) || []).forEach(slot => { const timeKeys = slot.status !== 'cancelled' ? extractAllTimeKeys(slot.time) : []; timeKeys.forEach(k => { timeCounts[k] = (timeCounts[k] || 0) + 1; }); if (matchesFilter(subj, slot)) dayEvents.push({ subj, sIdx, slot, mins: parseMinutes(slot.time), timeKeys }); }));
       dayEvents.sort((a, b) => a.mins - b.mins); return { dayEvents, timeCounts };
     }
-    function renderDayDatePillHTML(dateInfo) { return !dateInfo ? '' : `<div class="day-date-badge"><span>${escapeHtml(dateInfo.shortText)}</span>${dateInfo.isToday ? '<span class="edit-only px-1.5 rounded-full bg-pink-500 text-white text-[9px] fw-bold">วันนี้</span>' : ''}</div>`; }
+    function renderDayDatePillHTML(dateInfo) {
+      if (!dateInfo || !dateInfo.showBadge) return '';
+      return `<div class="day-date-badge"><span>${escapeHtml(dateInfo.shortText)}</span>${dateInfo.isToday ? '<span class="edit-only px-1.5 rounded-full bg-pink-500 text-white text-[9px] fw-bold">วันนี้</span>' : (dateInfo.isPast ? '<span class="edit-only px-1.5 rounded-full bg-slate-300 text-slate-600 text-[9px] fw-semibold">ผ่านแล้ว</span>' : '')}</div>`;
+    }
 
     function renderMainContent() { updateStatsBar(); if (state.layoutMode === 'daily') renderDailyEasyView(); else if (state.layoutMode === 'board') renderBoardView(); else if (state.layoutMode === 'grid') renderCleanGridView(); else if (state.layoutMode === 'timeline') renderTimelineView(); else renderSubjectCardsView(); }
 
     function renderDailyEasyView() {
       const container = document.getElementById('mainContentArea'); let html = '<div class="daily-list">', renderedDayCount = 0;
       state.days.forEach((day, dIdx) => {
-        const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length], dateInfo = getDayDateInfo(dIdx), { dayEvents, timeCounts } = getDayEventsAndConflicts(day.id), isEmpty = dayEvents.length === 0;
+        const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length], dateInfo = getDayDateInfo(dIdx), { dayEvents, timeCounts } = getDayEventsAndConflicts(day.id), isEmpty = !dayEvents.length;
         if ((state.hideEmptyDays || currentSearchQuery) && isEmpty) return;
         renderedDayCount++;
-        html += `<div class="day-row-card ${isEmpty ? 'day-row-empty' : ''} ${dateInfo?.isToday ? 'day-today-ring' : ''}">
+        html += `<div class="day-row-card ${isEmpty ? 'day-row-empty' : ''} ${dateInfo?.isToday ? 'day-today-ring' : ''} ${dateInfo?.isPast ? 'day-past' : ''}">
           <div class="day-sidebar-pill" style="background:${dayBg};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-base leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}<div class="text-xs text-slate-600 mt-0.5">${isEmpty ? 'ไม่มีคลาส' : `${dayEvents.length} คลาส`}</div></div>
           <div class="flex-grow flex items-center">${isEmpty ? `<div class="w-100 flex items-center justify-between text-sm text-slate-400 px-2"><span><i class="fa-regular fa-moon me-2"></i>วันพักผ่อน — ไม่มีคลาสเรียนในวันนี้</span><button onclick="openCellModal('', '${day.id}', true)" class="edit-only btn btn-light btn-sm rounded-pill px-3 border text-xs text-slate-600"><i class="fa-solid fa-plus text-pink-500 me-1"></i> เพิ่มคลาสวันนี้</button></div>` : `<div class="day-classes-grid">${dayEvents.map(ev => renderClassCardHTML(ev, day.id, timeCounts)).join('')}</div>`}</div>
           ${!isEmpty ? `<div class="edit-only flex items-center"><button onclick="openCellModal('', '${day.id}', true)" class="btn btn-light btn-sm rounded-circle w-8 h-8 p-0 border text-pink-500" title="เพิ่มคลาสในวันนี้"><i class="fa-solid fa-plus"></i></button></div>` : ''}
@@ -1461,7 +1246,7 @@
       if (!visibleDays.length) html += '<div class="day-row-card justify-center py-4 text-slate-500 text-sm" style="grid-column:1 / -1;">ไม่พบคลาสที่ตรงกับคำค้นหาหรือตัวกรองในขณะนี้ค่ะ</div>';
       else visibleDays.forEach(({ day, dIdx, dayEvents, timeCounts, dateInfo }) => {
         const dayBg = DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length];
-        html += `<div class="board-col-card ${dateInfo?.isToday ? 'day-today-ring' : ''}"><div class="board-col-head" style="background:${dayBg};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}<div class="text-[11px] text-slate-600 mt-0.5">${!dayEvents.length ? 'ว่าง' : `${dayEvents.length} คลาส`}</div></div><div class="flex flex-col gap-2 flex-grow">${!dayEvents.length ? '<div class="text-center text-xs text-slate-400 py-5 my-auto"><i class="fa-regular fa-moon d-block mb-1 text-base"></i>ไม่มีคลาส</div>' : dayEvents.map(ev => { const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length], isCancel = ev.slot.status === 'cancelled', isSpecial = ev.slot.status === 'special', hasConflict = !isCancel && ev.timeKeys.some(k => timeCounts[k] > 1), extraCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : ''), timeText = escapeHtml(ev.slot.time || '').replace(/\n/g, ' / '), seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats || ''), displayTopic = (ev.slot.topic || '').trim(), displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room, displayTeacher = (ev.slot.teacher && ev.slot.teacher.trim()) ? ev.slot.teacher.trim() : (ev.subj.teacher || '').trim(); return `<div class="board-slot-card ${extraCls}" onclick="openCellModal('${ev.subj.id}', '${day.id}')" style="border-left:3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};"><div class="flex items-center justify-between gap-1 mb-1"><span class="fw-bold text-xs" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${timeText}` : timeText)}</span>${hasConflict ? '<span class="edit-only text-[9px] px-1 rounded bg-rose-100 text-rose-700 fw-semibold">ชนกัน</span>' : ''}</div><div class="fw-semibold text-[12.5px] leading-snug text-slate-800">${escapeHtml(ev.subj.name)}${ev.subj.subname ? `<span class="text-[11px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}</div>${!isCancel && displayTopic ? `<div class="text-[11px] fw-semibold text-amber-900 bg-amber-100/75 rounded px-1.5 py-0.5 mt-1">${escapeHtml(displayTopic)}</div>` : ''}${!isCancel && seatLabel ? `<div class="text-[10.5px] text-slate-500 mt-1"><i class="fa-solid fa-users text-[9px] text-pink-400 me-1"></i>${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}${displayRoom ? `<div class="text-[10.5px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-1"></i>${escapeHtml(displayRoom)}</div>` : ''}${!isCancel && displayTeacher ? `<div class="text-[10px] text-slate-400 mt-0.5 leading-tight"><i class="fa-solid fa-chalkboard-user text-[9px] text-indigo-400 me-1"></i>${escapeHtml(displayTeacher)}</div>` : ''}</div>`; }).join('')}</div><button onclick="openCellModal('', '${day.id}', true)" class="edit-only btn btn-light btn-sm rounded-pill border text-[11px] text-pink-600 w-100 mt-auto"><i class="fa-solid fa-plus me-1"></i>เพิ่มคลาส</button></div>`;
+        html += `<div class="board-col-card ${dateInfo?.isToday ? 'day-today-ring' : ''} ${dateInfo?.isPast ? 'day-past' : ''}"><div class="board-col-head" style="background:${dayBg};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}<div class="text-[11px] text-slate-600 mt-0.5">${!dayEvents.length ? 'ว่าง' : `${dayEvents.length} คลาส`}</div></div><div class="flex flex-col gap-2 flex-grow">${!dayEvents.length ? '<div class="text-center text-xs text-slate-400 py-5 my-auto"><i class="fa-regular fa-moon d-block mb-1 text-base"></i>ไม่มีคลาส</div>' : dayEvents.map(ev => { const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length], isCancel = ev.slot.status === 'cancelled', isSpecial = ev.slot.status === 'special', hasConflict = !isCancel && ev.timeKeys.some(k => timeCounts[k] > 1), extraCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : ''), timeText = escapeHtml(ev.slot.time || '').replace(/\n/g, ' / '), seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats || ''), displayTopic = (ev.slot.topic || '').trim(), displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room, displayTeacher = (ev.slot.teacher && ev.slot.teacher.trim()) ? ev.slot.teacher.trim() : (ev.subj.teacher || '').trim(); return `<div class="board-slot-card ${extraCls}" onclick="openCellModal('${ev.subj.id}', '${day.id}')" style="border-left:3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};"><div class="flex items-center justify-between gap-1 mb-1"><span class="fw-bold text-xs" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${timeText}` : timeText)}</span>${hasConflict ? '<span class="edit-only text-[9px] px-1 rounded bg-rose-100 text-rose-700 fw-semibold">ชนกัน</span>' : ''}</div><div class="fw-semibold text-[12.5px] leading-snug text-slate-800">${escapeHtml(ev.subj.name)}${ev.subj.subname ? `<span class="text-[11px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}</div>${!isCancel && displayTopic ? `<div class="text-[11px] fw-semibold text-amber-900 bg-amber-100/75 rounded px-1.5 py-0.5 mt-1">${escapeHtml(displayTopic)}</div>` : ''}${!isCancel && seatLabel ? `<div class="text-[10.5px] text-slate-500 mt-1"><i class="fa-solid fa-users text-[9px] text-pink-400 me-1"></i>${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}${displayRoom ? `<div class="text-[10.5px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-1"></i>${escapeHtml(displayRoom)}</div>` : ''}${!isCancel && displayTeacher ? `<div class="text-[10px] text-slate-400 mt-0.5 leading-tight"><i class="fa-solid fa-chalkboard-user text-[9px] text-indigo-400 me-1"></i>${escapeHtml(displayTeacher)}</div>` : ''}</div>`; }).join('')}</div><button onclick="openCellModal('', '${day.id}', true)" class="edit-only btn btn-light btn-sm rounded-pill border text-[11px] text-pink-600 w-100 mt-auto"><i class="fa-solid fa-plus me-1"></i>เพิ่มคลาส</button></div>`;
       });
       container.innerHTML = html + '</div>' + renderSubjectManageFooterBar();
     }
@@ -1480,13 +1265,13 @@
     function renderCleanGridView() {
       const container = document.getElementById('mainContentArea'), firstColW = state.posterSize === 'portrait' ? 210 : (state.posterSize === 'square' ? 260 : 320), visibleSubjects = filterVisibleSubjectsList();
       let html = `<div class="clean-grid" style="grid-template-columns:${firstColW}px repeat(${state.days.length}, minmax(0, 1fr));"><div class="grid-head-cell flex-row gap-2"><i class="fa-solid fa-book-open text-pink-500"></i><span>รายวิชา</span></div>`;
-      state.days.forEach((day, dIdx) => { const dateInfo = getDayDateInfo(dIdx); html += `<div class="grid-head-cell ${dateInfo?.isToday ? 'day-today-ring' : ''}" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><span contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)">${escapeHtml(day.name)}</span>${renderDayDatePillHTML(dateInfo)}</div>`; });
+      state.days.forEach((day, dIdx) => { const dateInfo = getDayDateInfo(dIdx); html += `<div class="grid-head-cell ${dateInfo?.isToday ? 'day-today-ring' : ''} ${dateInfo?.isPast ? 'day-past' : ''}" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><span contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)">${escapeHtml(day.name)}</span>${renderDayDatePillHTML(dateInfo)}</div>`; });
       visibleSubjects.forEach(subj => {
         const sIdx = state.subjects.findIndex(x => x.id === subj.id), med = MEDALLION_PALETTES.find(p => p.key === subj.orbColor) || MEDALLION_PALETTES[sIdx % MEDALLION_PALETTES.length], mapLookup = encodeURIComponent(subj.room || subj.name);
         html += `<div class="grid-subj-cell"><div class="subj-icon-circle" style="background:${med.bg}; color:${med.iconColor};"><i class="fa-solid ${subj.icon || 'fa-star'}"></i></div><div class="flex-grow min-w-0 leading-snug"><div class="fw-bold text-[13.5px]" style="color:var(--title-ink);">${escapeHtml(subj.name)}${subj.subname ? `<div class="text-xs fw-semibold text-slate-600">${escapeHtml(subj.subname)}</div>` : ''}</div>${subj.seats ? `<div class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-users text-[10px] text-pink-500 me-1"></i>${escapeHtml(subj.seats)}</div>` : ''}${subj.room ? `<div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot text-[10px] text-amber-500 me-1"></i>${escapeHtml(subj.room)}</div>` : ''}${subj.teacher ? `<div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(subj.teacher)}</div>` : ''}</div><div class="edit-only position-absolute top-1.5 end-1.5 flex gap-1 opacity-75 hover:opacity-100"><button onclick="openMapFromSubjectRoom('${mapLookup}')" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-emerald-600 text-[9px]"><i class="fa-solid fa-map-location-dot"></i></button>${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-[9px]"><i class="fa-solid fa-arrow-up"></i></button>` : ''}${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-[9px]"><i class="fa-solid fa-arrow-down"></i></button>` : ''}<button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-pink-600 text-[9px]"><i class="fa-solid fa-pen"></i></button></div></div>`;
-        state.days.forEach(day => {
-          const allSlots = (subj.schedule && subj.schedule[day.id]) || [], slots = currentFilter === 'special' ? allSlots.filter(sl => sl.status === 'special' || subj.id === 'sub9') : allSlots;
-          html += `<div class="grid-slot-cell" onclick="openCellModal('${subj.id}', '${day.id}')">`;
+        state.days.forEach((day, dIdx) => {
+          const dateInfo = getDayDateInfo(dIdx), allSlots = (subj.schedule && subj.schedule[day.id]) || [], slots = currentFilter === 'special' ? allSlots.filter(sl => sl.status === 'special' || subj.id === 'sub9') : allSlots;
+          html += `<div class="grid-slot-cell ${dateInfo?.isPast ? 'day-past' : ''}" onclick="openCellModal('${subj.id}', '${day.id}')">`;
           if (!slots.length) html += '<span class="text-slate-300 fw-bold">·</span>';
           else slots.forEach(item => {
             if (item.status === 'cancelled') html += `<div class="grid-time-cancel"><i class="fa-solid fa-circle-xmark me-1"></i>${escapeHtml(item.time || 'ยกเลิกคลาส')}</div>`;
@@ -1508,14 +1293,14 @@
       timeColumns.forEach(tk => { const u = tk === '__untimed__'; html += `<div class="grid-head-cell" style="${u ? 'background:#fff1f2; color:#be123c;' : ''}"><span class="fw-bold text-sm">${u ? 'ยกเลิก / อื่นๆ' : `${tk} น.`}</span></div>`; });
       let renderedRows = 0;
       state.days.forEach((day, dIdx) => {
-        const { dayEvents } = getDayEventsAndConflicts(day.id), dateInfo = getDayDateInfo(dIdx);
+        const { dayEvents } = getDayEventsAndConflicts(day.id), dateInfo = getDayDateInfo(dIdx), pastCls = dateInfo?.isPast ? 'day-past' : '';
         if ((state.hideEmptyDays || currentSearchQuery) && !dayEvents.length) return;
         renderedRows++;
-        html += `<div class="grid-head-cell ${dateInfo?.isToday ? 'day-today-ring' : ''}" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}<div class="text-[11px] text-slate-600 fw-normal mt-0.5">${!dayEvents.length ? 'ว่าง' : `${dayEvents.length} คลาส`}</div></div>`;
+        html += `<div class="grid-head-cell ${dateInfo?.isToday ? 'day-today-ring' : ''} ${pastCls}" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};"><button onclick="removeDayColumn('${day.id}')" class="edit-only btn btn-light p-0 w-4 h-4 rounded-circle border text-[9px] text-danger position-absolute top-1 end-1"><i class="fa-solid fa-xmark"></i></button><div contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveDayName('${day.id}', this.innerText)" class="fw-bold text-sm leading-tight">${escapeHtml(day.name)}</div>${renderDayDatePillHTML(dateInfo)}<div class="text-[11px] text-slate-600 fw-normal mt-0.5">${!dayEvents.length ? 'ว่าง' : `${dayEvents.length} คลาส`}</div></div>`;
         timeColumns.forEach(tk => {
           const matches = dayEvents.filter(ev => tk === '__untimed__' ? !ev.timeKeys.length : ev.timeKeys.includes(tk));
-          if (!matches.length) html += `<div class="grid-slot-cell" onclick="openCellModal('', '${day.id}', true)"><span class="text-slate-300 fw-bold">·</span></div>`;
-          else html += `<div class="grid-slot-cell justify-start p-1.5 gap-1.5">${matches.map(ev => { const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length], isCancel = ev.slot.status === 'cancelled', isSpecial = ev.slot.status === 'special', displayTopic = (ev.slot.topic || '').trim(), displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room, seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats || ''), cardCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : 'bg-slate-50 border border-slate-200'); return `<div onclick="openCellModal('${ev.subj.id}', '${day.id}')" class="w-100 rounded-xl p-2 text-start ${cardCls}" style="border-left:3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};"><div class="fw-bold text-[12px] leading-snug" style="color:${isCancel ? '#be123c' : 'var(--title-ink)'};">${isSpecial ? '★ ' : ''}${escapeHtml(ev.subj.name)}${ev.subj.subname ? `<span class="text-[10.5px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}</div>${isCancel ? `<div class="text-[11px] text-rose-700 fw-semibold mt-0.5">${escapeHtml(ev.slot.time || 'ยกเลิกคลาส')}</div>` : `${ev.timeKeys.length > 1 ? `<div class="text-[10px] text-slate-500 fw-medium">(${escapeHtml(ev.slot.time)})</div>` : ''}${displayTopic ? `<div class="text-[10.5px] fw-semibold text-amber-900 bg-amber-100/80 rounded px-1.5 py-0.5 mt-0.5">${escapeHtml(displayTopic)}</div>` : ''}${seatLabel ? `<div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}${displayRoom ? `<div class="text-[10px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-0.5"></i>${escapeHtml(displayRoom)}</div>` : ''}`}</div>`; }).join('')}</div>`;
+          if (!matches.length) html += `<div class="grid-slot-cell ${pastCls}" onclick="openCellModal('', '${day.id}', true)"><span class="text-slate-300 fw-bold">·</span></div>`;
+          else html += `<div class="grid-slot-cell ${pastCls} justify-start p-1.5 gap-1.5">${matches.map(ev => { const med = MEDALLION_PALETTES.find(p => p.key === ev.subj.orbColor) || MEDALLION_PALETTES[ev.sIdx % MEDALLION_PALETTES.length], isCancel = ev.slot.status === 'cancelled', isSpecial = ev.slot.status === 'special', displayTopic = (ev.slot.topic || '').trim(), displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room, seatLabel = ev.slot.note && ev.slot.note !== '-' ? ev.slot.note : (ev.subj.seats || ''), cardCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : 'bg-slate-50 border border-slate-200'); return `<div onclick="openCellModal('${ev.subj.id}', '${day.id}')" class="w-100 rounded-xl p-2 text-start ${cardCls}" style="border-left:3.5px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};"><div class="fw-bold text-[12px] leading-snug" style="color:${isCancel ? '#be123c' : 'var(--title-ink)'};">${isSpecial ? '★ ' : ''}${escapeHtml(ev.subj.name)}${ev.subj.subname ? `<span class="text-[10.5px] fw-normal text-slate-600 d-block">${escapeHtml(ev.subj.subname)}</span>` : ''}</div>${isCancel ? `<div class="text-[11px] text-rose-700 fw-semibold mt-0.5">${escapeHtml(ev.slot.time || 'ยกเลิกคลาส')}</div>` : `${ev.timeKeys.length > 1 ? `<div class="text-[10px] text-slate-500 fw-medium">(${escapeHtml(ev.slot.time)})</div>` : ''}${displayTopic ? `<div class="text-[10.5px] fw-semibold text-amber-900 bg-amber-100/80 rounded px-1.5 py-0.5 mt-0.5">${escapeHtml(displayTopic)}</div>` : ''}${seatLabel ? `<div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(seatLabel.replace(/[()]/g, ''))}</div>` : ''}${displayRoom ? `<div class="text-[10px] text-slate-500 mt-0.5 leading-tight"><i class="fa-solid fa-location-dot text-[9px] text-amber-500 me-0.5"></i>${escapeHtml(displayRoom)}</div>` : ''}`}</div>`; }).join('')}</div>`;
         });
       });
       if (!renderedRows) html += '<div class="day-row-card justify-center py-4 text-slate-500 text-sm" style="grid-column:1 / -1;">ไม่พบข้อมูลที่ตรงกับตัวกรองค่ะ</div>';
@@ -1528,7 +1313,7 @@
       visibleSubjects.forEach(subj => {
         const sIdx = state.subjects.findIndex(x => x.id === subj.id), med = MEDALLION_PALETTES.find(p => p.key === subj.orbColor) || MEDALLION_PALETTES[sIdx % MEDALLION_PALETTES.length], mapLookup = encodeURIComponent(subj.room || subj.name), daySlots = [];
         state.days.forEach((day, dIdx) => ((subj.schedule && subj.schedule[day.id]) || []).forEach(slot => { if (currentFilter === 'special' && slot.status !== 'special' && subj.id !== 'sub9') return; if (!matchesSearchOnly(subj, slot) && !matchesSearchOnly(subj, null)) return; daySlots.push({ day, dIdx, slot, dateInfo: getDayDateInfo(dIdx) }); }));
-        html += `<div class="subj-card-box" style="border-top:4px solid ${med.bar};"><div><div class="flex items-start justify-between gap-2 mb-2.5"><div class="flex items-start gap-2.5"><div class="subj-icon-circle" style="background:${med.bg}; color:${med.iconColor};"><i class="fa-solid ${subj.icon || 'fa-star'}"></i></div><div class="leading-snug"><div class="subj-card-title fw-bold text-[15.5px]" style="color:var(--title-ink);">${escapeHtml(subj.name)}</div>${subj.subname ? `<div class="text-xs fw-semibold text-slate-600">${escapeHtml(subj.subname)}</div>` : ''}<div class="flex flex-wrap gap-1.5 mt-1">${subj.seats ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-100"><i class="fa-solid fa-users text-[9px] me-1"></i>${escapeHtml(subj.seats)}</span>` : ''}${subj.teacher ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100"><i class="fa-solid fa-chalkboard-user text-[9px] me-1"></i>${escapeHtml(subj.teacher)}</span>` : ''}</div></div></div><div class="edit-only flex gap-1 flex-shrink-0"><button onclick="openMapFromSubjectRoom('${mapLookup}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-emerald-600 text-[10px]"><i class="fa-solid fa-map-location-dot"></i></button>${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>` : ''}${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>` : ''}<button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-pink-600 text-[10px]"><i class="fa-solid fa-pen"></i></button></div></div>${subj.room ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mb-2.5 border border-slate-100 flex items-center justify-between gap-2"><div><i class="fa-solid fa-location-dot text-amber-500 me-1.5"></i>${escapeHtml(subj.room)}</div><button type="button" onclick="openMapFromSubjectRoom('${mapLookup}')" class="edit-only btn btn-link btn-sm p-0 text-emerald-600 text-[11px] text-decoration-none flex-shrink-0">แผนที่</button></div>` : ''}<div class="space-y-1.5 mb-2">${!daySlots.length ? '<div class="text-center text-xs text-slate-400 py-3 border border-dashed rounded-xl">ยังไม่ได้กำหนดวัน-เวลาเรียน</div>' : daySlots.map(({ day, dIdx, slot, dateInfo }) => { const isCancel = slot.status === 'cancelled', isSpecial = slot.status === 'special', rowCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : ''), slotTopic = (slot.topic || '').trim(), slotRoom = (slot.room || '').trim(), slotTeacher = (slot.teacher || '').trim(), slotNote = slot.note && slot.note !== '-' ? slot.note : ''; return `<div onclick="openCellModal('${subj.id}', '${day.id}')" class="subj-day-row ${rowCls}"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 flex-wrap"><span class="text-xs fw-bold px-2 py-0.5 rounded-lg text-slate-800" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};">${escapeHtml(day.name)}${dateInfo ? ` <span class="fw-normal opacity-80">${escapeHtml(dateInfo.shortText)}</span>` : ''}</span><span class="fw-bold text-sm" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${escapeHtml(slot.time)}` : escapeHtml(slot.time))}</span></div>${!isCancel && slotNote ? `<span class="text-[11px] text-slate-500">${escapeHtml(slotNote.replace(/[()]/g, ''))}</span>` : ''}</div>${!isCancel && (slotTopic || slotRoom || slotTeacher) ? `<div class="mt-1 ps-1 text-[11.5px] space-y-0.5">${slotTopic ? `<div class="fw-semibold text-amber-900"><i class="fa-solid fa-bookmark text-[10px] text-amber-600 me-1"></i>${escapeHtml(slotTopic)}</div>` : ''}${slotRoom ? `<div class="text-slate-600"><i class="fa-solid fa-location-dot text-[10px] text-amber-500 me-1"></i>${escapeHtml(slotRoom)}</div>` : ''}${slotTeacher ? `<div class="text-slate-500"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(slotTeacher)}</div>` : ''}</div>` : ''}</div>`; }).join('')}</div></div><button onclick="openCellModal('${subj.id}', '${state.days[0]?.id || ''}')" class="edit-only btn btn-light btn-sm rounded-pill border text-xs text-pink-600 w-100 mt-1"><i class="fa-solid fa-plus me-1"></i> จัดการวัน-เวลาวิชานี้</button></div>`;
+        html += `<div class="subj-card-box" style="border-top:4px solid ${med.bar};"><div><div class="flex items-start justify-between gap-2 mb-2.5"><div class="flex items-start gap-2.5"><div class="subj-icon-circle" style="background:${med.bg}; color:${med.iconColor};"><i class="fa-solid ${subj.icon || 'fa-star'}"></i></div><div class="leading-snug"><div class="subj-card-title fw-bold text-[15.5px]" style="color:var(--title-ink);">${escapeHtml(subj.name)}</div>${subj.subname ? `<div class="text-xs fw-semibold text-slate-600">${escapeHtml(subj.subname)}</div>` : ''}<div class="flex flex-wrap gap-1.5 mt-1">${subj.seats ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-50 text-pink-700 border border-pink-100"><i class="fa-solid fa-users text-[9px] me-1"></i>${escapeHtml(subj.seats)}</span>` : ''}${subj.teacher ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100"><i class="fa-solid fa-chalkboard-user text-[9px] me-1"></i>${escapeHtml(subj.teacher)}</span>` : ''}</div></div></div><div class="edit-only flex gap-1 flex-shrink-0"><button onclick="openMapFromSubjectRoom('${mapLookup}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-emerald-600 text-[10px]"><i class="fa-solid fa-map-location-dot"></i></button>${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>` : ''}${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>` : ''}<button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-pink-600 text-[10px]"><i class="fa-solid fa-pen"></i></button></div></div>${subj.room ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mb-2.5 border border-slate-100 flex items-center justify-between gap-2"><div><i class="fa-solid fa-location-dot text-amber-500 me-1.5"></i>${escapeHtml(subj.room)}</div><button type="button" onclick="openMapFromSubjectRoom('${mapLookup}')" class="edit-only btn btn-link btn-sm p-0 text-emerald-600 text-[11px] text-decoration-none flex-shrink-0">แผนที่</button></div>` : ''}<div class="space-y-1.5 mb-2">${!daySlots.length ? '<div class="text-center text-xs text-slate-400 py-3 border border-dashed rounded-xl">ยังไม่ได้กำหนดวัน-เวลาเรียน</div>' : daySlots.map(({ day, dIdx, slot, dateInfo }) => { const isCancel = slot.status === 'cancelled', isSpecial = slot.status === 'special', rowCls = isCancel ? 'class-box-cancelled' : (isSpecial ? 'class-box-special' : ''), pastCls = dateInfo?.isPast ? 'day-past' : '', slotTopic = (slot.topic || '').trim(), slotRoom = (slot.room || '').trim(), slotTeacher = (slot.teacher || '').trim(), slotNote = slot.note && slot.note !== '-' ? slot.note : ''; return `<div onclick="openCellModal('${subj.id}', '${day.id}')" class="subj-day-row ${rowCls} ${pastCls}"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 flex-wrap"><span class="subj-day-pill text-xs fw-bold px-2 py-0.5 rounded-lg text-slate-800" style="background:${DAY_SOFT_COLORS[dIdx % DAY_SOFT_COLORS.length]};">${escapeHtml(day.name)}${dateInfo?.showBadge ? ` <span class="fw-normal opacity-80">${escapeHtml(dateInfo.shortText)}</span>` : ''}</span><span class="fw-bold text-sm" style="color:${isCancel ? '#be123c' : (isSpecial ? '#a16207' : 'var(--title-ink)')};">${isCancel ? 'ยกเลิกคลาส' : (isSpecial ? `★ ${escapeHtml(slot.time)}` : escapeHtml(slot.time))}</span></div>${!isCancel && slotNote ? `<span class="text-[11px] text-slate-500">${escapeHtml(slotNote.replace(/[()]/g, ''))}</span>` : ''}</div>${!isCancel && (slotTopic || slotRoom || slotTeacher) ? `<div class="mt-1 ps-1 text-[11.5px] space-y-0.5">${slotTopic ? `<div class="fw-semibold text-amber-900"><i class="fa-solid fa-bookmark text-[10px] text-amber-600 me-1"></i>${escapeHtml(slotTopic)}</div>` : ''}${slotRoom ? `<div class="text-slate-600"><i class="fa-solid fa-location-dot text-[10px] text-amber-500 me-1"></i>${escapeHtml(slotRoom)}</div>` : ''}${slotTeacher ? `<div class="text-slate-500"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(slotTeacher)}</div>` : ''}</div>` : ''}</div>`; }).join('')}</div></div><button onclick="openCellModal('${subj.id}', '${state.days[0]?.id || ''}')" class="edit-only btn btn-light btn-sm rounded-pill border text-xs text-pink-600 w-100 mt-1"><i class="fa-solid fa-plus me-1"></i> จัดการวัน-เวลาวิชานี้</button></div>`;
       });
       if (!visibleSubjects.length) html += '<div class="day-row-card justify-center py-4 text-slate-500 text-sm" style="grid-column:1 / -1;">ไม่พบรายวิชาที่ตรงกับคำค้นหาค่ะ</div>';
       container.innerHTML = html + '</div>';
@@ -1575,7 +1360,7 @@
       if (!targetSubjId && preferEmptySubject) { const emptySubj = state.subjects.find(s => !s.schedule || !s.schedule[targetDayId] || !s.schedule[targetDayId].length); targetSubjId = emptySubj ? emptySubj.id : state.subjects[0].id; }
       if (!targetSubjId) targetSubjId = state.subjects[0].id;
       const subjSel = document.getElementById('cellSubjSelect'); subjSel.innerHTML = state.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)} ${escapeHtml(s.subname || '')}</option>`).join(''); subjSel.value = targetSubjId;
-      const daySel = document.getElementById('cellDaySelect'); daySel.innerHTML = state.days.map((d, idx) => { const di = getDayDateInfo(idx); return `<option value="${d.id}">${escapeHtml(d.name)}${di ? ` (${di.shortText})` : ''}</option>`; }).join(''); daySel.value = targetDayId;
+      const daySel = document.getElementById('cellDaySelect'); daySel.innerHTML = state.days.map((d, idx) => { const di = getDayDateInfo(idx); return `<option value="${d.id}">${escapeHtml(d.name)}${di?.showBadge ? ` (${di.shortText})` : ''}</option>`; }).join(''); daySel.value = targetDayId;
       loadCellEditorItems(); cellModalObj.show();
     }
     function loadCellEditorItems() {
@@ -1583,7 +1368,7 @@
       if (!subj || !day) return;
       const dateInfo = getDayDateInfo(dIdx), existing = (subj.schedule && subj.schedule[dayId]) ? subj.schedule[dayId] : [];
       document.getElementById('cellModalTitle').textContent = `${subj.name} ${subj.subname || ''}`;
-      document.getElementById('cellModalSubtitle').textContent = `วัน${day.name}${dateInfo ? ` (${dateInfo.fullText})` : ''} • ${existing.length > 0 ? `มี ${existing.length} คาบแล้ว` : 'ยังไม่มีคาบเรียนในวันนี้'}`;
+      document.getElementById('cellModalSubtitle').textContent = `วัน${day.name}${dateInfo?.showBadge ? ` (${dateInfo.fullText})` : ''} • ${existing.length > 0 ? `มี ${existing.length} คาบแล้ว` : 'ยังไม่มีคาบเรียนในวันนี้'}`;
       const list = document.getElementById('cellSlotsList'); list.innerHTML = '';
       const isSpecialSubject = subj.id === 'sub9' || (subj.name && subj.name.includes('คลาสพิเศษ'));
       if (!existing.length) addCellSlotItem(isSpecialSubject ? 'special' : 'normal');

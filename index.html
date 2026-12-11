@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ตารางเรียน Fairy Academy ✨ หลายรูปแบบ ดูง่าย สบายตา</title>
+  <title>ตารางเรียน สถาบัน Aethera Academy ✨ หลายรูปแบบ ดูง่าย สบายตา</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -297,6 +297,74 @@
     .subj-day-row { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 7px 10px; cursor: pointer; transition: all 0.15s ease; }
     .subj-day-row:hover { background: #ffffff; border-color: #f472b6; box-shadow: 0 3px 10px rgba(244, 114, 182, 0.14); }
 
+    /* แผนที่โรงเรียนแบบโต้ตอบได้ */
+    .map-viewport {
+      position: relative;
+      background: #3d82bd;
+      border-radius: 18px;
+      border: 2px solid #e2e8f0;
+      overflow: auto;
+      height: 540px;
+      user-select: none;
+    }
+    .map-stage {
+      position: relative;
+      transform-origin: top left;
+      transition: transform 0.16s ease-out;
+      margin: 0 auto;
+    }
+    .map-stage.is-pin-placing { cursor: crosshair; }
+    .map-pin-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+    .map-pin-btn:hover {
+      transform: translate(-50%, -56%) scale(1.08);
+      z-index: 25;
+    }
+    .map-pin-btn.is-active {
+      transform: translate(-50%, -58%) scale(1.14);
+      z-index: 30;
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.45), 0 8px 20px rgba(15, 23, 42, 0.35);
+    }
+    @keyframes mapPinRipple {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.55), 0 6px 16px rgba(15, 23, 42, 0.3); }
+      50% { box-shadow: 0 0 0 8px rgba(244, 114, 182, 0.12), 0 6px 16px rgba(15, 23, 42, 0.3); }
+    }
+    .map-pin-btn.is-active { animation: mapPinRipple 1.6s infinite; }
+    .map-pin-btn.has-classes::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 1.5px solid #ffffff;
+      margin-left: 2px;
+    }
+    .map-dir-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 8px 10px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .map-dir-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .map-dir-item.is-active { border-color: #ec4899; background: #fdf2f8; box-shadow: 0 3px 10px rgba(236, 72, 153, 0.12); }
+
     .btn-fairy { background: var(--primary-grad); color: #fff; border: none; box-shadow: 0 4px 12px rgba(96, 165, 250, 0.25); }
     .btn-fairy:hover { color: #fff; filter: brightness(1.06); }
     .view-switch-btn.active,
@@ -310,7 +378,8 @@
     .time-chip-btn:hover { border-color: #ec4899; background: #fdf2f8; color: #be185d; }
     .copy-day-pill input:checked + span { background: var(--primary-grad); color: #fff; border-color: transparent; }
     .edit-log-cat-btn.active,
-    .update-filter-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+    .update-filter-btn.active,
+    .map-zone-btn.active { background: #1e293b; color: #fff; border-color: #1e293b; }
 
     body.preview-mode .edit-only { display: none !important; }
     @media print {
@@ -331,7 +400,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 ps-1">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="px-2.5 py-0.5 rounded-full text-white fw-semibold shadow-sm" style="background: var(--primary-grad);">
-            <i class="fa-solid fa-sparkles me-1"></i>อัปเดตใหม่ <span id="announceBarVersion">v2.5</span>
+            <i class="fa-solid fa-sparkles me-1"></i>อัปเดตใหม่ <span id="announceBarVersion">v2.6</span>
           </span>
           <span class="fw-medium text-slate-700" id="announceBarSummary"></span>
         </div>
@@ -362,6 +431,9 @@
           <button onclick="openSubjectModal()" class="btn btn-fairy btn-sm rounded-pill px-3 py-1.5 fw-medium text-xs"><i class="fa-solid fa-plus me-1"></i> เพิ่มวิชา</button>
           <button onclick="addDayColumn()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs"><i class="fa-solid fa-calendar-plus me-1 text-primary"></i> เพิ่มวัน</button>
           <button onclick="openDateHelperModal()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs"><i class="fa-regular fa-calendar-days me-1 text-indigo-500"></i> ใส่วันที่</button>
+          <button onclick="openSchoolMapModal()" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs fw-medium" title="เปิดดูแผนที่โรงเรียนและตำแหน่งห้องเรียน">
+            <i class="fa-solid fa-map-location-dot me-1 text-emerald-600"></i> แผนที่โรงเรียน
+          </button>
           <button onclick="undoLastAction()" id="btnUndo" disabled class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs" title="ย้อนกลับล่าสุด (Ctrl+Z)"><i class="fa-solid fa-reply me-1"></i> ย้อนกลับ</button>
           <button onclick="openHistoryModal('editlog')" id="btnEditLog" class="btn btn-light btn-sm rounded-pill px-2.5 py-1.5 border text-xs" title="ดูประวัติการแก้ไขทั้งหมด">
             <i class="fa-solid fa-list-check me-1 text-violet-600"></i> ประวัติการแก้ไข
@@ -468,6 +540,9 @@
           <div class="bg-white/90 rounded-full px-4 py-1.5 shadow-sm flex items-center gap-2">
             <i class="fa-solid fa-location-dot text-amber-500"></i>
             <span id="footerNote2" contenteditable="true" onkeydown="singleLineEdit(event, this)" onblur="saveMetaField('footerNote2', this.innerText)">ห้องเรียน : ตามที่ระบุในแต่ละวิชา</span>
+            <button onclick="openSchoolMapModal()" class="edit-only btn btn-link btn-sm p-0 ms-1 text-emerald-600 text-decoration-none fw-semibold" title="เปิดดูแผนที่โรงเรียน">
+              <i class="fa-solid fa-map-location-dot"></i> ดูแผนที่
+            </button>
           </div>
           <div class="bg-white/90 rounded-full px-4 py-1.5 shadow-sm flex items-center gap-2 fw-medium" style="color: var(--title-ink);">
             <i class="fa-solid fa-star text-amber-400"></i>
@@ -673,7 +748,6 @@
   <div class="modal fade" id="updatesModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
-        <!-- แบนเนอร์หัวข้อสวยๆ -->
         <div class="updates-hero px-4 pt-4 pb-3">
           <div class="updates-hero-orb" style="width:120px; height:120px; top:-35px; right:20px;"></div>
           <div class="updates-hero-orb" style="width:90px; height:90px; bottom:-30px; left:60px;"></div>
@@ -693,7 +767,6 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
           </div>
 
-          <!-- ปุ่มกรองหมวดหมู่ -->
           <div class="flex flex-wrap items-center gap-1.5 mt-3 position-relative">
             <button type="button" onclick="setUpdateFilter('all')" class="btn btn-sm rounded-pill px-3 py-0.5 border text-xs bg-white update-filter-btn active" data-uf="all">ทั้งหมด</button>
             <button type="button" onclick="setUpdateFilter('feature')" class="btn btn-sm rounded-pill px-3 py-0.5 border text-xs bg-white update-filter-btn" data-uf="feature">✨ ฟีเจอร์ใหม่</button>
@@ -709,6 +782,94 @@
         <div class="modal-footer border-top bg-white flex items-center justify-between">
           <span class="text-xs text-slate-500"><i class="fa-solid fa-heart text-pink-400 me-1"></i>ขอบคุณที่ใช้งานตารางเรียน Fairy Academy ค่ะ</span>
           <button type="button" class="btn btn-fairy rounded-pill px-4 btn-sm fw-medium" data-bs-dismiss="modal">รับทราบแล้ว ✨</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: แผนที่โรงเรียน Aethera Academy -->
+  <div class="modal fade" id="schoolMapModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+        <div class="updates-hero px-4 py-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-white text-lg shadow-sm" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <div>
+                <h5 class="font-cute fw-bold mb-0 text-lg" style="color: var(--title-ink);">แผนที่สถาบัน Aethera Academy 🗺️</h5>
+                <div class="text-xs text-slate-600">คลิกที่หมุดหรือรายชื่ออาคารเพื่อดูตำแหน่งและรายวิชาที่เปิดสอน • อัปโหลดรูปแผนที่จริงเพื่อซิงก์ให้ทุกคนเห็นได้</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <label class="btn btn-sm btn-success rounded-pill px-3 mb-0 cursor-pointer text-xs fw-medium" title="อัปโหลดไฟล์รูปแผนที่ PNG/JPG">
+                <i class="fa-solid fa-image me-1"></i> อัปโหลดรูปแผนที่
+                <input type="file" accept="image/*" onchange="handleMapImageUpload(event)" class="d-none" />
+              </label>
+              <button type="button" onclick="promptMapImageUrl()" class="btn btn-sm btn-light border rounded-pill px-2.5 text-xs" title="วางลิงก์รูปภาพแผนที่">
+                <i class="fa-solid fa-link me-1 text-sky-600"></i> ใส่ลิงก์รูป
+              </button>
+              <button type="button" id="btnMapPinEditMode" onclick="toggleMapPinEditMode()" class="btn btn-sm btn-light border rounded-pill px-2.5 text-xs" title="เพิ่ม ย้าย หรือแก้ไขหมุดบนแผนที่">
+                <i class="fa-solid fa-location-pin me-1 text-pink-500"></i> แก้ไขหมุด
+              </button>
+              <button type="button" id="btnResetMapImage" onclick="clearCustomMapImage()" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 text-xs d-none" title="กลับไปใช้ผังจำลอง">
+                <i class="fa-solid fa-rotate-left me-1"></i> ใช้ผังเริ่มต้น
+              </button>
+              <button type="button" class="btn-close ms-1" data-bs-dismiss="modal"></button>
+            </div>
+          </div>
+
+          <!-- แถบแจ้งเตือนสถานะรูปแผนที่ + ควบคุมซูม -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-white/80 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5" id="mapStatusNote"></div>
+            <div class="flex items-center gap-1 bg-white border rounded-pill px-2 py-0.5 shadow-xs">
+              <button type="button" onclick="zoomSchoolMap(-0.2)" class="btn btn-link btn-sm p-0 px-1.5 text-slate-700 text-decoration-none" title="ซูมออก"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+              <span id="mapZoomLabel" class="fw-semibold text-slate-700 px-1" style="min-width:44px; text-align:center;">100%</span>
+              <button type="button" onclick="zoomSchoolMap(0.2)" class="btn btn-link btn-sm p-0 px-1.5 text-slate-700 text-decoration-none" title="ซูมเข้า"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+              <button type="button" onclick="resetSchoolMapZoom()" class="btn btn-light btn-sm rounded-pill px-2 py-0 text-[11px] border ms-1">พอดีจอ</button>
+              <button type="button" id="btnToggleMapPins" onclick="toggleShowMapPins()" class="btn btn-light btn-sm rounded-pill px-2 py-0 text-[11px] border ms-1"><i class="fa-solid fa-eye me-1 text-emerald-600"></i>ซ่อน/แสดงหมุด</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-body p-3 bg-slate-50">
+          <div class="row g-3">
+            <!-- ฝั่งซ้าย: แผนที่ -->
+            <div class="col-lg-8">
+              <div id="mapEditInstructionBar" class="alert alert-warning py-1.5 px-3 rounded-3 text-xs mb-2 d-none flex flex-wrap items-center justify-between gap-2">
+                <span><i class="fa-solid fa-hand-pointer me-1"></i><strong id="mapEditHintText">โหมดแก้ไขหมุด:</strong> คลิกบนแผนที่เพื่อปักหมุดใหม่ หรือเลือกหมุดด้านขวาเพื่อย้าย/แก้ไข</span>
+                <button type="button" onclick="resetDefaultMapPins()" class="btn btn-outline-dark btn-sm rounded-pill py-0 px-2 text-[11px]">คืนค่าหมุดมาตรฐาน</button>
+              </div>
+
+              <div id="mapViewport" class="map-viewport shadow-inner">
+                <div id="mapStage" class="map-stage" onclick="handleMapStageClick(event)"></div>
+              </div>
+
+              <!-- การ์ดรายละเอียดสถานที่ที่เลือก -->
+              <div id="selectedMapPinDetail" class="mt-2.5 p-3 rounded-3 bg-white border shadow-sm"></div>
+            </div>
+
+            <!-- ฝั่งขวา: รายชื่อสถานที่ + ค้นหา -->
+            <div class="col-lg-4 flex flex-col">
+              <div class="input-group input-group-sm mb-2">
+                <span class="input-group-text bg-white border-end-0 rounded-start-pill ps-3"><i class="fa-solid fa-magnifying-glass text-slate-400"></i></span>
+                <input type="text" id="mapSearchInput" oninput="renderMapDirectory()" class="form-control border-start-0 rounded-end-pill" placeholder="ค้นหาห้องเรียน อาคาร หรือชื่อวิชา..." />
+              </div>
+              <div class="flex flex-wrap gap-1 mb-2" id="mapZoneFilterBar">
+                <button type="button" onclick="setMapZoneFilter('all')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-[11px] bg-white map-zone-btn active" data-zone="all">ทั้งหมด</button>
+                <button type="button" onclick="setMapZoneFilter('class')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-[11px] bg-white map-zone-btn" data-zone="class">📚 ห้องเรียน</button>
+                <button type="button" onclick="setMapZoneFilter('admin')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-[11px] bg-white map-zone-btn" data-zone="admin">🏛️ อาคาร/พิธีการ</button>
+                <button type="button" onclick="setMapZoneFilter('facility')" class="btn btn-sm rounded-pill px-2.5 py-0.5 border text-[11px] bg-white map-zone-btn" data-zone="facility">🌿 พักผ่อน/อื่นๆ</button>
+              </div>
+              <div id="mapDirectoryList" class="space-y-1.5 overflow-y-auto pe-1" style="max-height: 510px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-top bg-white py-2 flex items-center justify-between">
+          <span class="text-xs text-slate-500"><i class="fa-solid fa-circle-dot text-emerald-500 me-1"></i>จุดสีเขียวบนหมุด = มีรายวิชาในตารางเรียนเปิดสอนอยู่ที่นี่</span>
+          <button type="button" class="btn btn-fairy rounded-pill px-4 btn-sm" data-bs-dismiss="modal">ปิดแผนที่</button>
         </div>
       </div>
     </div>
@@ -752,8 +913,45 @@
       footerNote2: 'หมายเหตุห้องเรียน', footerNote3: 'หมายเหตุด้านล่างเพิ่มเติม'
     };
 
-    // ข้อมูลประกาศอัปเดตระบบ (เพิ่มเวอร์ชันใหม่ไว้ด้านบนสุดได้เลย)
+    // จุดสถานที่มาตรฐานบนแผนที่สถาบัน Aethera Academy
+    function getDefaultMapPins() {
+      return [
+        { id: 'loc_library', name: 'หอสมุดเอเธอร์ร่า / ห้องเรียนประวัติศาสตร์', zone: 'class', x: 50, y: 4.5, desc: 'ชั้นบนสุดทางทิศเหนือ รวมถึงห้องประวัติศาสตร์เอเทร่า (ใต้ห้องสมุด)', keywords: ['หอสมุด', 'ประวัติศาสตร์', 'เอเทร่า', 'เอเธอร์ร่า'] },
+        { id: 'loc_lib_plaza', name: 'ลานหอสมุด', zone: 'facility', x: 50, y: 11.5, desc: 'ลานโค้งด้านหน้าหอสมุดเอเธอร์ร่า', keywords: ['ลานหอสมุด'] },
+        { id: 'loc_prof_office', name: 'ห้องธุรการ / ห้องพักศาสตราจารย์', zone: 'admin', x: 31, y: 20, desc: 'ปีกตะวันตกฝั่งเหนือ ใกล้ทางเดินอาคารธุรการ', keywords: ['ธุรการ', 'ศาสตราจารย์', 'พักอาจารย์'] },
+        { id: 'loc_admin_bldg', name: 'อาคารธุรการ', zone: 'admin', x: 38.5, y: 32, desc: 'อาคารหลักฝั่งซ้ายของสวนกลางสถาบัน', keywords: ['อาคารธุรการ'] },
+        { id: 'loc_judgment', name: 'อาคารพิพากษา', zone: 'admin', x: 17.5, y: 33.5, desc: 'อาคารฝั่งตะวันตกสุดของสถาบัน', keywords: ['พิพากษา'] },
+        { id: 'loc_healing', name: 'ห้องเยียวยา', zone: 'class', x: 33.5, y: 44.5, desc: 'ปีกตะวันตกฝั่งใต้ ใช้เรียนวิชาศาสตร์แห่งการเยียวยา', keywords: ['เยียวยา', 'รักษา'] },
+        { id: 'loc_garden', name: 'สวนกลางสถาบัน', zone: 'facility', x: 50, y: 33, desc: 'ลานสวนสีเขียวและน้ำพุวงกลมใจกลางสถาบัน', keywords: ['สวนกลาง', 'สวน'] },
+        { id: 'loc_earth_creative', name: 'ห้องเรียนปฐพีและวายุ (ชั้น 1) / ศาสตร์สรรค์สร้าง (ชั้น 2)', zone: 'class', x: 68, y: 20, desc: 'อาคารเรียนฝั่งตะวันออกตอนบน: ชั้น 1 ปฐพีและวายุ, ชั้น 2 ศาสตร์สรรค์สร้าง', keywords: ['ปฐพี', 'วายุ', 'สรรค์สร้าง', 'สร้างสรรค์', 'ศาสตร์แห่งเทพ'] },
+        { id: 'loc_acad_bldg', name: 'อาคารเรียน', zone: 'class', x: 61.5, y: 32, desc: 'อาคารเรียนหลักฝั่งขวาของสวนกลางสถาบัน', keywords: ['อาคารเรียน'] },
+        { id: 'loc_assault', name: 'ห้องเรียนศาสตร์จู่โจม', zone: 'class', x: 82.5, y: 33.5, desc: 'อาคารฝั่งตะวันออกสุด สำหรับฝึกภาคปฏิบัติและศาสตร์จู่โจม', keywords: ['จู่โจม'] },
+        { id: 'loc_water_lecture', name: 'ห้องเรียนวารีและอัคคี (ชั้น 1) / ห้องเรียน Lecture (ชั้น 2)', zone: 'class', x: 67.5, y: 45, desc: 'อาคารเรียนฝั่งตะวันออกตอนล่าง: ชั้น 1 วารีและอัคคี, ชั้น 2 ห้อง Lecture / อารยะสัมพันธ์', keywords: ['วารี', 'อัคคี', 'lecture', 'แลคเชอร์', 'อารยะ'] },
+        { id: 'loc_dorm', name: 'หอพักนักเรียน', zone: 'facility', x: 21, y: 61, desc: 'อาคารหอพักนักเรียนฝั่งตะวันตกเฉียงใต้', keywords: ['หอพัก'] },
+        { id: 'loc_stargaze', name: 'ลานดูดาว', zone: 'facility', x: 21, y: 67.5, desc: 'ระเบียงชมดาวติดกับหอพักนักเรียน', keywords: ['ดูดาว', 'ลานดูดาว'] },
+        { id: 'loc_cafeteria', name: 'โรงอาหาร', zone: 'facility', x: 43, y: 59, desc: 'โซนโรงอาหารฝั่งซ้ายของอาคารพิธีการ', keywords: ['โรงอาหาร', 'อาหาร'] },
+        { id: 'loc_ceremony_room', name: 'ห้องพิธีการ', zone: 'admin', x: 56.5, y: 59, desc: 'ห้องโถงพิธีการฝั่งขวาของโดมกลาง', keywords: ['ห้องพิธีการ'] },
+        { id: 'loc_ceremony_bldg', name: 'อาคารพิธีการ', zone: 'admin', x: 50, y: 64, desc: 'อาคารโถงกลางด้านหน้าทางเดินสู่ลานน้ำพุ', keywords: ['อาคารพิธีการ', 'พิธีการ'] },
+        { id: 'loc_greenhouse', name: 'เรือนกระจก', zone: 'class', x: 75.5, y: 60, desc: 'โซนเรือนกระจกฝั่งตะวันออกเฉียงใต้ ใช้เรียนศาสตร์แห่งสรรพชีวิต (โอสถ/สัตววิทยา)', keywords: ['เรือนกระจก', 'โอสถ', 'สัตววิทยา', 'สรรพชีวิต'] },
+        { id: 'loc_pier', name: 'ท่าเรือ', zone: 'facility', x: 35, y: 83, desc: 'ท่าเทียบเรือฝั่งตะวันตกตอนล่าง', keywords: ['ท่าเรือ'] },
+        { id: 'loc_stairs', name: 'บันไดริมน้ำ', zone: 'facility', x: 64, y: 83, desc: 'ทางเดินบันไดริมน้ำฝั่งตะวันออกตอนล่าง', keywords: ['บันได', 'ริมน้ำ'] },
+        { id: 'loc_fountain', name: 'ลานน้ำพุ', zone: 'facility', x: 50, y: 86.5, desc: 'ลานน้ำพุด้านหน้าประตูทางเข้าหลักทางทิศใต้', keywords: ['ลานน้ำพุ', 'น้ำพุ', 'ลานกว้าง'] }
+      ];
+    }
+
+    // ข้อมูลประกาศอัปเดตระบบ
     const SYSTEM_UPDATES = [
+      {
+        version: 'v2.6',
+        date: '11 ธ.ค. 2569',
+        title: 'เพิ่มฟังก์ชัน "แผนที่โรงเรียน" แบบโต้ตอบได้ 🗺️',
+        highlight: 'ดูแผนที่สถาบัน Aethera Academy ซูมดูจุดห้องเรียน เชื่อมโยงกับรายวิชาในตาราง และอัปโหลดรูปแผนที่จริงเพื่อซิงก์ให้ทุกคนเห็นได้',
+        items: [
+          { type: 'feature', icon: 'fa-map-location-dot', color: '#059669', bg: '#ecfdf5', title: 'แผนที่โรงเรียน + 20 จุดสถานที่สำคัญ', desc: 'คลิกดูตำแหน่งหอสมุด อาคารเรียน เรือนกระจก หอพัก ฯลฯ พร้อมซูมเข้า-ออกและค้นหาชื่อห้องหรือชื่อวิชาได้ทันที' },
+          { type: 'feature', icon: 'fa-image', color: '#0284c7', bg: '#e0f2fe', title: 'อัปโหลดรูปแผนที่จริง & แก้ไขหมุดได้', desc: 'อัปโหลดไฟล์รูปแผนที่ PNG/JPG หรือใส่ลิงก์รูปภาพ พร้อมย้าย/เพิ่มหมุด และซิงก์ให้ทีมแอดมินทุกคนเห็นตรงกันผ่าน Supabase' },
+          { type: 'improve', icon: 'fa-link', color: '#7c3aed', bg: '#f5f3ff', title: 'เชื่อมโยงห้องเรียนจากตารางสู่แผนที่', desc: 'คลิกไอคอนหมุดบนการ์ดวิชาหรือท้ายโปสเตอร์เพื่อกระโดดไปยังตำแหน่งห้องเรียนบนแผนที่ พร้อมสรุปคาบเรียนที่สอนในห้องนั้น' }
+        ]
+      },
       {
         version: 'v2.5',
         date: '10 ธ.ค. 2569',
@@ -774,16 +972,6 @@
         items: [
           { type: 'feature', icon: 'fa-users-gear', color: '#0284c7', bg: '#e0f2fe', title: 'ใช้งานตารางร่วมกันแบบเรียลไทม์', desc: 'ดึงข้อมูลตารางล่าสุดจากเพื่อนแอดมินอัตโนมัติทุก 5 วินาที พร้อมป้ายสถานะการเชื่อมต่อชัดเจน' },
           { type: 'improve', icon: 'fa-clock-rotate-left', color: '#6366f1', bg: '#eef2ff', title: 'ระบบย้อนกลับ (Ctrl+Z) & สำรองไฟล์', desc: 'รองรับการย้อนกลับด่วน และส่งออก/นำเข้าไฟล์สำรอง .json ได้ตลอดเวลา' }
-        ]
-      },
-      {
-        version: 'v2.3',
-        date: '7 ธ.ค. 2569',
-        title: 'มุมมองตาราง 5 รูปแบบ & 6 โทนสีพาสเทล',
-        highlight: 'เลือกจัดตารางได้ทั้งแบบเรียงตามวัน บอร์ด 7 วัน ตารางรวม ไทม์ไลน์เวลา และการ์ดรายวิชา',
-        items: [
-          { type: 'feature', icon: 'fa-table-columns', color: '#2563eb', bg: '#eff6ff', title: 'ปรับมุมมองได้ 5 แบบ + 3 ขนาดโปสเตอร์', desc: 'รองรับทั้งแนวนอน (1360px), จัตุรัส IG (1080px) และแนวตั้ง (880px) พร้อมส่งออกเป็นภาพ PNG คมชัด' },
-          { type: 'improve', icon: 'fa-triangle-exclamation', color: '#e11d48', bg: '#fff1f2', title: 'แจ้งเตือนคาบเรียนเวลาชนกันอัตโนมัติ', desc: 'ช่วยเช็กช่วงเวลาที่มีหลายวิชาตรงกันในวันเดียว พร้อมตัวช่วยใส่วันที่ประจำสัปดาห์' }
         ]
       }
     ];
@@ -823,13 +1011,18 @@
         { id: 'd3', name: 'พฤหัสบดี' }, { id: 'd4', name: 'ศุกร์' }, { id: 'd5', name: 'เสาร์' }, { id: 'd6', name: 'อาทิตย์' }
       ],
       subjects: [],
-      editLogs: []
+      editLogs: [],
+      schoolMap: { imageUrl: '', pins: getDefaultMapPins() }
     };
 
     let undoStack = [], pendingEditLog = null, activeHistoryTab = 'editlog';
     let currentEditLogCat = 'all', currentUpdateFilter = 'all', currentFilter = 'all';
     let selectedSubjectIcon = 'fa-earth-asia', selectedOrbColor = 'sky';
-    let subjectModalObj, cellModalObj, historyModalObj, dateHelperModalObj, updatesModalObj, toastObj;
+    let subjectModalObj, cellModalObj, historyModalObj, dateHelperModalObj, updatesModalObj, schoolMapModalObj, toastObj;
+
+    // สถานะแผนที่ชั่วคราวขณะเปิดหน้าต่าง
+    let mapZoom = 1, mapShowPins = true, mapPinEditMode = false;
+    let mapMovingPinId = null, selectedMapPinId = 'loc_garden', currentMapZoneFilter = 'all';
 
     function getDefaultSubjects() {
       return [
@@ -889,12 +1082,19 @@
       ];
     }
 
+    function normalizeSchoolMap(sm) {
+      const base = sm && typeof sm === 'object' ? sm : {};
+      const pins = Array.isArray(base.pins) && base.pins.length > 0 ? base.pins : getDefaultMapPins();
+      return { imageUrl: typeof base.imageUrl === 'string' ? base.imageUrl : '', pins };
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
       subjectModalObj = new bootstrap.Modal(document.getElementById('subjectModal'));
       cellModalObj = new bootstrap.Modal(document.getElementById('cellModal'));
       historyModalObj = new bootstrap.Modal(document.getElementById('historyModal'));
       dateHelperModalObj = new bootstrap.Modal(document.getElementById('dateHelperModal'));
       updatesModalObj = new bootstrap.Modal(document.getElementById('updatesModal'));
+      schoolMapModalObj = new bootstrap.Modal(document.getElementById('schoolMapModal'));
       toastObj = new bootstrap.Toast(document.getElementById('fairyToast'), { delay: 2200 });
 
       loadState();
@@ -1003,6 +1203,512 @@
       box.innerHTML = html || `<div class="text-center text-muted py-4 text-sm">ไม่มีรายการอัปเดตในหมวดหมู่นี้ค่ะ</div>`;
     }
 
+    // =====================================================
+    // ระบบแผนที่โรงเรียน Aethera Academy (Interactive Map)
+    // =====================================================
+    function getPinZoneMeta(zone) {
+      if (zone === 'class') return { label: 'ห้องเรียน', icon: 'fa-book-open', bg: '#eff6ff', ink: '#1d4ed8', pinBg: '#2563eb', pinText: '#ffffff' };
+      if (zone === 'admin') return { label: 'อาคาร/พิธีการ', icon: 'fa-landmark', bg: '#fef3c7', ink: '#92400e', pinBg: '#d97706', pinText: '#ffffff' };
+      return { label: 'พักผ่อน/อื่นๆ', icon: 'fa-leaf', bg: '#ecfdf5', ink: '#047857', pinBg: '#059669', pinText: '#ffffff' };
+    }
+
+    function findClassesForPin(pin) {
+      const kws = (pin.keywords && pin.keywords.length > 0 ? pin.keywords : [pin.name]).map(k => k.toLowerCase().trim()).filter(Boolean);
+      const pinNameLower = (pin.name || '').toLowerCase();
+      const matched = [];
+      state.subjects.forEach(subj => {
+        const subjSearchText = `${subj.name} ${subj.subname || ''} ${subj.room || ''}`.toLowerCase();
+        const subjMatches = kws.some(kw => subjSearchText.includes(kw)) || (subj.room && pinNameLower.includes(subj.room.toLowerCase()));
+        const slotsSummary = [];
+        let slotRoomMatch = false;
+        state.days.forEach(day => {
+          ((subj.schedule && subj.schedule[day.id]) || []).forEach(slot => {
+            const slotRoomLower = (slot.room || '').toLowerCase();
+            const isSlotMatch = slotRoomLower && (kws.some(kw => slotRoomLower.includes(kw)) || pinNameLower.includes(slotRoomLower));
+            if (isSlotMatch) slotRoomMatch = true;
+            if (subjMatches || isSlotMatch) {
+              slotsSummary.push({
+                dayId: day.id,
+                dayName: day.name,
+                time: slot.status === 'cancelled' ? 'ยกเลิกคลาส' : slot.time,
+                status: slot.status,
+                topic: slot.topic || '',
+                room: slot.room || subj.room || ''
+              });
+            }
+          });
+        });
+        if (subjMatches || slotRoomMatch) {
+          matched.push({ subj, slotsSummary });
+        }
+      });
+      return matched;
+    }
+
+    function findMatchingPinByText(queryText) {
+      const q = (queryText || '').toLowerCase().trim();
+      const pins = state.schoolMap.pins || [];
+      if (!q || pins.length === 0) return pins[0] || null;
+      let found = pins.find(p => p.name.toLowerCase().includes(q) || q.includes(p.name.toLowerCase()));
+      if (found) return found;
+      found = pins.find(p => (p.keywords || []).some(kw => q.includes(kw.toLowerCase())));
+      return found || null;
+    }
+
+    function openSchoolMapModal(searchText = '') {
+      state.schoolMap = normalizeSchoolMap(state.schoolMap);
+      mapZoom = 1;
+      mapPinEditMode = false;
+      mapMovingPinId = null;
+      document.getElementById('btnMapPinEditMode').classList.remove('btn-warning', 'text-dark');
+      document.getElementById('mapEditInstructionBar').classList.add('d-none');
+
+      if (searchText) {
+        const matchedPin = findMatchingPinByText(searchText);
+        if (matchedPin) {
+          selectedMapPinId = matchedPin.id;
+          document.getElementById('mapSearchInput').value = '';
+        } else {
+          document.getElementById('mapSearchInput').value = searchText;
+        }
+      } else {
+        document.getElementById('mapSearchInput').value = '';
+        if (!state.schoolMap.pins.some(p => p.id === selectedMapPinId)) {
+          selectedMapPinId = state.schoolMap.pins[0]?.id || null;
+        }
+      }
+
+      renderSchoolMapModal();
+      schoolMapModalObj.show();
+      setTimeout(() => focusMapPinInViewport(selectedMapPinId), 260);
+    }
+
+    function openMapFromSubjectRoom(encodedText) {
+      openSchoolMapModal(decodeURIComponent(encodedText || ''));
+    }
+
+    function renderSchoolMapModal() {
+      const sm = normalizeSchoolMap(state.schoolMap);
+      const hasCustomImg = Boolean(sm.imageUrl);
+      document.getElementById('btnResetMapImage').classList.toggle('d-none', !hasCustomImg);
+
+      const statusEl = document.getElementById('mapStatusNote');
+      statusEl.innerHTML = hasCustomImg
+        ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 fw-medium"><i class="fa-solid fa-circle-check me-1"></i>กำลังแสดงรูปแผนที่ที่อัปโหลด/กำหนดไว้</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 fw-medium"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>ผังจำลองมาตรฐาน • กดปุ่ม <b>"อัปโหลดรูปแผนที่"</b> ด้านบนเพื่อใส่รูปแผนที่จริงของคุณ</span>`;
+
+      renderMapStage();
+      renderMapDirectory();
+      renderSelectedMapPinDetail();
+      updateMapZoomUI();
+    }
+
+    function buildBlueprintSVG() {
+      return `
+      <svg viewBox="0 0 1200 1000" class="w-100 h-auto d-block" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="seaBg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3d82bd"/>
+            <stop offset="100%" stop-color="#3373aa"/>
+          </linearGradient>
+          <linearGradient id="stoneFloor" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f2efdf"/>
+            <stop offset="100%" stop-color="#e3dec6"/>
+          </linearGradient>
+          <linearGradient id="roofTeal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2c8a96"/>
+            <stop offset="100%" stop-color="#19606b"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="1000" fill="url(#seaBg)"/>
+        <!-- หอสมุดเอเธอร์ร่า ด้านบน -->
+        <path d="M475,145 A125,115 0 0,1 725,145 L725,175 L475,175 Z" fill="#d9e4ea" stroke="#9eb3bd" stroke-width="4"/>
+        <circle cx="600" cy="112" r="78" fill="#bfe3f2" stroke="#7aaec4" stroke-width="5"/>
+        <!-- แนวทางเดินและลานหลัก -->
+        <rect x="200" y="195" width="800" height="270" rx="16" fill="url(#stoneFloor)" stroke="#b8b094" stroke-width="5"/>
+        <!-- ลานกว้างกลางและทางเดิน -->
+        <rect x="95" y="485" width="1010" height="165" rx="55" fill="url(#stoneFloor)" stroke="#b8b094" stroke-width="5"/>
+        <rect x="445" y="645" width="310" height="310" rx="12" fill="url(#stoneFloor)" stroke="#b8b094" stroke-width="5"/>
+        <polygon points="445,895 600,985 755,895" fill="url(#stoneFloor)" stroke="#b8b094" stroke-width="5"/>
+        <!-- สวนกลางสถาบัน -->
+        <rect x="480" y="210" width="240" height="240" rx="10" fill="#7da964" stroke="#5b8444" stroke-width="4"/>
+        <circle cx="600" cy="330" r="82" fill="#e8e4d0" stroke="#7da964" stroke-width="6"/>
+        <circle cx="600" cy="330" r="46" fill="#70b7d1" stroke="#c8c2aa" stroke-width="5"/>
+        <!-- ปีกซ้าย (อาคารธุรการ & อาคารพิพากษา) -->
+        <rect x="220" y="215" width="240" height="230" rx="8" fill="#e6e2cd" stroke="#c5bea2" stroke-width="3"/>
+        <rect x="165" y="265" width="85" height="145" rx="10" fill="url(#roofTeal)" stroke="#d9c07c" stroke-width="4"/>
+        <rect x="430" y="210" width="42" height="245" rx="6" fill="#d4ceb4" stroke="#9e967a" stroke-width="3"/>
+        <rect x="382" y="415" width="45" height="65" rx="8" fill="url(#roofTeal)" stroke="#d9c07c" stroke-width="3"/>
+        <!-- ปีกขวา (อาคารเรียน & ศาสตร์จู่โจม) -->
+        <rect x="740" y="215" width="240" height="230" rx="8" fill="#e6e2cd" stroke="#c5bea2" stroke-width="3"/>
+        <rect x="950" y="265" width="85" height="145" rx="10" fill="url(#roofTeal)" stroke="#d9c07c" stroke-width="4"/>
+        <rect x="728" y="210" width="42" height="245" rx="6" fill="#d4ceb4" stroke="#9e967a" stroke-width="3"/>
+        <!-- หอพักนักเรียน & ลานดูดาว -->
+        <rect x="170" y="575" width="165" height="75" rx="12" fill="url(#roofTeal)" stroke="#d9c07c" stroke-width="4"/>
+        <circle cx="252" cy="672" r="42" fill="#e8e4d0" stroke="#c5bea2" stroke-width="4"/>
+        <!-- อาคารพิธีการ -->
+        <rect x="485" y="560" width="230" height="75" rx="12" fill="#e7e1cb" stroke="#b8b094" stroke-width="3"/>
+        <circle cx="600" cy="598" r="24" fill="#46b6e6" stroke="#d9c07c" stroke-width="4"/>
+        <!-- เรือนกระจก -->
+        <rect x="795" y="555" width="225" height="90" rx="10" fill="#689f53" stroke="#4d7d3c" stroke-width="4"/>
+        <rect x="855" y="572" width="105" height="52" rx="8" fill="#b7e2eb" stroke="#ffffff" stroke-width="3"/>
+        <!-- ท่าเรือ & บันไดริมน้ำ & ลานน้ำพุ -->
+        <rect x="378" y="810" width="100" height="32" rx="4" fill="#9c7344" stroke="#6d4e2a" stroke-width="3"/>
+        <polygon points="755,755 825,815 755,895" fill="#e3dec6" stroke="#b8b094" stroke-width="4"/>
+        <circle cx="600" cy="865" r="42" fill="#70b7d1" stroke="#c8c2aa" stroke-width="5"/>
+        <!-- ข้อความโลโก้มุมขวาบน -->
+        <g transform="translate(1080,48)">
+          <circle cx="55" cy="40" r="36" fill="rgba(255,255,255,0.16)" stroke="#e9d292" stroke-width="2.5"/>
+          <text x="55" y="45" text-anchor="middle" fill="#fff8dc" font-size="13" font-weight="bold" font-family="Prompt, sans-serif">AETHERA</text>
+        </g>
+      </svg>`;
+    }
+
+    function renderMapStage() {
+      const stage = document.getElementById('mapStage');
+      const sm = normalizeSchoolMap(state.schoolMap);
+      stage.classList.toggle('is-pin-placing', mapPinEditMode);
+      stage.style.width = `${Math.round(100 * mapZoom)}%`;
+
+      const bgHtml = sm.imageUrl
+        ? `<img src="${escapeHtml(sm.imageUrl)}" alt="แผนที่โรงเรียน Aethera Academy" class="w-100 h-auto d-block rounded-3" draggable="false" />`
+        : buildBlueprintSVG();
+
+      let pinsHtml = '';
+      if (mapShowPins) {
+        pinsHtml = sm.pins.map(pin => {
+          const z = getPinZoneMeta(pin.zone);
+          const isActive = pin.id === selectedMapPinId;
+          const classesCount = findClassesForPin(pin).length;
+          return `<button type="button"
+            onclick="event.stopPropagation(); selectMapPin('${pin.id}')"
+            class="map-pin-btn ${isActive ? 'is-active' : ''} ${classesCount > 0 ? 'has-classes' : ''}"
+            style="left:${pin.x}%; top:${pin.y}%; background:${isActive ? '#ec4899' : z.pinBg}; color:${z.pinText};"
+            title="${escapeHtml(pin.name)}">
+            <i class="fa-solid ${z.icon} text-[10px]"></i>
+            <span>${escapeHtml(shortenPinLabel(pin.name))}</span>
+          </button>`;
+        }).join('');
+      }
+
+      stage.innerHTML = bgHtml + pinsHtml;
+    }
+
+    function shortenPinLabel(name) {
+      if (!name) return '';
+      if (name.length <= 24) return name;
+      return name.split('/')[0].trim().slice(0, 22) + '…';
+    }
+
+    function selectMapPin(pinId) {
+      selectedMapPinId = pinId;
+      mapMovingPinId = null;
+      renderMapStage();
+      renderMapDirectory();
+      renderSelectedMapPinDetail();
+      focusMapPinInViewport(pinId);
+    }
+
+    function focusMapPinInViewport(pinId) {
+      const viewport = document.getElementById('mapViewport');
+      const stage = document.getElementById('mapStage');
+      const pin = (state.schoolMap.pins || []).find(p => p.id === pinId);
+      if (!viewport || !stage || !pin) return;
+      const targetX = (stage.scrollWidth * (pin.x / 100)) - (viewport.clientWidth / 2);
+      const targetY = (stage.scrollHeight * (pin.y / 100)) - (viewport.clientHeight / 2);
+      viewport.scrollTo({ left: Math.max(0, targetX), top: Math.max(0, targetY), behavior: 'smooth' });
+    }
+
+    function renderSelectedMapPinDetail() {
+      const box = document.getElementById('selectedMapPinDetail');
+      const pin = (state.schoolMap.pins || []).find(p => p.id === selectedMapPinId);
+      if (!pin) {
+        box.innerHTML = `<div class="text-center text-xs text-slate-500 py-2">คลิกที่หมุดบนแผนที่หรือรายชื่อด้านขวาเพื่อดูรายละเอียดสถานที่ค่ะ</div>`;
+        return;
+      }
+      const z = getPinZoneMeta(pin.zone);
+      const matchedClasses = findClassesForPin(pin);
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full fw-semibold" style="background:${z.bg}; color:${z.ink};">
+                <i class="fa-solid ${z.icon} me-1"></i>${z.label}
+              </span>
+              <h6 class="fw-bold mb-0 text-sm" style="color: var(--title-ink);">${escapeHtml(pin.name)}</h6>
+            </div>
+            ${pin.desc ? `<div class="text-xs text-slate-600 mt-1">${escapeHtml(pin.desc)}</div>` : ''}
+          </div>
+          ${mapPinEditMode ? `
+            <div class="flex flex-wrap gap-1">
+              <button type="button" onclick="startMovingPin('${pin.id}')" class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-0.5 text-[11px]">
+                <i class="fa-solid fa-arrows-up-down-left-right me-1"></i>${mapMovingPinId === pin.id ? 'คลิกบนแผนที่ได้เลย' : 'ย้ายตำแหน่งหมุด'}
+              </button>
+              <button type="button" onclick="editMapPinPrompt('${pin.id}')" class="btn btn-sm btn-outline-secondary rounded-pill px-2.5 py-0.5 text-[11px]">
+                <i class="fa-solid fa-pen me-1"></i>แก้ชื่อ
+              </button>
+              <button type="button" onclick="deleteMapPin('${pin.id}')" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-0.5 text-[11px]">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          ` : ''}
+        </div>
+        <div class="mt-2.5 pt-2 border-t border-slate-100">
+          <div class="text-xs fw-semibold text-slate-700 mb-1.5">
+            <i class="fa-solid fa-graduation-cap text-pink-500 me-1"></i>รายวิชาที่เรียนในสถานที่นี้ (${matchedClasses.length} วิชา):
+          </div>
+          ${matchedClasses.length === 0
+            ? `<div class="text-xs text-slate-400">ยังไม่มีวิชาในตารางที่ระบุสถานที่นี้ (หรือเป็นพื้นที่กิจกรรม/พักผ่อนของโรงเรียน)</div>`
+            : `<div class="flex flex-wrap gap-2">${matchedClasses.map(({ subj, slotsSummary }) => `
+                <div class="p-2 rounded-3 bg-slate-50 border text-xs flex-grow" style="min-width: 210px; max-width: 100%;">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="fw-bold text-slate-800"><i class="fa-solid ${subj.icon || 'fa-star'} text-pink-500 me-1"></i>${escapeHtml(subj.name)} ${escapeHtml(subj.subname || '')}</span>
+                    <button type="button" onclick="openSubjectFromMap('${subj.id}')" class="btn btn-link btn-sm p-0 text-[11px] text-decoration-none">แก้ไขวิชา</button>
+                  </div>
+                  ${slotsSummary.length === 0
+                    ? `<div class="text-[11px] text-slate-400">ยังไม่ได้ลงเวลาเรียนในสัปดาห์นี้</div>`
+                    : `<div class="flex flex-wrap gap-1">${slotsSummary.map(sl => `
+                        <span class="text-[10.5px] px-2 py-0.5 rounded-full border ${sl.status === 'cancelled' ? 'bg-rose-50 text-rose-700 border-rose-200' : (sl.status === 'special' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-white text-slate-700')}">
+                          ${escapeHtml(sl.dayName)} • ${escapeHtml(sl.time)}
+                        </span>`).join('')}</div>`}
+                </div>`).join('')}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function openSubjectFromMap(subjId) {
+      schoolMapModalObj.hide();
+      setTimeout(() => openSubjectModal(subjId), 220);
+    }
+
+    function setMapZoneFilter(zone) {
+      currentMapZoneFilter = zone;
+      document.querySelectorAll('.map-zone-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.zone === zone));
+      renderMapDirectory();
+    }
+
+    function renderMapDirectory() {
+      const box = document.getElementById('mapDirectoryList');
+      const query = (document.getElementById('mapSearchInput')?.value || '').trim().toLowerCase();
+      const pins = (state.schoolMap.pins || []).filter(pin => {
+        if (currentMapZoneFilter !== 'all' && pin.zone !== currentMapZoneFilter) return false;
+        if (!query) return true;
+        const classesText = findClassesForPin(pin).map(m => `${m.subj.name} ${m.subj.subname || ''} ${m.subj.room || ''}`).join(' ');
+        const haystack = `${pin.name} ${pin.desc || ''} ${(pin.keywords || []).join(' ')} ${classesText}`.toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (pins.length === 0) {
+        box.innerHTML = `<div class="text-center text-xs text-slate-400 py-5">ไม่พบสถานที่หรือวิชาที่ค้นหาค่ะ</div>`;
+        return;
+      }
+
+      box.innerHTML = pins.map(pin => {
+        const z = getPinZoneMeta(pin.zone);
+        const matchedCount = findClassesForPin(pin).length;
+        const isActive = pin.id === selectedMapPinId;
+        return `<div onclick="selectMapPin('${pin.id}')" class="map-dir-item ${isActive ? 'is-active' : ''}">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-lg d-inline-flex align-items-center justify-content-center flex-shrink-0 text-[10px]" style="background:${z.bg}; color:${z.ink};">
+                  <i class="fa-solid ${z.icon}"></i>
+                </span>
+                <span class="fw-semibold text-xs text-slate-800 leading-snug">${escapeHtml(pin.name)}</span>
+              </div>
+              ${pin.desc ? `<div class="text-[11px] text-slate-500 mt-0.5 ps-6 leading-tight">${escapeHtml(pin.desc)}</div>` : ''}
+            </div>
+            ${matchedCount > 0 ? `<span class="badge rounded-pill bg-emerald-100 text-emerald-800 text-[10px] flex-shrink-0">${matchedCount} วิชา</span>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function zoomSchoolMap(delta) {
+      mapZoom = Math.min(2.6, Math.max(0.8, Math.round((mapZoom + delta) * 10) / 10));
+      renderMapStage();
+      updateMapZoomUI();
+    }
+    function resetSchoolMapZoom() {
+      mapZoom = 1;
+      renderMapStage();
+      updateMapZoomUI();
+    }
+    function updateMapZoomUI() {
+      const lbl = document.getElementById('mapZoomLabel');
+      if (lbl) lbl.textContent = `${Math.round(mapZoom * 100)}%`;
+    }
+    function toggleShowMapPins() {
+      mapShowPins = !mapShowPins;
+      const btn = document.getElementById('btnToggleMapPins');
+      if (btn) btn.innerHTML = mapShowPins ? '<i class="fa-solid fa-eye me-1 text-emerald-600"></i>ซ่อน/แสดงหมุด' : '<i class="fa-regular fa-eye-slash me-1 text-slate-500"></i>แสดงหมุด';
+      renderMapStage();
+    }
+
+    function toggleMapPinEditMode() {
+      mapPinEditMode = !mapPinEditMode;
+      mapMovingPinId = null;
+      const btn = document.getElementById('btnMapPinEditMode');
+      btn.classList.toggle('btn-warning', mapPinEditMode);
+      btn.classList.toggle('text-dark', mapPinEditMode);
+      document.getElementById('mapEditInstructionBar').classList.toggle('d-none', !mapPinEditMode);
+      document.getElementById('mapEditHintText').textContent = 'โหมดแก้ไขหมุด:';
+      renderMapStage();
+      renderSelectedMapPinDetail();
+    }
+
+    function startMovingPin(pinId) {
+      mapMovingPinId = pinId;
+      document.getElementById('mapEditHintText').textContent = 'กำลังย้ายหมุด — คลิกตำแหน่งใหม่บนแผนที่ได้เลย:';
+      renderSelectedMapPinDetail();
+    }
+
+    function handleMapStageClick(event) {
+      if (!mapPinEditMode) return;
+      const stage = document.getElementById('mapStage');
+      const rect = stage.getBoundingClientRect();
+      const x = Math.round(((event.clientX - rect.left) / rect.width) * 1000) / 10;
+      const y = Math.round(((event.clientY - rect.top) / rect.height) * 1000) / 10;
+      if (x < 0 || x > 100 || y < 0 || y > 100) return;
+
+      if (mapMovingPinId) {
+        const pin = state.schoolMap.pins.find(p => p.id === mapMovingPinId);
+        if (pin) {
+          pin.x = x; pin.y = y;
+          recordUndo(`ย้ายหมุดแผนที่ "${pin.name}"`, 'ระบบ');
+          saveState();
+          showToast(`ย้ายตำแหน่ง "${pin.name}" เรียบร้อยค่ะ 📍`);
+        }
+        mapMovingPinId = null;
+        document.getElementById('mapEditHintText').textContent = 'โหมดแก้ไขหมุด:';
+        renderMapStage();
+        renderSelectedMapPinDetail();
+        return;
+      }
+
+      const name = prompt('กรอกชื่อสถานที่ / ห้องเรียนใหม่บนแผนที่:');
+      if (!name || !name.trim()) return;
+      const zoneInput = prompt('เลือกหมวดหมู่ (พิมพ์ 1 = ห้องเรียน, 2 = อาคาร/พิธีการ, 3 = พักผ่อน/อื่นๆ):', '1');
+      const zone = zoneInput === '2' ? 'admin' : (zoneInput === '3' ? 'facility' : 'class');
+      const newPin = {
+        id: 'loc_' + Date.now(),
+        name: name.trim(),
+        zone,
+        x, y,
+        desc: '',
+        keywords: [name.trim()]
+      };
+      recordUndo(`เพิ่มหมุดแผนที่ "${newPin.name}"`, 'ระบบ');
+      state.schoolMap.pins.push(newPin);
+      selectedMapPinId = newPin.id;
+      saveState();
+      renderSchoolMapModal();
+      showToast(`ปักหมุด "${newPin.name}" เรียบร้อยค่ะ 📍`);
+    }
+
+    function editMapPinPrompt(pinId) {
+      const pin = state.schoolMap.pins.find(p => p.id === pinId);
+      if (!pin) return;
+      const newName = prompt('แก้ไขชื่อสถานที่:', pin.name);
+      if (!newName || !newName.trim()) return;
+      const newDesc = prompt('คำอธิบายเพิ่มเติม (เว้นว่างได้):', pin.desc || '');
+      const newKws = prompt('คำค้นหาเชื่อมกับชื่อห้องในตาราง (คั่นด้วยลูกน้ำ ,):', (pin.keywords || []).join(', '));
+      recordUndo(`แก้ไขหมุดแผนที่ "${pin.name}"`, 'ระบบ');
+      pin.name = newName.trim();
+      pin.desc = (newDesc || '').trim();
+      if (newKws !== null) {
+        pin.keywords = newKws.split(',').map(s => s.trim()).filter(Boolean);
+      }
+      saveState();
+      renderSchoolMapModal();
+      showToast('บันทึกข้อมูลหมุดเรียบร้อยค่ะ');
+    }
+
+    function deleteMapPin(pinId) {
+      const pin = state.schoolMap.pins.find(p => p.id === pinId);
+      if (!pin || !confirm(`ต้องการลบหมุด "${pin.name}" ออกจากแผนที่ไหมคะ?`)) return;
+      recordUndo(`ลบหมุดแผนที่ "${pin.name}"`, 'ระบบ');
+      state.schoolMap.pins = state.schoolMap.pins.filter(p => p.id !== pinId);
+      selectedMapPinId = state.schoolMap.pins[0]?.id || null;
+      saveState();
+      renderSchoolMapModal();
+      showToast('ลบหมุดแผนที่แล้วค่ะ');
+    }
+
+    function resetDefaultMapPins() {
+      if (!confirm('ต้องการคืนค่าหมุด 20 จุดมาตรฐานของโรงเรียนใช่ไหมคะ? (รูปแผนที่ที่อัปโหลดไว้จะยังคงอยู่)')) return;
+      recordUndo('คืนค่าหมุดแผนที่มาตรฐาน', 'ระบบ');
+      state.schoolMap.pins = getDefaultMapPins();
+      selectedMapPinId = state.schoolMap.pins[0]?.id || null;
+      saveState();
+      renderSchoolMapModal();
+      showToast('คืนค่าหมุดมาตรฐานเรียบร้อยค่ะ');
+    }
+
+    function handleMapImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX_W = 1600;
+          let w = img.width, h = img.height;
+          if (w > MAX_W) {
+            h = Math.round(h * (MAX_W / w));
+            w = MAX_W;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let dataUrl = canvas.toDataURL('image/webp', 0.85);
+          if (!dataUrl.startsWith('data:image/webp') || dataUrl.length > 750000) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          }
+          recordUndo('อัปโหลดรูปแผนที่โรงเรียนใหม่', 'ระบบ', file.name);
+          state.schoolMap = normalizeSchoolMap(state.schoolMap);
+          state.schoolMap.imageUrl = dataUrl;
+          saveState();
+          renderSchoolMapModal();
+          showToast('อัปโหลดและบันทึกรูปแผนที่เรียบร้อยค่ะ 🗺️✨');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function promptMapImageUrl() {
+      const current = state.schoolMap?.imageUrl?.startsWith('http') ? state.schoolMap.imageUrl : '';
+      const url = prompt('วางลิงก์ URL ของรูปแผนที่โรงเรียน (https://...):', current);
+      if (url === null) return;
+      const trimmed = url.trim();
+      if (trimmed && !/^https?:\/\/|^data:image\//i.test(trimmed)) {
+        alert('กรุณาใส่ลิงก์ที่ขึ้นต้นด้วย http:// หรือ https:// นะคะ');
+        return;
+      }
+      recordUndo('ตั้งค่าลิงก์รูปแผนที่โรงเรียน', 'ระบบ');
+      state.schoolMap = normalizeSchoolMap(state.schoolMap);
+      state.schoolMap.imageUrl = trimmed;
+      saveState();
+      renderSchoolMapModal();
+      showToast(trimmed ? 'ตั้งค่ารูปแผนที่เรียบร้อยค่ะ 🗺️' : 'สลับกลับไปใช้ผังจำลองแล้วค่ะ');
+    }
+
+    function clearCustomMapImage() {
+      if (!confirm('ต้องการลบภาพแผนที่ที่อัปโหลดและกลับไปใช้ผังจำลองเริ่มต้นใช่ไหมคะ?')) return;
+      recordUndo('คืนค่ารูปแผนที่เป็นผังเริ่มต้น', 'ระบบ');
+      state.schoolMap = normalizeSchoolMap(state.schoolMap);
+      state.schoolMap.imageUrl = '';
+      saveState();
+      renderSchoolMapModal();
+      showToast('กลับไปใช้ผังแผนที่เริ่มต้นแล้วค่ะ');
+    }
+
     function loadState() {
       const savedV8 = localStorage.getItem(STORAGE_KEY);
       const savedOld = localStorage.getItem('fairyAcademySchedule_v7') || localStorage.getItem('fairyAcademySchedule_v6');
@@ -1013,7 +1719,8 @@
           state = {
             ...state, ...parsed, hideEmptyDays: Boolean(parsed.hideEmptyDays),
             meta: { ...state.meta, ...(parsed.meta || {}) },
-            editLogs: Array.isArray(parsed.editLogs) ? parsed.editLogs : []
+            editLogs: Array.isArray(parsed.editLogs) ? parsed.editLogs : [],
+            schoolMap: normalizeSchoolMap(parsed.schoolMap)
           };
           if (!VALID_THEMES.includes(state.theme)) state.theme = 'pearl';
           if (!VALID_LAYOUTS.includes(state.layoutMode)) state.layoutMode = 'daily';
@@ -1044,6 +1751,7 @@
         } catch (e) { console.error(e); }
       } else {
         state.subjects = getDefaultSubjects();
+        state.schoolMap = normalizeSchoolMap(state.schoolMap);
         state.migratedSub8 = true; state.migratedSub9 = true;
         state.lastSavedAt = new Date().toISOString();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -1071,8 +1779,22 @@
     function serializeScheduleSnapshot(st = state) {
       const copy = { ...st };
       delete copy.editLogs;
+      // ไม่เก็บรูปแผนที่ base64 ซ้ำใน undo/history เพื่อประหยัดพื้นที่ localStorage
+      if (copy.schoolMap && copy.schoolMap.imageUrl && copy.schoolMap.imageUrl.startsWith('data:')) {
+        copy.schoolMap = { ...copy.schoolMap, imageUrl: '__KEEP_CURRENT_MAP_IMAGE__' };
+      }
       return JSON.stringify(copy);
     }
+    function mergeRestoredSchoolMap(restoredMap, currentMap) {
+      const normCurrent = normalizeSchoolMap(currentMap);
+      if (!restoredMap) return normCurrent;
+      const normRestored = normalizeSchoolMap(restoredMap);
+      if (normRestored.imageUrl === '__KEEP_CURRENT_MAP_IMAGE__') {
+        normRestored.imageUrl = normCurrent.imageUrl;
+      }
+      return normRestored;
+    }
+
     function getEditLogList() { return Array.isArray(state.editLogs) ? state.editLogs : []; }
     function appendEditLog(entry) {
       if (!Array.isArray(state.editLogs)) state.editLogs = [];
@@ -1112,7 +1834,13 @@
       try {
         const prevData = JSON.parse(prevRaw);
         const currentLogs = getEditLogList();
-        state = { ...state, ...prevData, meta: { ...state.meta, ...(prevData.meta || {}) }, editLogs: currentLogs };
+        const currentMap = state.schoolMap;
+        state = {
+          ...state, ...prevData,
+          meta: { ...state.meta, ...(prevData.meta || {}) },
+          editLogs: currentLogs,
+          schoolMap: mergeRestoredSchoolMap(prevData.schoolMap, currentMap)
+        };
         pendingEditLog = {
           id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           timestamp: new Date().toISOString(), action: 'ย้อนกลับการแก้ไขล่าสุด (Undo)',
@@ -1198,11 +1926,18 @@
         if (!row || !row.payload || !row.updated_at) return;
         if (!lastRemoteUpdatedAt || new Date(row.updated_at) > new Date(lastRemoteUpdatedAt)) {
           const localLogs = getEditLogList();
-          state = { ...state, ...row.payload, meta: { ...state.meta, ...(row.payload.meta || {}) }, editLogs: Array.isArray(row.payload.editLogs) ? row.payload.editLogs : localLogs };
+          const localMap = state.schoolMap;
+          state = {
+            ...state, ...row.payload,
+            meta: { ...state.meta, ...(row.payload.meta || {}) },
+            editLogs: Array.isArray(row.payload.editLogs) ? row.payload.editLogs : localLogs,
+            schoolMap: row.payload.schoolMap ? normalizeSchoolMap(row.payload.schoolMap) : normalizeSchoolMap(localMap)
+          };
           lastRemoteUpdatedAt = row.updated_at;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
           syncDOMFromState(); refreshFilterDropdown(); renderMainContent(); updateLastSavedUI();
           if (document.getElementById('historyModal')?.classList.contains('show') && activeHistoryTab === 'editlog') renderEditLogList();
+          if (document.getElementById('schoolMapModal')?.classList.contains('show')) renderSchoolMapModal();
           setSyncStatus('อัปเดตข้อมูลจากเพื่อนแล้ว', 'good');
         }
       } catch (err) {
@@ -1217,7 +1952,13 @@
         const row = await fetchRemoteState();
         if (row && row.payload) {
           const localLogs = getEditLogList();
-          state = { ...state, ...row.payload, meta: { ...state.meta, ...(row.payload.meta || {}) }, editLogs: Array.isArray(row.payload.editLogs) ? row.payload.editLogs : localLogs };
+          const localMap = state.schoolMap;
+          state = {
+            ...state, ...row.payload,
+            meta: { ...state.meta, ...(row.payload.meta || {}) },
+            editLogs: Array.isArray(row.payload.editLogs) ? row.payload.editLogs : localLogs,
+            schoolMap: row.payload.schoolMap ? normalizeSchoolMap(row.payload.schoolMap) : normalizeSchoolMap(localMap)
+          };
           lastRemoteUpdatedAt = row.updated_at;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
           syncDOMFromState();
@@ -1394,8 +2135,14 @@
       try {
         const restored = JSON.parse(jsonStr);
         const currentLogs = getEditLogList();
+        const currentMap = state.schoolMap;
         recordUndo(`กู้คืนข้อมูล (${label}: ${entry.action})`, 'ระบบ', `จากประวัติเมื่อ ${formatThaiDateTime(entry.timestamp)}`);
-        state = { ...state, ...restored, meta: { ...state.meta, ...(restored.meta || {}) }, editLogs: currentLogs };
+        state = {
+          ...state, ...restored,
+          meta: { ...state.meta, ...(restored.meta || {}) },
+          editLogs: currentLogs,
+          schoolMap: mergeRestoredSchoolMap(restored.schoolMap, currentMap)
+        };
         saveState(); syncDOMFromState(); refreshFilterDropdown(); renderMainContent();
         historyModalObj.hide();
         showToast('กู้คืนข้อมูลจากประวัติการแก้ไขเรียบร้อยค่ะ ✨');
@@ -1431,9 +2178,15 @@
       const found = getHistoryList().find(x => x.id === id);
       if (!found || !confirm('ต้องการกู้คืนตารางจากจุดบันทึกนี้ใช่ไหมคะ?')) return;
       const currentLogs = getEditLogList();
+      const currentMap = state.schoolMap;
       recordUndo('กู้คืนจากจุดบันทึก', 'ระบบ', `${found.title} (${formatThaiDateTime(found.savedAt)})`);
       const restored = JSON.parse(JSON.stringify(found.data));
-      state = { ...state, ...restored, meta: { ...state.meta, ...(restored.meta || {}) }, editLogs: currentLogs };
+      state = {
+        ...state, ...restored,
+        meta: { ...state.meta, ...(restored.meta || {}) },
+        editLogs: currentLogs,
+        schoolMap: mergeRestoredSchoolMap(restored.schoolMap, currentMap)
+      };
       saveState(); syncDOMFromState(); refreshFilterDropdown(); renderMainContent();
       historyModalObj.hide();
       showToast('กู้คืนข้อมูลจากจุดบันทึกสำเร็จค่ะ ✨');
@@ -1457,8 +2210,14 @@
           const parsed = JSON.parse(e.target.result);
           if (!parsed.subjects || !parsed.days) throw new Error('Invalid');
           const currentLogs = getEditLogList();
+          const currentMap = state.schoolMap;
           recordUndo('นำเข้าข้อมูลจากไฟล์สำรอง (.json)', 'ระบบ', file.name);
-          state = { ...state, ...parsed, meta: { ...state.meta, ...(parsed.meta || {}) }, editLogs: Array.isArray(parsed.editLogs) ? parsed.editLogs : currentLogs };
+          state = {
+            ...state, ...parsed,
+            meta: { ...state.meta, ...(parsed.meta || {}) },
+            editLogs: Array.isArray(parsed.editLogs) ? parsed.editLogs : currentLogs,
+            schoolMap: parsed.schoolMap ? normalizeSchoolMap(parsed.schoolMap) : normalizeSchoolMap(currentMap)
+          };
           saveState(); syncDOMFromState(); refreshFilterDropdown(); renderMainContent();
           historyModalObj.hide();
           showToast('นำเข้าไฟล์สำรองเรียบร้อยแล้วค่ะ 📂');
@@ -1651,6 +2410,7 @@
       const displayTopic = (ev.slot.topic || '').trim();
       const displayRoom = (ev.slot.room && ev.slot.room.trim()) ? ev.slot.room.trim() : ev.subj.room;
       const displayTeacher = (ev.slot.teacher && ev.slot.teacher.trim()) ? ev.slot.teacher.trim() : (ev.subj.teacher || '').trim();
+      const mapLookup = encodeURIComponent(displayRoom || ev.subj.name);
       return `<div class="class-box ${boxCls}" onclick="openCellModal('${ev.subj.id}', '${dayId}')" style="border-top: 3px solid ${isCancel ? '#f43f5e' : (isSpecial ? '#eab308' : med.bar)};">
         <div>
           <div class="flex items-center justify-between gap-1 mb-1.5 flex-wrap">
@@ -1668,7 +2428,7 @@
           </div>
           ${!isCancel && displayTopic ? `<div class="mt-1 px-2 py-0.5 rounded-lg bg-amber-100/80 border border-amber-200 text-[12px] fw-semibold text-amber-900 leading-snug"><i class="fa-solid fa-bookmark text-[10px] text-amber-600 me-1"></i>${escapeHtml(displayTopic)}</div>` : ''}
         </div>
-        ${(displayRoom || displayTeacher) ? `<div class="text-[11.5px] text-slate-600 mt-1.5 pt-1 border-t border-slate-200/70 space-y-0.5">${displayRoom ? `<div class="flex items-start gap-1"><i class="fa-solid fa-location-dot text-[10px] mt-1 text-amber-500"></i><span>${escapeHtml(displayRoom)}</span></div>` : ''}${!isCancel && displayTeacher ? `<div class="flex items-start gap-1 text-slate-500"><i class="fa-solid fa-chalkboard-user text-[10px] mt-1 text-indigo-400"></i><span>ผู้สอน: ${escapeHtml(displayTeacher)}</span></div>` : ''}</div>` : ''}
+        ${(displayRoom || displayTeacher) ? `<div class="text-[11.5px] text-slate-600 mt-1.5 pt-1 border-t border-slate-200/70 space-y-0.5">${displayRoom ? `<div class="flex items-start justify-between gap-1"><div class="flex items-start gap-1"><i class="fa-solid fa-location-dot text-[10px] mt-1 text-amber-500"></i><span>${escapeHtml(displayRoom)}</span></div><button type="button" onclick="event.stopPropagation(); openMapFromSubjectRoom('${mapLookup}')" class="edit-only btn btn-link p-0 text-emerald-600 flex-shrink-0" title="ดูตำแหน่งบนแผนที่"><i class="fa-solid fa-map-location-dot text-[11px]"></i></button></div>` : ''}${!isCancel && displayTeacher ? `<div class="flex items-start gap-1 text-slate-500"><i class="fa-solid fa-chalkboard-user text-[10px] mt-1 text-indigo-400"></i><span>ผู้สอน: ${escapeHtml(displayTeacher)}</span></div>` : ''}</div>` : ''}
       </div>`;
     }
 
@@ -1746,6 +2506,7 @@
       visibleSubjects.forEach(subj => {
         const sIdx = state.subjects.findIndex(x => x.id === subj.id);
         const med = MEDALLION_PALETTES.find(p => p.key === subj.orbColor) || MEDALLION_PALETTES[sIdx % MEDALLION_PALETTES.length];
+        const mapLookup = encodeURIComponent(subj.room || subj.name);
         html += `<div class="grid-subj-cell">
           <div class="subj-icon-circle" style="background: ${med.bg}; color: ${med.iconColor};"><i class="fa-solid ${subj.icon || 'fa-star'}"></i></div>
           <div class="flex-grow min-w-0 leading-snug">
@@ -1755,6 +2516,7 @@
             ${subj.teacher ? `<div class="text-[11px] text-slate-500 mt-0.5"><i class="fa-solid fa-chalkboard-user text-[10px] text-indigo-400 me-1"></i>${escapeHtml(subj.teacher)}</div>` : ''}
           </div>
           <div class="edit-only position-absolute top-1.5 end-1.5 flex gap-1 opacity-75 hover:opacity-100">
+            <button onclick="openMapFromSubjectRoom('${mapLookup}')" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-emerald-600 text-[9px]" title="ดูตำแหน่งบนแผนที่"><i class="fa-solid fa-map-location-dot"></i></button>
             ${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-[9px]"><i class="fa-solid fa-arrow-up"></i></button>` : ''}
             ${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-[9px]"><i class="fa-solid fa-arrow-down"></i></button>` : ''}
             <button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-5 h-5 rounded-circle border text-pink-600 text-[9px]"><i class="fa-solid fa-pen"></i></button>
@@ -1849,6 +2611,7 @@
       visibleSubjects.forEach(subj => {
         const sIdx = state.subjects.findIndex(x => x.id === subj.id);
         const med = MEDALLION_PALETTES.find(p => p.key === subj.orbColor) || MEDALLION_PALETTES[sIdx % MEDALLION_PALETTES.length];
+        const mapLookup = encodeURIComponent(subj.room || subj.name);
         const daySlots = [];
         state.days.forEach((day, dIdx) => ((subj.schedule && subj.schedule[day.id]) || []).forEach(slot => {
           if (currentFilter === 'special' && slot.status !== 'special' && subj.id !== 'sub9') return;
@@ -1869,12 +2632,13 @@
                 </div>
               </div>
               <div class="edit-only flex gap-1 flex-shrink-0">
+                <button onclick="openMapFromSubjectRoom('${mapLookup}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-emerald-600 text-[10px]" title="ดูตำแหน่งบนแผนที่"><i class="fa-solid fa-map-location-dot"></i></button>
                 ${sIdx > 0 ? `<button onclick="moveSubject(${sIdx}, -1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-left"></i></button>` : ''}
                 ${sIdx < state.subjects.length - 1 ? `<button onclick="moveSubject(${sIdx}, 1)" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-[10px]"><i class="fa-solid fa-arrow-right"></i></button>` : ''}
                 <button onclick="openSubjectModal('${subj.id}')" class="btn btn-light btn-sm p-0 w-6 h-6 rounded-circle border text-pink-600 text-[10px]" title="แก้ไขวิชา"><i class="fa-solid fa-pen"></i></button>
               </div>
             </div>
-            ${subj.room ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mb-2.5 border border-slate-100"><i class="fa-solid fa-location-dot text-amber-500 me-1.5"></i>${escapeHtml(subj.room)}</div>` : ''}
+            ${subj.room ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5 mb-2.5 border border-slate-100 flex items-center justify-between gap-2"><div><i class="fa-solid fa-location-dot text-amber-500 me-1.5"></i>${escapeHtml(subj.room)}</div><button type="button" onclick="openMapFromSubjectRoom('${mapLookup}')" class="edit-only btn btn-link btn-sm p-0 text-emerald-600 text-[11px] text-decoration-none flex-shrink-0">แผนที่</button></div>` : ''}
             <div class="space-y-1.5 mb-2">
               ${daySlots.length === 0 ? `<div class="text-center text-xs text-slate-400 py-3 border border-dashed rounded-xl">ยังไม่ได้กำหนดวัน-เวลาเรียน</div>` : daySlots.map(({ day, dIdx, slot }) => {
                 const isCancel = slot.status === 'cancelled', isSpecial = slot.status === 'special';
